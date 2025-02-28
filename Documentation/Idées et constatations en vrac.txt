@@ -16,3 +16,12 @@ Lorsqu'il valide, il tombe sur une page 404
 Lorsqu'il recharge la page du navigateur, il accède au logiciel
 
 *******************************
+
+Question sur l'utilisation d'un environnement Stagiaire
+
+Lorsque le Stagiaire utilise un terminal, il a la possibilité d'installer des logiciels.
+> sudo apt install ...
+
+Est ce qu'il peut installer un nouveau logiciel qui demande une IHM, est ce qu'il peut l'afficher ?
+
+*******************************
