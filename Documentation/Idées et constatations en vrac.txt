@@ -1,0 +1,18 @@
+Récupérer les liens des logiciels installés dans un environnement stagiaire :
+
+Contexte :
+Un stagiaire ne se connecte pas à l'environnent de Stagiaire.
+Il n'a accès qu'aux logiciels installés sur son environnement Stagiaire
+Chaque logiciel est accessible via une url spécifique.
+Le formateur fourni au stagiaire ses identifiant de connexion, ainsi que les urls des logiciels installés sur l'environnement du Stagiaire
+
+exemple : 
+vscode server : https://testfred27022025.fmt.oxiane-institut.com/@flanic-fake/flanic-fakejava-8.dev/apps/code-server/?folder=/home/coder
+terminal : 		https://testfred27022025.fmt.oxiane-institut.com/@flanic-fake/flanic-fakejava-8.dev/terminal
+
+Au jour 27/02/2025 :
+Avec son navigateur, à la première connexion, le stagiaire rempli tout d'abord un formulaire de login/password.
+Lorsqu'il valide, il tombe sur une page 404
+Lorsqu'il recharge la page du navigateur, il accède au logiciel
+
+*******************************
