@@ -24,14 +24,14 @@ Pour plus d'informations sur OxForm : (TODO: lien vers oxform)
 
 ## Roadmap
 1. Test des APIs coder avec Postman
-  1. Utilise Postman pour demarrer une session de formation via l'API
-  2. Formation gitops
-  3. Au moins 2 stagaires
+   1. Utilise Postman pour demarrer une session de formation via l'API
+   2. Formation gitops
+   3. Au moins 2 stagaires
 2. Support d'authentification avec Roles
-  1. Role admin
-  2. Role formateur
-  3. Role stagiaire
-  4. Role BOF
+   1. Role admin
+   2. Role formateur
+   3. Role stagiaire
+   4. Role BOF
 
 ## Authors and acknowledgment
 Gilbert Minh - conception de OxForm Coder et dessins archis pour Ox-CAFE
