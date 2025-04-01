@@ -34,6 +34,6 @@ Pour plus d'informations sur OxForm : (TODO: lien vers oxform)
    4. Role BOF
 
 ## Authors and acknowledgment
-Gilbert Minh - conception de OxForm Coder et dessins archis pour Ox-CAFE
-Aurelie De Paz - conception maquette pour UX Ox-CAFE
-Frédéric Lannic - requirements collecting and pilotage Ox-CAFE
+- Gilbert Minh - conception de OxForm Coder et dessins archis pour Ox-CAFE
+- Aurelie De Paz - conception maquette pour UX Ox-CAFE
+- Frédéric Lannic - requirements collecting and pilotage Ox-CAFE
