@@ -1,8 +1,10 @@
 # OX-Cafe
 
 ## Description
-Création et Administration de Formations Environment (CAFE)
+Création et Administration de Formation Environments (CAFE)
+
 Ox-Cafe sert comme interface utilisateur pour le stack Coder qui crée les environments de formations depuis template (vms, serveurs git, keycloak, configurations reseau, etc)
+
 OxForm via Coder fonctionne bien mais n'est pas assez user-friendly. Donc Ox-CAFE va permettre d'avoir une interface qui communique avec l'API de OxForm.
 
 Pour plus d'informations sur OxForm : (TODO: lien vers oxform)
@@ -11,13 +13,15 @@ Pour plus d'informations sur OxForm : (TODO: lien vers oxform)
 
 
 ## Visuals
-(TODO: lien vers archi image)
+![High-level architecture Ox-CAFE along with OxForm](Images/OxCafeArchiHighLevel.png)
 
 ## Installation et Deploiement
 (TODO: comment deployer Ox-CAFE)
 
 ## Usage
 ### Création d'une nouvelle session de formation depuis une template
+Un formateur doit avoir la possibilité de lancer une session pour son cours
+
 ### Addition d'un nouvelle stagaire (et donc nouvelle VM) dans une session existant
 
 ## Support
