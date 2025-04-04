@@ -8,7 +8,7 @@
 	},
 	"item": [
 		{
-			"name": "Workspaces for me",
+			"name": "Workspaces for trainer",
 			"event": [
 				{
 					"listen": "test",
@@ -55,7 +55,7 @@
 					}
 				],
 				"url": {
-					"raw": "https://{{baseUrl}}/api/v2/workspaces?q=owner:me",
+					"raw": "https://{{baseUrl}}/api/v2/workspaces?q=owner:{{trainerHandle}}",
 					"protocol": "https",
 					"host": [
 						"{{baseUrl}}"
@@ -68,8 +68,71 @@
 					"query": [
 						{
 							"key": "q",
-							"value": "owner:me"
+							"value": "owner:{{trainerHandle}}"
 						}
+					]
+				},
+				"description": "The tests in this request validate that:\n\n- the response code is 200\n- the response is a JSON object\n- the response has an 'arg' object\n- the response has 'headers' object\n- the response has a 'URL' property"
+			},
+			"response": []
+		},
+		{
+			"name": "All Workspaces",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"// Validate that the response code should be 200",
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"",
+							"// Validate that the response is json object",
+							"pm.test(\"Response is a json object\", function () {",
+							"    pm.expect(pm.response.json()).to.be.an('object');",
+							"});",
+							"",
+							"// Validate that the response has an arg object",
+							"pm.test(\"Response to have 'arg' object\", function () {",
+							"    pm.expect(pm.response.json()).to.have.property('args');",
+							"});",
+							"",
+							"// Validate that the response has headers object",
+							"pm.test(\"Response to have 'headers' object\", function () {",
+							"    pm.expect(pm.response.json()).to.have.property('headers');",
+							"});",
+							"",
+							"// Validate that the response has url property",
+							"pm.test(\"Response to have 'url' property\", function () {",
+							"    pm.expect(pm.response.json()).to.have.property('url');",
+							"});",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Coder-Session-Token",
+						"value": "{{baseToken}}",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "https://{{baseUrl}}/api/v2/workspaces",
+					"protocol": "https",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"api",
+						"v2",
+						"workspaces"
 					]
 				},
 				"description": "The tests in this request validate that:\n\n- the response code is 200\n- the response is a JSON object\n- the response has an 'arg' object\n- the response has 'headers' object\n- the response has a 'URL' property"
@@ -145,7 +208,7 @@
 			"response": []
 		},
 		{
-			"name": "All Templates for Organization",
+			"name": "All members for an organization",
 			"event": [
 				{
 					"listen": "test",
@@ -197,7 +260,7 @@
 					}
 				],
 				"url": {
-					"raw": "https://{{baseUrl}}/api/v2/organizations/{{baseOrganization}}/templates",
+					"raw": "https://{{baseUrl}}/api/v2/organizations/{{baseOrganization}}/members",
 					"protocol": "https",
 					"host": [
 						"{{baseUrl}}"
@@ -207,7 +270,159 @@
 						"v2",
 						"organizations",
 						"{{baseOrganization}}",
-						"templates"
+						"members"
+					]
+				},
+				"description": "The tests in this request validate that:\n\n- the response code is 200\n- the response is a JSON object\n- the response has an 'arg' object\n- the response has 'headers' object\n- the response has a 'URL' property"
+			},
+			"response": []
+		},
+		{
+			"name": "Find Template by Organization and Name",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"// Validate that the response code should be 200",
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"",
+							"// Validate that the response is json object",
+							"pm.test(\"Response is a json object\", function () {",
+							"    pm.expect(pm.response.json()).to.be.an('object');",
+							"});",
+							"",
+							"// Validate that the response has an arg object",
+							"pm.test(\"Response to have 'arg' object\", function () {",
+							"    pm.expect(pm.response.json()).to.have.property('args');",
+							"});",
+							"",
+							"// Validate that the response has headers object",
+							"pm.test(\"Response to have 'headers' object\", function () {",
+							"    pm.expect(pm.response.json()).to.have.property('headers');",
+							"});",
+							"",
+							"// Validate that the response has url property",
+							"pm.test(\"Response to have 'url' property\", function () {",
+							"    pm.expect(pm.response.json()).to.have.property('url');",
+							"});",
+							"",
+							"pm.test(\"Extract templateId from response\", function () {",
+							"    // Parse the response JSON",
+							"    const response = pm.response.json();",
+							"    // Set the environment variable \"templateId\" to the value of \"id\"",
+							"    pm.environment.set(\"templateId\", response.id);",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Coder-Session-Token",
+						"value": "{{baseToken}}",
+						"type": "text"
+					},
+					{
+						"key": "Accept",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "https://{{baseUrl}}/api/v2/organizations/{{baseOrganization}}/templates/{{templateName}}",
+					"protocol": "https",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"api",
+						"v2",
+						"organizations",
+						"{{baseOrganization}}",
+						"templates",
+						"{{templateName}}"
+					]
+				},
+				"description": "The tests in this request validate that:\n\n- the response code is 200\n- the response is a JSON object\n- the response has an 'arg' object\n- the response has 'headers' object\n- the response has a 'URL' property"
+			},
+			"response": []
+		},
+		{
+			"name": "User by username",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"// Validate that the response code should be 200",
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"",
+							"// Validate that the response is json object",
+							"pm.test(\"Response is a json object\", function () {",
+							"    pm.expect(pm.response.json()).to.be.an('object');",
+							"});",
+							"",
+							"// Validate that the response has an arg object",
+							"pm.test(\"Response to have 'arg' object\", function () {",
+							"    pm.expect(pm.response.json()).to.have.property('args');",
+							"});",
+							"",
+							"// Validate that the response has headers object",
+							"pm.test(\"Response to have 'headers' object\", function () {",
+							"    pm.expect(pm.response.json()).to.have.property('headers');",
+							"});",
+							"",
+							"// Validate that the response has url property",
+							"pm.test(\"Response to have 'url' property\", function () {",
+							"    pm.expect(pm.response.json()).to.have.property('url');",
+							"});",
+							"",
+							"pm.test(\"Extract username from response\", function () {",
+							"    // Parse the response JSON",
+							"    const response = pm.response.json();",
+							"    // Set the environment variable \"templateId\" to the value of \"id\"",
+							"    pm.environment.set(\"trainerHandle\", response.username);",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Coder-Session-Token",
+						"value": "{{baseToken}}",
+						"type": "text"
+					},
+					{
+						"key": "Accept",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "https://{{baseUrl}}/api/v2/users/{{trainerHandle}}",
+					"protocol": "https",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"api",
+						"v2",
+						"users",
+						"{{trainerHandle}}"
 					]
 				},
 				"description": "The tests in this request validate that:\n\n- the response code is 200\n- the response is a JSON object\n- the response has an 'arg' object\n- the response has 'headers' object\n- the response has a 'URL' property"
@@ -229,6 +444,7 @@
 							"    pm.expect(json.form.foo1).to.eql('bar1');\r",
 							"    pm.expect(json.form.foo2).to.eql('bar2');\r",
 							"});\r",
+							"\r",
 							""
 						],
 						"type": "text/javascript",
@@ -257,10 +473,10 @@
 				],
 				"body": {
 					"mode": "raw",
-					"raw": "{\n  \"automatic_updates\": \"always\",\n  \"name\": \"workspace\",\n  \"template_id\": \"56cd5f38-6d37-401e-bf4e-65a15f60bf11\"\n}\n"
+					"raw": "{\n  \"automatic_updates\": \"always\",\n  \"name\": \"{{templateName}}-{{trainingDateTrimmed}}\",\n  \"template_id\": \"{{templateId}}\"\n}\n"
 				},
 				"url": {
-					"raw": "https://{{baseUrl}}/api/v2/organizations/{{baseOrganization}}/members/testuser2/workspaces",
+					"raw": "https://{{baseUrl}}/api/v2/organizations/{{baseOrganization}}/members/{{trainerHandle}}/workspaces",
 					"protocol": "https",
 					"host": [
 						"{{baseUrl}}"
@@ -271,7 +487,7 @@
 						"organizations",
 						"{{baseOrganization}}",
 						"members",
-						"testuser2",
+						"{{trainerHandle}}",
 						"workspaces"
 					]
 				},
