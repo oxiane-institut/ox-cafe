@@ -5,7 +5,6 @@ Feature: Manage Training Sessions with Ox-CAFE
 
   Scenario: Create a new training session from a template
     Given I am logged in as a "formateur"
-    And I have access to the Ox-CAFE interface
     When I select a training template
     And I configure the session details
     And I create the session
@@ -22,7 +21,6 @@ Feature: Manage Training Sessions with Ox-CAFE
 
   Scenario: Deploy a training session
     Given I am logged in as a "formateur"
-    And I have access to the Ox-CAFE interface
     And I have created a training session
     When I deploy the session
     Then the session details should indicate that the session is active
@@ -30,7 +28,6 @@ Feature: Manage Training Sessions with Ox-CAFE
 
   Scenario: Decommission a deployed training session
     Given I am logged in as a "formateur"
-    And I have access to the Ox-CAFE interface
     And there is a deployed training session
     When I decommission the session
     Then the session details should indicate that the session is inactive
