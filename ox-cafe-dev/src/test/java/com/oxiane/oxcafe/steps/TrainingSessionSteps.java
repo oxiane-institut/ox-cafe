@@ -6,7 +6,7 @@ import io.cucumber.java.en.Then;
 
 public class TrainingSessionSteps {
     @Given("I am logged in as a {string}")
-    public void i_am_logged_in_as_a(String string) {
+    public void i_am_logged_in_as_a(String username) {
         // Write code here that turns the phrase above into concrete actions
         throw new io.cucumber.java.PendingException();
     }

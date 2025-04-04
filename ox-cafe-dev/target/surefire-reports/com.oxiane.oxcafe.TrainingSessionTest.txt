@@ -1,0 +1,49 @@
+-------------------------------------------------------------------------------
+Test set: com.oxiane.oxcafe.TrainingSessionTest
+-------------------------------------------------------------------------------
+Tests run: 9, Failures: 0, Errors: 9, Skipped: 0, Time elapsed: 0.266 s <<< FAILURE! -- in com.oxiane.oxcafe.TrainingSessionTest
+Manage Training Sessions with Ox-CAFE.Create a new training session from a template -- Time elapsed: 0.037 s <<< ERROR!
+io.cucumber.java.PendingException: TODO: implement me
+	at com.oxiane.oxcafe.steps.TrainingSessionSteps.i_am_logged_in_as_a(TrainingSessionSteps.java:11)
+	at ✽.I am logged in as a "formateur"(classpath:com/oxiane/oxcafe/features/training_sessions.feature:7)
+
+Manage Training Sessions with Ox-CAFE.Remove an inactive training session -- Time elapsed: 0.006 s <<< ERROR!
+io.cucumber.java.PendingException: TODO: implement me
+	at com.oxiane.oxcafe.steps.TrainingSessionSteps.i_am_logged_in_as_a(TrainingSessionSteps.java:11)
+	at ✽.I am logged in as a "formateur"(classpath:com/oxiane/oxcafe/features/training_sessions.feature:17)
+
+Manage Training Sessions with Ox-CAFE.Deploy a training session -- Time elapsed: 0.005 s <<< ERROR!
+io.cucumber.java.PendingException: TODO: implement me
+	at com.oxiane.oxcafe.steps.TrainingSessionSteps.i_am_logged_in_as_a(TrainingSessionSteps.java:11)
+	at ✽.I am logged in as a "formateur"(classpath:com/oxiane/oxcafe/features/training_sessions.feature:23)
+
+Manage Training Sessions with Ox-CAFE.Decommission a deployed training session -- Time elapsed: 0.006 s <<< ERROR!
+io.cucumber.java.PendingException: TODO: implement me
+	at com.oxiane.oxcafe.steps.TrainingSessionSteps.i_am_logged_in_as_a(TrainingSessionSteps.java:11)
+	at ✽.I am logged in as a "formateur"(classpath:com/oxiane/oxcafe/features/training_sessions.feature:30)
+
+Manage Training Sessions with Ox-CAFE.Add a new trainee to an inactive session -- Time elapsed: 0.005 s <<< ERROR!
+io.cucumber.java.PendingException: TODO: implement me
+	at com.oxiane.oxcafe.steps.TrainingSessionSteps.i_am_logged_in_as_a(TrainingSessionSteps.java:11)
+	at ✽.I am logged in as a "formateur"(classpath:com/oxiane/oxcafe/features/training_sessions.feature:37)
+
+Manage Training Sessions with Ox-CAFE.Remove a trainee from an inactive session -- Time elapsed: 0.004 s <<< ERROR!
+io.cucumber.java.PendingException: TODO: implement me
+	at com.oxiane.oxcafe.steps.TrainingSessionSteps.i_am_logged_in_as_a(TrainingSessionSteps.java:11)
+	at ✽.I am logged in as a "formateur"(classpath:com/oxiane/oxcafe/features/training_sessions.feature:44)
+
+Manage Training Sessions with Ox-CAFE.Edit a training session -- Time elapsed: 0.003 s <<< ERROR!
+io.cucumber.java.PendingException: TODO: implement me
+	at com.oxiane.oxcafe.steps.TrainingSessionSteps.i_am_logged_in_as_a(TrainingSessionSteps.java:11)
+	at ✽.I am logged in as a "formateur"(classpath:com/oxiane/oxcafe/features/training_sessions.feature:51)
+
+Manage Training Sessions with Ox-CAFE.Remove a trainee from an active session -- Time elapsed: 0.004 s <<< ERROR!
+io.cucumber.java.PendingException: TODO: implement me
+	at com.oxiane.oxcafe.steps.TrainingSessionSteps.i_am_logged_in_as_a(TrainingSessionSteps.java:11)
+	at ✽.I am logged in as a "formateur"(classpath:com/oxiane/oxcafe/features/training_sessions.feature:58)
+
+Manage Training Sessions with Ox-CAFE.Add a new trainee to an active session -- Time elapsed: 0.004 s <<< ERROR!
+io.cucumber.java.PendingException: TODO: implement me
+	at com.oxiane.oxcafe.steps.TrainingSessionSteps.i_am_logged_in_as_a(TrainingSessionSteps.java:11)
+	at ✽.I am logged in as a "formateur"(classpath:com/oxiane/oxcafe/features/training_sessions.feature:66)
+
