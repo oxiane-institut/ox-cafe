@@ -3,6 +3,12 @@ This document intends to explain the flow of requests necessary in order to crea
 
 Because I'm doing this locally, the flow of creating a new Coder Session is more-or-less mocked by deploying a workspace that uses getting started template provided by Coder that creates a Docker container. These API requests will indeed need to be tested on the real environment. It remains a task to figure how to repeatadly do so.
 
+## Prereqs
+- Make sure Postman is installed
+- Make sure Docker and Coder are running according to the [Getting Started of Coder](https://coder.com/docs/tutorials/quickstart)
+- Import the [Postman Coder API Collection](/General%20Tests.postman_collection.json)
+- Import the [Postman Coder API Local Environment Config](/ox-cafe-local.postman_environment.json)
+
 ## Inputs
 The identified inputs that are needed to create a new Session (a workspace representing the session).
 1. The identifiable name of the training
