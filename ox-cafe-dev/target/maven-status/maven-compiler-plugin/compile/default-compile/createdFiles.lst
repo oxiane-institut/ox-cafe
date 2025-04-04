@@ -1,0 +1,5 @@
+com/oxiane/oxcafe/OxCafeApplication.class
+com/oxiane/oxcafe/repository/TrainingSessionRepository.class
+com/oxiane/oxcafe/model/TrainingSession.class
+com/oxiane/oxcafe/controller/TrainingSessionController.class
+com/oxiane/oxcafe/service/TrainingSessionService.class

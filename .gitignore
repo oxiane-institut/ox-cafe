@@ -1,9 +1,1 @@
 .DS_Store
-/target/
-/.idea/
-/*.iml
-*.log
-*.class
-*.jar
-*.war
-*.ear

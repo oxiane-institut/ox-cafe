@@ -10,12 +10,12 @@ OxForm via Coder fonctionne bien mais n'est pas assez user-friendly. Donc Ox-CAF
 Pour plus d'informations sur OxForm : (TODO: lien vers oxform)
 
 ## Getting started
-La collection Postman pour le Coder API dans notre but de créer des workspaces: [ICI](CoderAPI/General Tests.postman_collection.json)
+La collection Postman pour le Coder API dans notre but de créer des workspaces: [ICI](ox-cafe-doc/CoderAPI/General Tests.postman_collection.json)
 
 ## Visuals
-![High-level architecture Ox-CAFE along with OxForm](Images/OxCafeArchiHighLevel.png)
+![High-level architecture Ox-CAFE along with OxForm](ox-cafe-doc/Images/OxCafeArchiHighLevel.png)
 
-Les maquettes de l'UX pour Ox-CAFE se trouve dans [ce pdf](Documentation/OX Cafe.pdf)
+Les maquettes de l'UX pour Ox-CAFE se trouve dans [ce pdf](ox-cafe-doc/Documentation/OX Cafe.pdf)
 
 ## Installation et Deploiement
 (TODO: comment deployer Ox-CAFE)
