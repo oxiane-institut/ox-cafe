@@ -26,6 +26,12 @@ Un formateur doit avoir la possibilité de lancer une session pour son cours
 
 ### Addition d'un nouvelle stagaire (et donc nouvelle VM) dans une session existant
 
+## Architectual Components
+1. Front (Angular)
+2. Back (Spring Boot)
+3. Ox-CAFE DB (postgres)
+4. Brique pour environment (terraform, init-script?)
+
 ## Support
 
 ## Roadmap
