@@ -3,11 +3,10 @@
 ## Description
 Création et Administration de Formation Environments (CAFE)
 
-Ox-Cafe sert comme interface utilisateur pour le stack Coder qui crée les environments de formations depuis template (vms, serveurs git, keycloak, configurations reseau, etc)
+Ox-cafe sert d'interface utilisateur pour le stack Coder de création d'environments de formations depuis un template (vms, serveurs git, keycloak, configurations reseau, etc)
 
-OxForm via Coder fonctionne bien mais n'est pas assez user-friendly. Donc Ox-CAFE va permettre d'avoir une interface qui communique avec l'API de OxForm.
-
-Pour plus d'informations sur OxForm : (TODO: lien vers oxform)
+Pourtant l'IHM Coder permet de réaliser chaque état; elle n'est pas assez user-friendly. 
+Ox-Cafe va permettre de supplenter L'IHM Coder en communiquant ditectement avec l'API Coder pour envoyer les ordres adéquats.
 
 ## Getting started
 La collection Postman pour le Coder API dans notre but de créer des workspaces: [ICI](ox-cafe-doc/CoderAPI/General Tests.postman_collection.json)

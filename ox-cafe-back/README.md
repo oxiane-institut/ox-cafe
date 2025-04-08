@@ -18,7 +18,7 @@ Ox-Form represente la partie infrastructure via Coder qui permettre de deployer 
 - [Les templates pour création des VMs stagiares](https://git.clever-age.net/oxiane/gitlab-oxiane/formation/tools/coder-template/-/tree/master)
 
 ### rôle du Coder Admin
-Le CoderAdmin est un server Coder mis à disposition comme partie de l'infrastructure OX-FORM. Sa responsibilité primaire est de deployer les environments de formations (les CoderEnfants avec ses ressources) à partir de templates pré-existants.
+Le CoderAdmin est un server Coder mis à disposition comme partie de l'infrastructure de création de VMs Stagiaires. Sa responsibilité primaire est de deployer les environments de formations (les CoderEnfants avec ses ressources) à partir de templates pré-existants.
 
 ox-cafe-back doit avoir un acces à l'API exposé par CoderAdmin.
 - url d'accès
