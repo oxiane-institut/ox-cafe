@@ -49,3 +49,25 @@ Suite au déploiement il faut récuperer les informations suivants:
 - API key pour acceder à Coder API
 - L'url où c'est déployé
 
+# Technique pour le projet
+
+### Docker
+Les installations de Docker et de Docker Desktop sur le poste sont à prévoir.
+(voir https://docs.docker.com/desktop/setup/install/mac-install/)
+
+Le docker-compose.yaml installe dans docker :
+- la base de données PostgreSQL dans docker.
+- pgAdmin pour accéder au données
+
+Pour déployer l'image PostgreSQL dans docker : docker-compose up -d
+Pour vérifier le fonctionnement du contener : docker ps
+Pour arrêter le conteneur : docker-compose down
+
+### Connection entre pgAdmin et PostgreSQL :
+- host : postgres-container
+- port : voir docker-compose.yaml
+- username : voir docker-compose.yaml
+- password : voir docker-compose.yaml 
+
+Pour accéder à pgAdmin : http://localhost:5050
+
