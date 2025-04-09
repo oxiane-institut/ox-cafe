@@ -51,3 +51,4 @@ Les use case sont stocké dans le document [Réflexion Environments de Formation
 - Gilbert Minh - conception de OxForm Coder et dessins archis pour Ox-CAFE
 - Aurelie De Paz - conception maquette pour UX Ox-CAFE
 - Frédéric Lannic - requirements collecting and pilotage Ox-CAFE
+- Scott Messner - dev back, specification, testing, ci/cd
