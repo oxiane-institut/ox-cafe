@@ -2,7 +2,7 @@ import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 
 @Component({
-  selector: 'app-training-environment-form',
+  selector: 'oxi-training-environment-form',
   standalone: true,
   imports: [FormsModule],
   templateUrl: './training-environment-form.component.html',
