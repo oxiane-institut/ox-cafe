@@ -496,6 +496,72 @@
 			"response": []
 		},
 		{
+			"name": "Create CoderEnfant",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"const json = pm.response.json();\r",
+							"\r",
+							"// Validate raw body sent in the request, be it form-data or JSON\r",
+							"pm.test(\"`form` should contain the correct form data\", function () {\r",
+							"    pm.expect(json.form).to.be.an('object');\r",
+							"    pm.expect(json.form.foo1).to.eql('bar1');\r",
+							"    pm.expect(json.form.foo2).to.eql('bar2');\r",
+							"});\r",
+							"\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					},
+					{
+						"key": "Accept",
+						"value": "application/json",
+						"type": "text"
+					},
+					{
+						"key": "Coder-Session-Token",
+						"value": "{{baseToken}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"automatic_updates\": \"always\",\n  \"name\": \"{{templateName}}-{{trainingDateTrimmed}}\",\n  \"template_id\": \"60affe5c-4b7b-4438-b154-ffad8188ab21\",\n  \"rich_parameter_values\": [\n    {\n      \"name\": \"trainee_emails\",\n      \"value\": \"spizeuil@clever-age.com\"\n    },\n    {\n        \"name\": \"template_name\",\n        \"value\": \"{{templateName}}\"\n    }\n  ]\n}\n"
+				},
+				"url": {
+					"raw": "https://{{baseUrl}}/api/v2/organizations/{{baseOrganization}}/members/{{trainerHandle}}/workspaces",
+					"protocol": "https",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"api",
+						"v2",
+						"organizations",
+						"{{baseOrganization}}",
+						"members",
+						"{{trainerHandle}}",
+						"workspaces"
+					]
+				},
+				"description": "The tests in this request validate that the request body sent as form-data is valid."
+			},
+			"response": []
+		},
+		{
 			"name": "Create New User",
 			"event": [
 				{
@@ -557,30 +623,26 @@
 			"response": []
 		}
 	],
-	"variable": [
+	"event": [
 		{
-			"key": "baseUrl",
-			"value": "https://postman-echo.com"
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					""
+				]
+			}
 		},
 		{
-			"key": "baseToken",
-			"value": "2OGY1AXSLT-iTuXeYlT0wtuln8JB5p6dO",
-			"type": "default"
-		},
-		{
-			"key": "baseOrganization",
-			"value": "coder",
-			"type": "default"
-		},
-		{
-			"key": "baseOrganizationId",
-			"value": "b38aeeef-b0d1-429e-bd1e-c940ccac1665",
-			"type": "default"
-		},
-		{
-			"key": "defaultPassword",
-			"value": "test",
-			"type": "default"
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					""
+				]
+			}
 		}
 	]
 }
