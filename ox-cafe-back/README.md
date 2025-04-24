@@ -49,10 +49,10 @@ Suite au déploiement il faut récuperer les informations suivants:
 - API key pour acceder à Coder API
 - L'url où c'est déployé
 
-# Technique pour le projet
+# Informations techniques pour le projet
 
 ### Docker
-Les installations de Docker et de Docker Desktop sur le poste sont à prévoir.
+Les installations de Docker et de Docker Desktop sur le poste de développement sont à prévoir.
 (voir https://docs.docker.com/desktop/setup/install/mac-install/)
 
 Le docker-compose.yaml installe dans docker :
@@ -64,10 +64,18 @@ Pour vérifier le fonctionnement du contener : docker ps
 Pour arrêter le conteneur : docker-compose down
 
 ### Connection entre pgAdmin et PostgreSQL :
-- host : postgres-container
-- port : voir docker-compose.yaml
-- username : voir docker-compose.yaml
-- password : voir docker-compose.yaml 
+- host : voir docker-compose.yaml (postgres -> container_name)
+- port : voir docker-compose.yaml (postgres -> ports)
+- username : voir docker-compose.yaml (postgres -> environment -> POSTGRES_USER)
+- password : voir docker-compose.yaml (postgres -> environment -> POSTGRES_PASSWORD)
 
 Pour accéder à pgAdmin : http://localhost:5050
+
+| Exemple accès à ox-cafe-db avec pg-admin | 
+|:---------------:| 
+| ![image info](./resources/docker/capture1.png)| 
+| ![image info](./resources/docker/capture2.png) | 
+| ![image info](./resources/docker/capture3.png) | 
+| ![image info](./resources/docker/capture4.png) | 
+
 
