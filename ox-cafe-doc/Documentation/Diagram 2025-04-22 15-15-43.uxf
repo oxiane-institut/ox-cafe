@@ -1,0 +1,96 @@
+<diagram program="umletino" version="15.1"><zoom_level>13</zoom_level><element><id>UMLClass</id><coordinates><x>295</x><y>221</y><w>169</w><h>260</h></coordinates><panel_attributes>?Session?
+--
+- titre
+- début
+- durée
+- /fin
+- idWorkspace
+--
++ cloturer()
++ démarrer()
++ stopper()
++ provisionner()
++ statut()
++ ajouterStagiaire()</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>672</x><y>182</y><w>182</w><h>91</h></coordinates><panel_attributes>Stagiaire
+--
+- email
+- password</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>672</x><y>78</y><w>182</w><h>91</h></coordinates><panel_attributes>Formateur
+--
+- email
+- password</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLNote</id><coordinates><x>1088</x><y>585</y><w>468</w><h>364</h></coordinates><panel_attributes>J'ai besoin de créer :
+ - un ensemble de vms
+ -  pour certaines personnes
+ - pendant un certain temps
+ - pour le compte d'un organisateur
+
+
+
+pour une formation
+pour une démo, un aperox
+un test
+etc
+
+la durée : de 1h jusqu'à 1 mois
+
+On veut préciser les caractéristiques (de manière simple)
+    liste de types d'env</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>542</x><y>546</y><w>247</w><h>104</h></coordinates><panel_attributes>**Type d'environnement**
+--
+- nom
+- descriptif
+- templateName</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>1127</x><y>286</y><w>143</w><h>156</h></coordinates><panel_attributes>VM
+--
+- statut
+- url
+--
++ stopper()
++ démarrer()
++ verifierStatus()
+</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>841</x><y>182</y><w>312</w><h>156</h></coordinates><panel_attributes>lt=&lt;-
+m1=1</panel_attributes><additional_attributes>220;100;10;10</additional_attributes></element><element><id>Relation</id><coordinates><x>451</x><y>195</y><w>247</w><h>117</h></coordinates><panel_attributes>lt=&lt;-
+m1=*</panel_attributes><additional_attributes>170;10;10;70</additional_attributes></element><element><id>Relation</id><coordinates><x>386</x><y>91</y><w>312</w><h>156</h></coordinates><panel_attributes>lt=&lt;-
+m1=1</panel_attributes><additional_attributes>220;10;10;100</additional_attributes></element><element><id>Relation</id><coordinates><x>399</x><y>468</y><w>169</w><h>117</h></coordinates><panel_attributes>lt=&lt;-
+m1=1</panel_attributes><additional_attributes>110;70;10;10</additional_attributes></element><element><id>Relation</id><coordinates><x>841</x><y>78</y><w>312</w><h>247</h></coordinates><panel_attributes>lt=&lt;-
+m1=0..1</panel_attributes><additional_attributes>220;170;10;10</additional_attributes></element><element><id>Relation</id><coordinates><x>776</x><y>338</y><w>377</w><h>247</h></coordinates><panel_attributes>&lt;&lt;décrit&gt;&gt;
+lt=&lt;..
+m1=1</panel_attributes><additional_attributes>270;10;10;170</additional_attributes></element><element><id>UMLClass</id><coordinates><x>672</x><y>0</y><w>182</w><h>65</h></coordinates><panel_attributes>Demandeur
+--
+- nom</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>386</x><y>13</y><w>312</w><h>234</h></coordinates><panel_attributes>lt=&lt;-
+m1=1</panel_attributes><additional_attributes>220;10;10;160</additional_attributes></element><element><id>UMLClass</id><coordinates><x>269</x><y>767</y><w>208</w><h>130</h></coordinates><panel_attributes>OxCafe
+--
+--
++ creerSession()
++ sessions()
++ cloturer(Session)</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>282</x><y>468</y><w>65</w><h>325</h></coordinates><panel_attributes>lt=&lt;-
+m1=*</panel_attributes><additional_attributes>30;10;10;230</additional_attributes></element><element><id>Relation</id><coordinates><x>464</x><y>637</y><w>143</w><h>169</h></coordinates><panel_attributes>lt=&lt;-
+m1=*</panel_attributes><additional_attributes>90;10;10;110</additional_attributes></element><element><id>UMLClass</id><coordinates><x>776</x><y>767</y><w>130</w><h>117</h></coordinates><panel_attributes>APICoder
+--
++ connect()
++ creerVM()
++ getStatus()</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>464</x><y>754</y><w>338</w><h>52</h></coordinates><panel_attributes>&lt;&lt;dependency&gt;&gt;
+lt=&lt;..</panel_attributes><additional_attributes>240;20;10;20</additional_attributes></element><element><id>Relation</id><coordinates><x>451</x><y>312</y><w>702</w><h>104</h></coordinates><panel_attributes>/vms
+lt=&lt;-
+m1=*</panel_attributes><additional_attributes>520;10;10;60</additional_attributes></element><element><id>UMLGeneric</id><coordinates><x>412</x><y>1053</y><w>130</w><h>39</h></coordinates><panel_attributes>_:OxCafe</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>464</x><y>1079</y><w>39</w><h>962</h></coordinates><panel_attributes>lt=.</panel_attributes><additional_attributes>10;10;10;720</additional_attributes></element><element><id>Relation</id><coordinates><x>230</x><y>1222</y><w>273</w><h>52</h></coordinates><panel_attributes>lt=&lt;-
+creerSession()</panel_attributes><additional_attributes>190;20;10;20</additional_attributes></element><element><id>UMLGeneric</id><coordinates><x>646</x><y>1261</y><w>130</w><h>39</h></coordinates><panel_attributes>_:Session_</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>477</x><y>1248</y><w>195</w><h>52</h></coordinates><panel_attributes>lt=&lt;-
+new</panel_attributes><additional_attributes>130;20;10;20</additional_attributes></element><element><id>Relation</id><coordinates><x>698</x><y>1339</y><w>377</w><h>52</h></coordinates><panel_attributes>lt=&lt;-
+creerEnvSession()</panel_attributes><additional_attributes>270;20;10;20</additional_attributes></element><element><id>Relation</id><coordinates><x>698</x><y>1287</y><w>39</w><h>702</h></coordinates><panel_attributes>lt=.</panel_attributes><additional_attributes>10;10;10;520</additional_attributes></element><element><id>UMLGeneric</id><coordinates><x>984</x><y>1196</y><w>130</w><h>39</h></coordinates><panel_attributes>_:APICoder_</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>1036</x><y>1222</y><w>39</w><h>754</h></coordinates><panel_attributes>lt=.</panel_attributes><additional_attributes>10;10;10;560</additional_attributes></element><element><id>UMLActor</id><coordinates><x>9</x><y>2119</y><w>91</w><h>143</h></coordinates><panel_attributes>Admin</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLActor</id><coordinates><x>139</x><y>2002</y><w>117</w><h>143</h></coordinates><panel_attributes>Gestionnaire</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLUseCase</id><coordinates><x>646</x><y>2015</y><w>273</w><h>65</h></coordinates><panel_attributes>Créer des sessions</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>217</x><y>2028</y><w>455</w><h>52</h></coordinates><panel_attributes></panel_attributes><additional_attributes>10;20;330;20</additional_attributes></element><element><id>UMLUseCase</id><coordinates><x>646</x><y>2171</y><w>273</w><h>78</h></coordinates><panel_attributes>Gérer ma session
+ (démarrer, stopper, cloturer)</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>217</x><y>2041</y><w>455</w><h>195</h></coordinates><panel_attributes></panel_attributes><additional_attributes>10;10;330;130</additional_attributes></element><element><id>UMLUseCase</id><coordinates><x>646</x><y>2093</y><w>273</w><h>65</h></coordinates><panel_attributes>Ajouter des stagiaires</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>217</x><y>2041</y><w>455</w><h>104</h></coordinates><panel_attributes></panel_attributes><additional_attributes>10;10;330;60</additional_attributes></element><element><id>UMLActor</id><coordinates><x>139</x><y>2223</y><w>91</w><h>143</h></coordinates><panel_attributes>Formateur</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>178</x><y>2080</y><w>39</w><h>169</h></coordinates><panel_attributes>lt=-&gt;&gt;</panel_attributes><additional_attributes>10;110;10;10</additional_attributes></element><element><id>UMLUseCase</id><coordinates><x>646</x><y>2275</y><w>273</w><h>78</h></coordinates><panel_attributes>Gérer des vms
+(démarrer, stopper)</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>204</x><y>2262</y><w>468</w><h>78</h></coordinates><panel_attributes></panel_attributes><additional_attributes>10;10;340;40</additional_attributes></element><element><id>Relation</id><coordinates><x>698</x><y>1365</y><w>377</w><h>52</h></coordinates><panel_attributes>lt=&lt;.
+url ou id de workspace</panel_attributes><additional_attributes>10;20;270;20</additional_attributes></element><element><id>Relation</id><coordinates><x>230</x><y>1105</y><w>260</w><h>52</h></coordinates><panel_attributes>lt=&lt;-
+envTypes()</panel_attributes><additional_attributes>180;20;10;20</additional_attributes></element><element><id>UMLActor</id><coordinates><x>48</x><y>1066</y><w>117</w><h>143</h></coordinates><panel_attributes>Demandeur</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLGeneric</id><coordinates><x>191</x><y>1053</y><w>130</w><h>39</h></coordinates><panel_attributes>_:FrontEnd</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>230</x><y>1079</y><w>39</w><h>793</h></coordinates><panel_attributes>lt=.</panel_attributes><additional_attributes>10;590;10;10</additional_attributes></element><element><id>Relation</id><coordinates><x>477</x><y>1430</y><w>325</w><h>65</h></coordinates><panel_attributes>lt=&lt;-
+new
+(pour chaque stagiaire)</panel_attributes><additional_attributes>230;20;10;20</additional_attributes></element><element><id>UMLGeneric</id><coordinates><x>776</x><y>1443</y><w>130</w><h>39</h></coordinates><panel_attributes>_:VM_</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>828</x><y>1469</y><w>39</w><h>507</h></coordinates><panel_attributes>lt=.</panel_attributes><additional_attributes>10;10;10;370</additional_attributes></element><element><id>Relation</id><coordinates><x>711</x><y>1586</y><w>156</w><h>52</h></coordinates><panel_attributes>lt=&lt;-
+démarrer</panel_attributes><additional_attributes>100;20;10;20</additional_attributes></element><element><id>UMLGeneric</id><coordinates><x>464</x><y>1105</y><w>26</w><h>39</h></coordinates><panel_attributes></panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLGeneric</id><coordinates><x>464</x><y>1248</y><w>26</w><h>247</h></coordinates><panel_attributes></panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLGeneric</id><coordinates><x>698</x><y>1599</y><w>26</w><h>78</h></coordinates><panel_attributes></panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>230</x><y>1547</y><w>260</w><h>52</h></coordinates><panel_attributes>lt=&lt;-
+démarrerSession()</panel_attributes><additional_attributes>180;20;10;20</additional_attributes></element><element><id>UMLGeneric</id><coordinates><x>464</x><y>1573</y><w>26</w><h>78</h></coordinates><panel_attributes></panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>477</x><y>1573</y><w>247</w><h>52</h></coordinates><panel_attributes>lt=&lt;-
+démarrer</panel_attributes><additional_attributes>170;20;10;20</additional_attributes></element><element><id>Relation</id><coordinates><x>828</x><y>1612</y><w>247</w><h>52</h></coordinates><panel_attributes>lt=&lt;-
+creerWorkspaceStagiaire</panel_attributes><additional_attributes>170;20;10;20</additional_attributes></element><element><id>Relation</id><coordinates><x>828</x><y>1638</y><w>247</w><h>52</h></coordinates><panel_attributes>lt=&lt;.
+url ou id de workspace</panel_attributes><additional_attributes>10;20;170;20</additional_attributes></element><element><id>UMLDeployment</id><coordinates><x>1166</x><y>1378</y><w>247</w><h>78</h></coordinates><panel_attributes>&lt;&lt;execution environment&gt;&gt;
+WorkspaceCoder
+Session</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>1036</x><y>1404</y><w>156</w><h>39</h></coordinates><panel_attributes>lt=&lt;-</panel_attributes><additional_attributes>100;10;10;10</additional_attributes></element><element><id>UMLDeployment</id><coordinates><x>1166</x><y>1651</y><w>247</w><h>78</h></coordinates><panel_attributes>&lt;&lt;execution environment&gt;&gt;
+WorkspaceCoder
+Stagiaire</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>1036</x><y>1677</y><w>156</w><h>39</h></coordinates><panel_attributes>lt=&lt;-</panel_attributes><additional_attributes>100;10;10;10</additional_attributes></element><element><id>Relation</id><coordinates><x>698</x><y>1794</y><w>156</w><h>52</h></coordinates><panel_attributes>lt=&lt;-
+stopper()</panel_attributes><additional_attributes>100;20;10;20</additional_attributes></element><element><id>Relation</id><coordinates><x>841</x><y>1807</y><w>234</w><h>52</h></coordinates><panel_attributes>lt=&lt;-
+stopper()</panel_attributes><additional_attributes>160;20;10;20</additional_attributes></element><element><id>Relation</id><coordinates><x>698</x><y>1859</y><w>156</w><h>52</h></coordinates><panel_attributes>lt=&lt;-
+démarrer()</panel_attributes><additional_attributes>100;20;10;20</additional_attributes></element><element><id>Relation</id><coordinates><x>841</x><y>1872</y><w>234</w><h>52</h></coordinates><panel_attributes>lt=&lt;-
+démarrer()</panel_attributes><additional_attributes>160;20;10;20</additional_attributes></element><element><id>UMLGeneric</id><coordinates><x>828</x><y>1820</y><w>26</w><h>39</h></coordinates><panel_attributes></panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLGeneric</id><coordinates><x>828</x><y>1885</y><w>26</w><h>39</h></coordinates><panel_attributes></panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLFrame</id><coordinates><x>360</x><y>1664</y><w>234</w><h>208</h></coordinates><panel_attributes>CRON</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLFrame</id><coordinates><x>373</x><y>1690</y><w>195</w><h>65</h></coordinates><panel_attributes>when debut</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>464</x><y>1703</y><w>273</w><h>52</h></coordinates><panel_attributes>lt=&lt;-
+démarrer</panel_attributes><additional_attributes>190;20;10;20</additional_attributes></element><element><id>UMLFrame</id><coordinates><x>373</x><y>1768</y><w>195</w><h>65</h></coordinates><panel_attributes>when fin</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>464</x><y>1768</y><w>273</w><h>52</h></coordinates><panel_attributes>lt=&lt;-
+détruire()</panel_attributes><additional_attributes>190;20;10;20</additional_attributes></element></diagram>

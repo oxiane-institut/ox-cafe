@@ -1,0 +1,97 @@
+<div class="container mt-5">
+    <h1 class="text-primary text-center">CRÉATION D'UN ENVIRONNEMENT DE SESSION</h1>
+    <form [formGroup]="form" (ngSubmit)="submit()">
+        <div class="row g-2 mb-3">
+            <div class="col-2">
+                <label for="title" class="form-label">Titre</label>
+            </div>
+            <div class="col-10">
+                <input id="title" class="form-control" type="text" formControlName="title" />
+            </div>
+        </div>
+        <div class="row g-2 mb-3">
+            <div class="col-2">
+                <label for="requester" class="form-label">Nom du demandeur</label>
+            </div>
+            <div class="col-10">
+                <input id="requester" class="form-control" type="text" formControlName="requesterName" />
+            </div>
+        </div>
+        <div class="row g-2 mb-3">
+            <div class="col-2">
+                <label for="trainer" class="form-label">Email du formateur</label>
+            </div>
+            <div class="col-10">
+                <input id="trainer" class="form-control" type="text" formControlName="trainerEmail" />
+            </div>
+        </div>
+        <div class="row g-2 mb-3">
+            <div class="col-2">
+                <label for="password" class="form-label">Mot de passe du formateur</label>
+            </div>
+            <div class="col-10">
+                <input id="password" class="form-control" type="password" formControlName="password" />
+            </div>
+        </div>
+        <div class="row g-2 mb-3">
+            <div class="col-2">
+                <label for="startdate" class="form-label">Date de début</label>
+            </div>
+            <div class="col-6">
+                <input id="startdate" class="form-control" type="date" formControlName="startdate" />
+            </div>
+            <div class="col-4 d-flex align-items-end">
+                <button type="button" class="btn btn-primary w-100" (click)="setTomorrow()">Demain</button>
+            </div>
+        </div>
+        <div class="row g-2 mb-3">
+            <div class="col-2">
+                <label for="starttime" class="form-label">Heure du début</label>
+            </div>
+            <div class="col-10">
+                <input id="starttime" class="form-control" type="time" formControlName="starttime" />
+            </div>
+        </div>
+        <div class="row g-2 mb-3">
+            <div class="col-2">
+                <label for="duration" class="form-label">Durée</label>
+            </div>
+            <div class="col-6">
+                <input type="number" class="form-control" id="duration" formControlName="duration">
+                <div *ngIf="form.get('duration')?.invalid">
+                    <small *ngIf="form.get('duration')?.errors?.['min']">La durée doit être supérieure ou égale à
+                        1</small>
+                </div>
+            </div>
+            <div class="col-4 d-flex align-items-end">
+                <select id="durationUnit" class="form-select bg-light text-dark" formControlName="durationUnit">
+                    <option *ngFor="let durationUnit of durationUnits" [value]="durationUnit">{{ durationUnit }}
+                    </option>
+                </select>
+            </div>
+        </div>
+        <div class="row g-2 mb-3">
+            <div class="col-2">
+                <label for="trainees" class="form-label">Liste de stagiaires</label>
+            </div>
+            <div class="col-10">
+                <input id="trainees" class="form-control" type="text" formControlName="trainees" />
+            </div>
+        </div>
+        <div class="row g-2 mb-3">
+            <div class="col-2">
+                <label for="environment" class="form-label">Type d'environnement</label>
+            </div>
+            <div class="col-10">
+                <div class="input-group">
+                    <button type="button" class="btn btn-primary">Sélectionner</button>
+                    <input id="environment" class="form-control" type="text" formControlName="environment" />
+                </div>
+            </div>
+        </div>
+        <div class="d-flex justify-content-end">
+            <button type="submit" class="btn btn-primary me-2" [disabled]="form.invalid">Créer</button>
+            <button type="button" class="btn btn-secondary" (click)="cancel()">Annuler</button>
+        </div>
+    </form>
+</div>
