@@ -4,7 +4,7 @@ import { DashboardComponent } from './layout/dashboard/dashboard.component';
 import { SessionEnvironmentFormComponent } from './session-environment-form/session-environment-form.component';
 
 export const routes: Routes = [
-    { path: '', redirectTo: 'newSession', pathMatch: 'full' },
+    { path: '', redirectTo: 'login', pathMatch: 'full' },
     { path: 'login', component: LoginComponent },
     {
         path: 'newSession', component: DashboardComponent,

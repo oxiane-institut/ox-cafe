@@ -1,0 +1,20 @@
+import { AbstractControl, ValidationErrors, ValidatorFn } from '@angular/forms';
+
+export function emailListValidator(): ValidatorFn {
+    return (control: AbstractControl): ValidationErrors | null => {
+        if (!control.value) {
+            return null;
+        }
+
+        const emailPattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+        const emails = control.value.split(';').map((email: string) => email.trim());
+
+        for (const email of emails) {
+            if (!emailPattern.test(email) && email.length !== 0) {
+                return { invalidEmail: true };
+            }
+        }
+
+        return null;
+    };
+}
