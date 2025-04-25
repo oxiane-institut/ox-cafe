@@ -14,20 +14,25 @@ export class SessionEnvironmentFormComponent implements OnInit {
   today: Date = new Date();
   durationUnits = ['jours', 'heures'];
 
+  defaultFormattedToday: string = this.today.toISOString().split('T')[0];
+  defaultStartTime: string = '09:30';
+
+  // à supprimer après la démo du 25/04
+  dynamicText: string = "";
+
   constructor(private fb: FormBuilder) {
   }
 
   ngOnInit(): void {
-    const formattedToday: string = this.today.toISOString().split('T')[0];
-    const defaultStarttime: string = '09:30';
+
 
     this.form = this.fb.group({
       title: ['', Validators.required],
       requesterName: ['', Validators.required],
-      trainerEmail: ['', [Validators.required, , Validators.email]],
+      trainerEmail: ['', [Validators.required, Validators.email]],
       password: ['', Validators.required],
-      startdate: [formattedToday, Validators.required],
-      starttime: [defaultStarttime, Validators.required],
+      startdate: [this.defaultFormattedToday, Validators.required],
+      starttime: [this.defaultStartTime, Validators.required],
       duration: ['1', [Validators.required, Validators.min(1)]],
       durationUnit: [this.durationUnits[0], Validators.required],
       trainees: ['', Validators.required],
@@ -96,9 +101,24 @@ export class SessionEnvironmentFormComponent implements OnInit {
     console.log('durationUnit saisi :', this.durationUnit.value);
     console.log('trainees saisi :', this.trainees.value);
     console.log('environment saisi :', this.environment.value);
+    // à supprimer après la démo du 25/04
+    this.dynamicText = "L'ordre de création de l'env. de session \"" + this.title.value + "\" a été envoyé";
   }
 
   cancel() {
-    alert('todo: reinit form ou rappel url formulaire qd on aura une route, faites un refresh de la page en attendant');
+    this.form.reset({
+      title: '',
+      requesterName: '',
+      trainerEmail: '',
+      password: '',
+      startdate: this.defaultFormattedToday,
+      starttime: this.defaultStartTime,
+      duration: '1',
+      durationUnit: this.durationUnits[0],
+      trainees: '',
+      environment: ''
+    });
+    // à supprimer après la démo du 25/04
+    this.dynamicText = "";
   }
 }
