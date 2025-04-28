@@ -65,7 +65,7 @@ export class SessionEnvironmentFormComponent implements OnInit {
   onToggleDurationUnit(event: Event) {
     const input = event.target as HTMLInputElement;
     const isChecked = input.checked;
-    const value = isChecked ? 'heures' : 'jours';
+    const value = isChecked ? 'hours' : 'days';
     this.form.controls['durationUnit'].setValue(value);
   }
 
