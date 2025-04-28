@@ -106,17 +106,24 @@
         </div>
 
         <div class="d-flex justify-content-end">
-            <button type="submit" class="btn btn-primary me-2" [disabled]="form.invalid">Créer</button>
+            <button type="submit" class="btn btn-primary me-2"
+                [disabled]="form.invalid || formStatus() === 'submitted'">Créer</button>
             <button type="button" class="btn btn-secondary" (click)="cancel()">Annuler</button>
         </div>
 
+        <!-- Affichage des messages d'état -->
         <!-- bloc à supprimer après la démo du 25 Avril -->
-        <div class="d-flex justify-content-between" *ngIf="dynamicText">
+        <!-- control flow -->
+        <div class="d-flex justify-content-between" *ngIf="formStatus() === 'submitted'">
             <div class="mx-auto"
                 style="background-color: #007bff; height: 38px; width: 50%; padding: 0 15px; border-radius: 5px; display: flex; justify-content: center; align-items: center; color: white;">
                 <div class="mb-0">
                     {{ dynamicText }}</div>
             </div>
+        </div>
+        <div *ngIf="formStatus() === 'errorSubmission'" class="alert alert-danger">
+            Il y a une erreur dans le formulaire ou bien au niveau réseau bla bla bla.... Veuillez vérifier les champs
+            et réessayer plus tard.
         </div>
     </form>
 </div>
