@@ -1,7 +1,7 @@
 import { Routes } from '@angular/router';
-import { LoginComponent } from './content/login/login.component';
-import { DashboardComponent } from './layout/dashboard/dashboard.component';
-import { SessionEnvironmentFormComponent } from './session-environment-form/session-environment-form.component';
+import { LoginComponent } from './components/login/login.component';
+import { DashboardComponent } from './components/dashboard/dashboard.component';
+import { SessionEnvironmentFormComponent } from './components/session-environment-form/session-environment-form.component';
 
 export const routes: Routes = [
     { path: '', redirectTo: 'login', pathMatch: 'full' },

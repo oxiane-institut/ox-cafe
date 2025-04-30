@@ -1,8 +1,11 @@
 import { CommonModule } from '@angular/common';
 import { Component, effect, OnInit, signal } from '@angular/core';
 import { FormGroup, FormBuilder, Validators, ReactiveFormsModule } from '@angular/forms';
-import { emailListValidator } from '../customValidators/emailsValidators';
-import { minDateValidator } from '../customValidators/minDateValidator';
+import { emailListValidator } from '../../validators/emailsValidators';
+import { minDateValidator } from '../../validators/minDateValidator';
+import { EnvironmentService } from '../../services/environment.service';
+import { EnvironmentPayload } from '../../models/environment-payload.model';
+import { TRAINEES_SEPARATOR } from '../../constants';
 
 @Component({
   selector: 'oxi-session-environment-form',
@@ -25,11 +28,11 @@ export class SessionEnvironmentFormComponent implements OnInit {
   starttimeSignal = signal<string>(this.defaultStartTime);
 
   passwordVisible: boolean = false;
-
+  errorMessage: string = "";
   // à supprimer après la démo du 25/04
-  dynamicText: string = "";
+  successMessage: string = "";
 
-  constructor(private fb: FormBuilder) {
+  constructor(private fb: FormBuilder, private environmentService: EnvironmentService) {
     effect(() => {
       const startdate = this.startdateSignal();
       const starttime = this.starttimeSignal();
@@ -82,6 +85,17 @@ export class SessionEnvironmentFormComponent implements OnInit {
     passwordField.type = this.passwordVisible ? 'text' : 'password';
   }
 
+  private formToPayload(): EnvironmentPayload {
+    const raw = this.form.getRawValue();
+    return {
+      ...raw,
+      trainees: raw.traineesEmails
+        .split(TRAINEES_SEPARATOR)
+        .map((email: string) => email.trim())
+        .filter((email: string) => email.length > 0)
+    };
+  }
+
   private convertDateToString(date: Date) {
     return date.toISOString().split('T')[0];
   }
@@ -90,31 +104,31 @@ export class SessionEnvironmentFormComponent implements OnInit {
     return `${startdate} ${starttime}`;
   }
 
-  submit() {
+  submit(): void {
     if (this.form.valid) {
-      console.log('requesterEmail saisi :', this.requesterEmail.value);
-      console.log('trainerEmail saisi :', this.trainerEmail.value);
-      console.log('password saisi :', this.password.value);
-      console.log('startdate saisi :', this.startdate.value);
-      console.log('starttime saisi :', this.starttime.value);
-      console.log('duration saisi :', this.duration.value);
-      console.log('durationUnit saisi :', this.durationUnit.value);
-      console.log('trainees saisi :', this.traineesEmails.value);
-      console.log('environmentType saisi :', this.environmentType.value);
-      console.log('title saisi :', this.environmentName.value);
-      this.formStatus.set('submitted');
-      // à supprimer après la démo du 25/04
-      this.dynamicText = "L'ordre de création de l'env. de session \"" + this.environmentName.value + "\" a été envoyé";
-    } else {
-      this.formStatus.set('errorSubmission');
+      this.environmentService.createEnvironment(this.formToPayload()).subscribe((result) => {
+        if (result.success) {
+          console.log('✅ Environnement créé :', result.data);
+          this.form.disable();
+          this.formStatus.set('submitted');
+          // à supprimer après la démo du 25/04
+          this.successMessage = "L'ordre de création de l'env. de session \"" + this.environmentName.value + "\" a été envoyé";
+        } else {
+          console.error('❌ Erreur côté serveur :', result.error);
+          this.formStatus.set('errorSubmission');
+          this.errorMessage = result.error.status + " error - " + result.error.statusText + ". Please show console log.";
+        }
+      });
     }
   }
 
   cancel() {
     this.form.reset();
+    this.form.enable();
     this.formStatus.set('pending');
     // à supprimer après la démo du 25/04
-    this.dynamicText = "";
+    this.successMessage = "";
+    this.errorMessage = "";
   }
 
   get requesterEmail() {
