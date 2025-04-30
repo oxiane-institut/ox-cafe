@@ -13,4 +13,5 @@ spring:
     idle-timeout: 600000
     pool-name: HikariPool-ox-cafe
     max-lifetime: 1800000
-  
+frontend:
+  origin: http://x.x.x.x
