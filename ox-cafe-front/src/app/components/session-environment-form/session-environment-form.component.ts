@@ -1,8 +1,8 @@
 import { CommonModule } from '@angular/common';
 import { Component, effect, OnInit, signal } from '@angular/core';
 import { FormGroup, FormBuilder, Validators, ReactiveFormsModule } from '@angular/forms';
-import { emailListValidator } from '../../validators/emailsValidators';
-import { minDateValidator } from '../../validators/minDateValidator';
+import { emailListValidator } from '../../validators/emails.validator';
+import { minDateValidator } from '../../validators/min.date.validator';
 import { EnvironmentService } from '../../services/environment.service';
 import { EnvironmentPayload } from '../../models/environment-payload.model';
 import { TRAINEES_SEPARATOR } from '../../constants';
