@@ -12,35 +12,53 @@ public class EnvironmentDTO {
     @Email(message = "Requester email must be valid")
     private String requesterEmail;
 
+    @NotNull(message = "Trainer name is required")
+    @Size(min = 1, message = "Trainer name cannot be empty")
+    private String trainerName;
+
     @NotNull(message = "Trainer email is required")
     @Email(message = "Trainer email must be valid")
     private String trainerEmail;
 
     @NotNull(message = "Password is required")
+    @Size(min = 1, message = "Password cannot be empty")
     private String password;
 
     @NotNull(message = "Start date is required")
+    @Size(min = 1, message = "Start date  cannot be empty")
     private String startdate;
 
     @NotNull(message = "Start time is required")
+    @Size(min = 1, message = "Start time cannot be empty")
     private String starttime;
 
     @NotNull(message = "Duration is required")
     private Integer duration;
 
     @NotNull(message = "Duration unit is required")
+    @Size(min = 1, message = "Duration unit be empty")
     private String durationUnit;
 
     @NotNull(message = "Environment type is required")
+    @Size(min = 1, message = "Environment type be empty")
     private String environmentType;
 
     @NotNull(message = "Environment name is required")
     @Size(min = 1, message = "Environment name cannot be empty")
+    @Size(max = 32, message = "Environment name must be at most 32 characters long")
     private String environmentName;
 
     @NotNull(message = "The list of trainees must not be null")
     @Size(min = 1, message = "There must be at least one trainee")
     private List<String> trainees;
+
+    public String getTrainerName() {
+        return trainerName;
+    }
+
+    public void setTrainerName(String trainerName) {
+        this.trainerName = trainerName;
+    }
 
     public List<String> getTrainees() {
         return trainees;

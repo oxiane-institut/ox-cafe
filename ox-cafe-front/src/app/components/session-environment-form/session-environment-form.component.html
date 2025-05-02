@@ -12,6 +12,15 @@
         </div>
         <div class="row g-2 mb-3">
             <div class="col-2">
+                <label for="trainerName" class="form-label">Prénom / nom du formateur</label>
+            </div>
+            <div class="col-10">
+                <input id="trainerName" class="form-control" type="text" formControlName="trainerName"
+                    [ngClass]="{'is-invalid': form.get('trainerName')?.invalid && form.get('trainerName')?.touched}" />
+            </div>
+        </div>
+        <div class="row g-2 mb-3">
+            <div class="col-2">
                 <label for="trainerEmail" class="form-label">Email du formateur</label>
             </div>
             <div class="col-10">
