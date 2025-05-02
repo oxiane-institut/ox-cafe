@@ -6,6 +6,9 @@ import { minDateValidator } from '../../validators/minDateValidator';
 import { EnvironmentService } from '../../services/environment.service';
 import { EnvironmentPayload } from '../../models/environment-payload.model';
 import { TRAINEES_SEPARATOR } from '../../constants';
+import { notOnlyWhitespaceValidator } from '../../validators/not-only-whitespace.validator';
+import { integerValidator } from '../../validators/integer.validator';
+import { noSpaceValidator } from '../../validators/no-space.validator';
 
 @Component({
   selector: 'oxi-session-environment-form',
@@ -21,11 +24,13 @@ export class SessionEnvironmentFormComponent implements OnInit {
 
   defaultFormattedToday: string = this.today.toISOString().split('T')[0];
   defaultStartTime: string = '09:30';
-  defaultEnvironmentName = this.buildEnvironmentName(this.defaultFormattedToday, this.defaultStartTime);
+  trainerName: string = '';
+  defaultEnvironmentName = '';
 
   formStatus = signal<'submitted' | 'errorSubmission' | 'pending'>('pending');
   startdateSignal = signal<string>(this.defaultFormattedToday);
   starttimeSignal = signal<string>(this.defaultStartTime);
+  trainerNameSignal = signal<string>(this.trainerName);
 
   passwordVisible: boolean = false;
   errorMessage: string = "";
@@ -36,9 +41,10 @@ export class SessionEnvironmentFormComponent implements OnInit {
     effect(() => {
       const startdate = this.startdateSignal();
       const starttime = this.starttimeSignal();
-      if (startdate && starttime) {
-        const environmentName = `${startdate} ${starttime}`;
-        this.form.get('environmentName')?.setValue(this.buildEnvironmentName(startdate, starttime));
+      const trainerName = this.trainerNameSignal();
+
+      if (startdate && starttime && trainerName) {
+        this.form.get('environmentName')?.setValue(this.buildEnvironmentName(startdate, starttime, trainerName));
       }
     });
   }
@@ -46,15 +52,16 @@ export class SessionEnvironmentFormComponent implements OnInit {
   ngOnInit(): void {
     this.form = this.fb.nonNullable.group({
       requesterEmail: ['', [Validators.required, Validators.email]],
+      trainerName: ['', [Validators.required, notOnlyWhitespaceValidator()]],
       trainerEmail: ['', [Validators.required, Validators.email]],
-      password: ['', Validators.required],
+      password: ['', [Validators.required, notOnlyWhitespaceValidator()]],
       startdate: [this.defaultFormattedToday, [Validators.required, minDateValidator()]],
       starttime: [this.defaultStartTime, Validators.required],
-      duration: [1, [Validators.required, Validators.min(1)]],
+      duration: [1, [Validators.required, Validators.min(1), integerValidator()]],
       durationUnit: [this.defaultUnit],
       traineesEmails: ['', [Validators.required, emailListValidator()]],
-      environmentType: ['', Validators.required],
-      environmentName: [this.defaultEnvironmentName, Validators.required],
+      environmentType: ['', [Validators.required, notOnlyWhitespaceValidator()]],
+      environmentName: [this.defaultEnvironmentName, [Validators.required, Validators.maxLength(32), notOnlyWhitespaceValidator(), noSpaceValidator()]],
     });
 
     this.form.get('startdate')?.valueChanges.subscribe((newValue) => {
@@ -63,6 +70,10 @@ export class SessionEnvironmentFormComponent implements OnInit {
 
     this.form.get('starttime')?.valueChanges.subscribe((newValue) => {
       this.starttimeSignal.set(newValue);
+    });
+
+    this.form.get('trainerName')?.valueChanges.subscribe((newValue) => {
+      this.trainerNameSignal.set(newValue);
     });
   }
 
@@ -100,8 +111,32 @@ export class SessionEnvironmentFormComponent implements OnInit {
     return date.toISOString().split('T')[0];
   }
 
-  private buildEnvironmentName(startdate: string, starttime: string): string {
-    return `${startdate} ${starttime}`;
+  private buildEnvironmentName(startdate: string, starttime: string, trainerTrigram: string): string {
+    return `${this.generateTrigram(trainerTrigram)}_${startdate.replace(/\D/g, '')}_${starttime.replace(/\D/g, '')}`;
+  }
+
+  private generateTrigram(name: string): string {
+    if (!name) return '';
+
+    const normalized = name
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .toUpperCase()
+      .replace(/[^A-Z\s]/g, '');
+
+    const words = normalized
+      .trim()
+      .split(/\s+/)
+      .filter(Boolean)
+      .map(w => w.toUpperCase());
+
+    if (words.length === 1) {
+      return words[0].substring(0, 3);
+    } else if (words.length === 2) {
+      return words[0][0] + words[1].substring(0, 2);
+    } else {
+      return words[0][0] + words[1][0] + words[2][0];
+    }
   }
 
   submit(): void {
@@ -126,45 +161,10 @@ export class SessionEnvironmentFormComponent implements OnInit {
     this.form.reset();
     this.form.enable();
     this.formStatus.set('pending');
+    this.errorMessage = "";
+    this.errorMessage = "";
     // à supprimer après la démo du 25/04
     this.successMessage = "";
-    this.errorMessage = "";
-  }
-
-  get requesterEmail() {
-    return this.form.get('requesterEmail')!;
-  }
-
-  get trainerEmail() {
-    return this.form.get('trainerEmail')!;
-  }
-
-  get password() {
-    return this.form.get('password')!;
-  }
-
-  get startdate() {
-    return this.form.get('startdate')!;
-  }
-
-  get starttime() {
-    return this.form.get('starttime')!;
-  }
-
-  get duration() {
-    return this.form.get('duration')!;
-  }
-
-  get durationUnit() {
-    return this.form.get('durationUnit')!;
-  }
-
-  get traineesEmails() {
-    return this.form.get('traineesEmails')!;
-  }
-
-  get environmentType() {
-    return this.form.get('environmentType')!;
   }
 
   get environmentName() {
