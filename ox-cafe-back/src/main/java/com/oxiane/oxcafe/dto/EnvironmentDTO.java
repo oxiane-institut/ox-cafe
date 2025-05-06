@@ -1,4 +1,4 @@
-package com.oxiane.oxcafe.model;
+package com.oxiane.oxcafe.dto;
 
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotNull;
@@ -138,5 +138,22 @@ public class EnvironmentDTO {
 
     public void setEnvironmentName(String environmentName) {
         this.environmentName = environmentName;
+    }
+
+    @Override
+    public String toString() {
+        return "EnvironmentDTO{" +
+                "requesterEmail='" + requesterEmail + '\'' +
+                ", trainerName='" + trainerName + '\'' +
+                ", trainerEmail='" + trainerEmail + '\'' +
+                ", password='" + password + '\'' +
+                ", startdate='" + startdate + '\'' +
+                ", starttime='" + starttime + '\'' +
+                ", duration=" + duration +
+                ", durationUnit='" + durationUnit + '\'' +
+                ", environmentType='" + environmentType + '\'' +
+                ", environmentName='" + environmentName + '\'' +
+                ", trainees=" + trainees +
+                '}';
     }
 }
