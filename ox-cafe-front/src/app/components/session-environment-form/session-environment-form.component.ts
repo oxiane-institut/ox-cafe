@@ -112,7 +112,7 @@ export class SessionEnvironmentFormComponent implements OnInit {
   }
 
   private buildEnvironmentName(startdate: string, starttime: string, trainerTrigram: string): string {
-    return `${this.generateTrigram(trainerTrigram)}_${startdate.replace(/\D/g, '')}_${starttime.replace(/\D/g, '')}`;
+    return `${this.generateTrigram(trainerTrigram)}-${startdate.replace(/\D/g, '')}-${starttime.replace(/\D/g, '')}`;
   }
 
   private generateTrigram(name: string): string {

@@ -4,6 +4,13 @@ spring:
     driver-class-name: org.postgresql.Driver
     username: ox-cafe-admin
     password: ox-cafe-password
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
   flyway:
     enabled: true
     locations: classpath:db/migration
@@ -15,3 +22,11 @@ spring:
     max-lifetime: 1800000
 frontend:
   origin: http://x.x.x.x
+admincoder:
+    baseurl: https://coder.fmt.oxiane-institut.com/api/v2/  #  https://coder.fmt.oxiane-institut.com/ https://jsonplaceholder.typicode.com
+    baseorganisation: coder
+    trainerhandle: "flanic"
+    basetoken: qa2X4inlq3-xz9FWU7JRbGyhuq7hX0Ea3 # flanic 05.05.2025 - 30 jours
+    templateid: 60affe5c-4b7b-4438-b154-ffad8188ab21 # cf CoderChildv2, Coder-Child-Generic-v2
+
+
