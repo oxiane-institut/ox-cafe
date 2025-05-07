@@ -42,13 +42,14 @@ public class EnvironmentDTO {
     private String durationUnit;
 
     @NotNull(message = "Environment type is required")
-    @Size(min = 1, message = "Environment type be empty")
-    private String environmentType;
+    @Size(min = 1, message = "Type be empty")
+    private String type;
 
     @NotNull(message = "Environment name is required")
-    @Size(min = 1, message = "Environment name cannot be empty")
-    @Size(max = Constants.MAX_SIZE_ENVIRONMENT_NAME, message = "Environment name must be at most " + Constants.MAX_SIZE_ENVIRONMENT_NAME +" characters long")
-    private String environmentName;
+    @Size(min = 1, message = "Name cannot be empty")
+    @Size(max = Constants.MAX_SIZE_ENVIRONMENT_NAME, message = "Environment name must be at most "
+            + Constants.MAX_SIZE_ENVIRONMENT_NAME + " characters long")
+    private String name;
 
     @NotNull(message = "Trainees list is required")
     @Size(min = 1, message = "At least one trainee email must be provided")
@@ -127,20 +128,20 @@ public class EnvironmentDTO {
         this.durationUnit = durationUnit;
     }
 
-    public String getEnvironmentType() {
-        return environmentType;
+    public String getType() {
+        return type;
     }
 
-    public void setEnvironmentType(String environmentType) {
-        this.environmentType = environmentType;
+    public void setType(String type) {
+        this.type = type;
     }
 
-    public String getEnvironmentName() {
-        return environmentName;
+    public String getName() {
+        return name;
     }
 
-    public void setEnvironmentName(String environmentName) {
-        this.environmentName = environmentName;
+    public void setName(String name) {
+        this.name = name;
     }
 
     @Override
@@ -154,8 +155,8 @@ public class EnvironmentDTO {
                 ", starttime='" + starttime + '\'' +
                 ", duration=" + duration +
                 ", durationUnit='" + durationUnit + '\'' +
-                ", environmentType='" + environmentType + '\'' +
-                ", environmentName='" + environmentName + '\'' +
+                ", type='" + type + '\'' +
+                ", name='" + name + '\'' +
                 ", trainees=" + trainees +
                 '}';
     }

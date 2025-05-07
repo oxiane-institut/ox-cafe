@@ -24,8 +24,8 @@ public class Environment {
     private Integer duration;
     private String durationUnit;
 
-    private String environmentType;
-    private String environmentName;
+    private String name;
+    private String type;
 
     @ElementCollection
     @CollectionTable(name = "environment_trainees", joinColumns = @JoinColumn(name = "environment_id"))
@@ -103,20 +103,20 @@ public class Environment {
         this.durationUnit = durationUnit;
     }
 
-    public String getEnvironmentType() {
-        return environmentType;
+    public String getName() {
+        return name;
     }
 
-    public void setEnvironmentType(String environmentType) {
-        this.environmentType = environmentType;
+    public void setName(String name) {
+        this.name = name;
     }
 
-    public String getEnvironmentName() {
-        return environmentName;
+    public String getType() {
+        return type;
     }
 
-    public void setEnvironmentName(String environmentName) {
-        this.environmentName = environmentName;
+    public void setType(String type) {
+        this.type = type;
     }
 
     public List<String> getTrainees() {
@@ -139,8 +139,8 @@ public class Environment {
                 ", startTime=" + startTime +
                 ", duration=" + duration +
                 ", durationUnit='" + durationUnit + '\'' +
-                ", environmentType='" + environmentType + '\'' +
-                ", environmentName='" + environmentName + '\'' +
+                ", type='" + type + '\'' +
+                ", name='" + name + '\'' +
                 ", trainees=" + trainees +
                 '}';
     }

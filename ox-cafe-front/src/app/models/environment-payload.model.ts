@@ -6,7 +6,7 @@ export interface EnvironmentPayload {
     starttime: string;
     duration: number;
     durationUnit: 'days' | 'hours';
-    environmentType: string;
-    environmentName: string;
+    type: string;
+    name: string;
     trainees: string[];
 }

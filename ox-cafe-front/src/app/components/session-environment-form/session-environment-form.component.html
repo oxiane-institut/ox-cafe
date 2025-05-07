@@ -94,23 +94,23 @@
         </div>
         <div class="row g-2 mb-3">
             <div class="col-2">
-                <label for="environment" class="form-label">Type d'environnement</label>
+                <label for="environment" class="form-label">Type</label>
             </div>
             <div class="col-10">
                 <div class="input-group">
                     <button type="button" class="btn oxiane-blue-btn">Sélectionner</button>
-                    <input id="environmentType" class="form-control" type="text" formControlName="environmentType"
-                        [ngClass]="{'is-invalid': form.get('environmentType')?.invalid && form.get('environmentType')?.touched}" />
+                    <input id="type" class="form-control" type="text" formControlName="type"
+                        [ngClass]="{'is-invalid': form.get('type')?.invalid && form.get('type')?.touched}" />
                 </div>
             </div>
         </div>
         <div class="row g-2 mb-3">
             <div class="col-2">
-                <label for="title" class="form-label">Nom de l'environnement</label>
+                <label for="title" class="form-label">Nom</label>
             </div>
             <div class="col-10">
-                <input id="environmentName" class="form-control" type="text" formControlName="environmentName"
-                    [ngClass]="{'is-invalid': form.get('environmentName')?.invalid && form.get('environmentName')?.touched}" />
+                <input id="name" class="form-control" type="text" formControlName="name"
+                    [ngClass]="{'is-invalid': form.get('name')?.invalid && form.get('name')?.touched}" />
             </div>
         </div>
 
@@ -120,18 +120,12 @@
             <button type="button" class="btn btn-secondary" (click)="cancel()">Annuler</button>
         </div>
 
-        <!-- Affichage des messages d'état -->
-        <!-- bloc à supprimer après la démo du 25 Avril -->
-        <!-- control flow -->
-        <div class="d-flex justify-content-between" *ngIf="formStatus() === 'submitted'">
-            <div class="mx-auto"
-                style="background-color: #007bff; height: 38px; width: 50%; padding: 0 15px; border-radius: 5px; display: flex; justify-content: center; align-items: center; color: white;">
-                <div class="mb-0">
-                    {{ successMessage }}</div>
-            </div>
-        </div>
         <div *ngIf="formStatus() === 'errorSubmission'" class="alert alert-danger mt-2">
             {{ errorMessage }}
         </div>
+        <div *ngIf="formStatus() === 'submitted'" class="alert alert-secondary mt-2">
+            {{ successMessage }}
+        </div>
+
     </form>
 </div>

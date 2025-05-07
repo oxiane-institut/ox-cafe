@@ -26,7 +26,7 @@ export class SessionEnvironmentFormComponent implements OnInit {
   defaultFormattedToday: string = this.today.toISOString().split('T')[0];
   defaultStartTime: string = '09:30';
   trainerName: string = '';
-  defaultEnvironmentName = '';
+  defaultName = '';
 
   formStatus = signal<'submitted' | 'errorSubmission' | 'pending'>('pending');
   startdateSignal = signal<string>(this.defaultFormattedToday);
@@ -45,7 +45,7 @@ export class SessionEnvironmentFormComponent implements OnInit {
       const trainerName = this.trainerNameSignal();
 
       if (startdate && starttime && trainerName) {
-        this.form.get('environmentName')?.setValue(this.buildEnvironmentName(startdate, starttime, trainerName));
+        this.form.get('name')?.setValue(this.buildEnvironmentName(startdate, starttime, trainerName));
       }
     });
   }
@@ -61,8 +61,8 @@ export class SessionEnvironmentFormComponent implements OnInit {
       duration: [1, [Validators.required, Validators.min(1), integerValidator()]],
       durationUnit: [this.defaultUnit],
       traineesEmails: ['', [Validators.required, emailListValidator()]],
-      environmentType: ['', [Validators.required, notOnlyWhitespaceValidator(), noSpaceValidator()]],
-      environmentName: [this.defaultEnvironmentName, [Validators.required, Validators.maxLength(32), notOnlyWhitespaceValidator(), noSpaceValidator()]],
+      type: ['', [Validators.required, notOnlyWhitespaceValidator(), noSpaceValidator()]],
+      name: [this.defaultName, [Validators.required, Validators.maxLength(32), notOnlyWhitespaceValidator(), noSpaceValidator()]],
     });
 
     this.form.get('startdate')?.valueChanges.subscribe((newValue) => {
@@ -149,7 +149,7 @@ export class SessionEnvironmentFormComponent implements OnInit {
           this.formStatus.set('submitted');
           // à supprimer après la démo du 25/04
           console.log("result:", result);
-          this.successMessage = "L'ordre de création de l'env. de session \"" + result.data.environmentName + "\" a été envoyé";
+          this.successMessage = "L'environnement \"" + result.data.name + "\" est en cours de construction.";
         } else {
           console.error('❌ Erreur côté serveur :', result.error);
           this.formStatus.set('errorSubmission');
@@ -164,13 +164,12 @@ export class SessionEnvironmentFormComponent implements OnInit {
     this.form.enable();
     this.formStatus.set('pending');
     this.errorMessage = "";
-    this.errorMessage = "";
     // à supprimer après la démo du 25/04
     this.successMessage = "";
   }
 
-  get environmentName() {
-    return this.form.get('environmentName')!;
+  get name() {
+    return this.form.get('name')!;
   }
 
 }

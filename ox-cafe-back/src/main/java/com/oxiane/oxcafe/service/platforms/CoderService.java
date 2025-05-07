@@ -41,11 +41,11 @@ public class CoderService implements Platform {
     }
 
     @Override
-    public Environment createEnvironment(Environment environment) {
+    public Environment create(Environment environment) {
         EnvironmentCreationRequestDTO environmentCreationRequestDTO = getEnvironmentCreationRequestBodyDTO(environment);
 
         try {
-            URL url = baseurl.resolve(getEnvironmentCreationURI(baseOrganisation, trainerhandle)).toURL();
+            URL url = baseurl.resolve(getCreationURI(baseOrganisation, trainerhandle)).toURL();
             EnvironmentCreationResponseDTO responseDTO = okHttpCoderService.createWorkspace(environmentCreationRequestDTO, url);
             logger.info("✅ Creation order has been sent and accepted : " + responseDTO.name());
             return environment;
@@ -67,12 +67,16 @@ public class CoderService implements Platform {
     private EnvironmentCreationRequestDTO getEnvironmentCreationRequestBodyDTO(Environment environment) {
         return EnvironmentCreationRequestDTO.builder()
                 .automaticUpdates("always")
-                .name(environment.getEnvironmentName())
+                .name(environment.getName())
                 .templateId(templateId)
                 .richParameterValues(List.of(
                         new ParameterEnvironmentCreationDTO("trainee_emails", String.join(",", environment.getTrainees())),
-                        new ParameterEnvironmentCreationDTO("template_name", environment.getEnvironmentType())
+                        new ParameterEnvironmentCreationDTO("template_name", environment.getType())
                 ))
                 .build();
+    }
+
+    private URI getCreationURI(String baseOrganisation, String trainerHandle) throws URISyntaxException {
+        return new URI("organizations/" + baseOrganisation + "/members/" + trainerHandle + "/workspaces");
     }
 }
