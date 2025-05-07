@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, effect, OnInit, signal } from '@angular/core';
+import { Component, effect, OnInit, OnDestroy, signal } from '@angular/core';
 import { FormGroup, FormBuilder, Validators, ReactiveFormsModule } from '@angular/forms';
 import { emailListValidator } from '../../validators/emails.validator';
 import { minDateValidator } from '../../validators/min-date.validator';
@@ -10,6 +10,7 @@ import { notOnlyWhitespaceValidator } from '../../validators/not-only-whitespace
 import { integerValidator } from '../../validators/integer.validator';
 import { noSpaceValidator } from '../../validators/no-space.validator';
 import { stricterEmailValidator } from '../../validators/stricter-email.validator';
+import { Subject, takeUntil } from 'rxjs';
 
 @Component({
   selector: 'oxi-session-environment-form',
@@ -18,7 +19,8 @@ import { stricterEmailValidator } from '../../validators/stricter-email.validato
   templateUrl: './session-environment-form.component.html',
   styleUrl: './session-environment-form.component.css'
 })
-export class SessionEnvironmentFormComponent implements OnInit {
+export class SessionEnvironmentFormComponent implements OnInit, OnDestroy {
+  private destroy$ = new Subject<void>();
   form!: FormGroup;
   today: Date = new Date();
   defaultUnit: string = 'days';
@@ -35,7 +37,6 @@ export class SessionEnvironmentFormComponent implements OnInit {
 
   passwordVisible: boolean = false;
   errorMessage: string = "";
-  // à supprimer après la démo du 25/04
   successMessage: string = "";
 
   constructor(private fb: FormBuilder, private environmentService: EnvironmentService) {
@@ -65,17 +66,28 @@ export class SessionEnvironmentFormComponent implements OnInit {
       name: [this.defaultName, [Validators.required, Validators.maxLength(32), notOnlyWhitespaceValidator(), noSpaceValidator()]],
     });
 
-    this.form.get('startdate')?.valueChanges.subscribe((newValue) => {
-      this.startdateSignal.set(newValue);
-    });
+    this.form.get('startdate')?.valueChanges
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((newValue) => {
+        this.startdateSignal.set(newValue);
+      });
 
-    this.form.get('starttime')?.valueChanges.subscribe((newValue) => {
-      this.starttimeSignal.set(newValue);
-    });
+    this.form.get('starttime')?.valueChanges
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((newValue) => {
+        this.starttimeSignal.set(newValue);
+      });
 
-    this.form.get('trainerName')?.valueChanges.subscribe((newValue) => {
-      this.trainerNameSignal.set(newValue);
-    });
+    this.form.get('trainerName')?.valueChanges
+      .pipe(takeUntil(this.destroy$))
+      .subscribe((newValue) => {
+        this.trainerNameSignal.set(newValue);
+      });
+  }
+
+  ngOnDestroy(): void {
+    this.destroy$.next();
+    this.destroy$.complete();
   }
 
   onToggleDurationUnit(event: Event) {
@@ -164,7 +176,6 @@ export class SessionEnvironmentFormComponent implements OnInit {
     this.form.enable();
     this.formStatus.set('pending');
     this.errorMessage = "";
-    // à supprimer après la démo du 25/04
     this.successMessage = "";
   }
 
