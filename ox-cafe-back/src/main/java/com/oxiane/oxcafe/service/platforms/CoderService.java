@@ -1,8 +1,8 @@
 package com.oxiane.oxcafe.service.platforms;
 
-import com.oxiane.oxcafe.dto.coder.EnvironmentCreationRequestBodyDTO;
+import com.oxiane.oxcafe.dto.coder.EnvironmentCreationRequestDTO;
 import com.oxiane.oxcafe.dto.coder.EnvironmentCreationResponseDTO;
-import com.oxiane.oxcafe.dto.coder.ParameterWorkspaceRequestDTO;
+import com.oxiane.oxcafe.dto.coder.ParameterEnvironmentCreationDTO;
 import com.oxiane.oxcafe.exception.ApiException;
 import com.oxiane.oxcafe.model.Environment;
 import com.oxiane.oxcafe.service.Platform;
@@ -41,36 +41,37 @@ public class CoderService implements Platform {
     }
 
     @Override
-    public void createEnvironment(Environment environment) {
-        EnvironmentCreationRequestBodyDTO environmentCreationRequestBodyDTO = getEnvironmentCreationRequestBodyDTO(environment);
+    public Environment createEnvironment(Environment environment) {
+        EnvironmentCreationRequestDTO environmentCreationRequestDTO = getEnvironmentCreationRequestBodyDTO(environment);
 
         try {
             URL url = baseurl.resolve(getEnvironmentCreationURI(baseOrganisation, trainerhandle)).toURL();
-            EnvironmentCreationResponseDTO responseDTO = okHttpCoderService.createWorkspace(environmentCreationRequestBodyDTO, url);
-            logger.info("✅ Workspace créé : " + responseDTO.name());
+            EnvironmentCreationResponseDTO responseDTO = okHttpCoderService.createWorkspace(environmentCreationRequestDTO, url);
+            logger.info("✅ Creation order has been sent and accepted : " + responseDTO.name());
+            return environment;
         } catch (IOException e) {
-            String msg = "🚨 Erreur réseau : " + e.getMessage();
+            String msg = "🚨 Network error : " + e.getMessage();
             logger.error(msg);
             throw new RuntimeException(msg);
         } catch (URISyntaxException e) {
-            String msg = "🚨 Erreur url : " + e.getMessage();
+            String msg = "🚨 URL error : " + e.getMessage();
             logger.error(msg);
             throw new RuntimeException(msg);
         } catch (ApiException e) {
-            String msg = "❌ Appel API échoué [" + e.getStatusCode() + "] : " + e.getBody();
+            String msg = "❌ API call failed [" + e.getStatusCode() + "] : " + e.getBody();
             logger.error(msg);
             throw new RuntimeException(msg);
         }
     }
 
-    private EnvironmentCreationRequestBodyDTO getEnvironmentCreationRequestBodyDTO(Environment environment) {
-        return EnvironmentCreationRequestBodyDTO.builder()
+    private EnvironmentCreationRequestDTO getEnvironmentCreationRequestBodyDTO(Environment environment) {
+        return EnvironmentCreationRequestDTO.builder()
                 .automaticUpdates("always")
                 .name(environment.getEnvironmentName())
                 .templateId(templateId)
                 .richParameterValues(List.of(
-                        new ParameterWorkspaceRequestDTO("trainee_emails", String.join(",", environment.getTrainees())),
-                        new ParameterWorkspaceRequestDTO("template_name", environment.getEnvironmentType())
+                        new ParameterEnvironmentCreationDTO("trainee_emails", String.join(",", environment.getTrainees())),
+                        new ParameterEnvironmentCreationDTO("template_name", environment.getEnvironmentType())
                 ))
                 .build();
     }

@@ -91,7 +91,6 @@
             <artifactId>jackson-datatype-jsr310</artifactId>
             <version>2.15.2</version> <!-- pour ZonedDateTime -->
         </dependency>
-        <!-- fin okHttp -->
 
         <!-- Testing Dependencies -->
         <dependency>

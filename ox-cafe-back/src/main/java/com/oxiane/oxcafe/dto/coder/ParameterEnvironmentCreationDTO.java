@@ -2,14 +2,14 @@ package com.oxiane.oxcafe.dto.coder;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 
-public class ParameterWorkspaceRequestDTO {
+public class ParameterEnvironmentCreationDTO {
     @JsonProperty("name")
     private String name;
 
     @JsonProperty("value")
     private String value;
 
-    public ParameterWorkspaceRequestDTO(String name, String value) {
+    public ParameterEnvironmentCreationDTO(String name, String value) {
         this.name = name;
         this.value = value;
     }

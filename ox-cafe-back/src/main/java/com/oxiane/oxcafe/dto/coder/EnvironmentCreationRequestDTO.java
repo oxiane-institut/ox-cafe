@@ -4,7 +4,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 
 import java.util.List;
 
-public class EnvironmentCreationRequestBodyDTO {
+public class EnvironmentCreationRequestDTO {
 
     @JsonProperty("automatic_updates")
     private final String automaticUpdates;
@@ -16,13 +16,13 @@ public class EnvironmentCreationRequestBodyDTO {
     private final String templateId;
 
     @JsonProperty("rich_parameter_values")
-    private final List<ParameterWorkspaceRequestDTO> richParameterWorkspaceRequestDTOValues;
+    private final List<ParameterEnvironmentCreationDTO> richParameterEnvironmentCreationDTOValues;
 
-    private EnvironmentCreationRequestBodyDTO(Builder builder) {
+    private EnvironmentCreationRequestDTO(Builder builder) {
         this.automaticUpdates = builder.automaticUpdates;
         this.name = builder.name;
         this.templateId = builder.templateId;
-        this.richParameterWorkspaceRequestDTOValues = builder.richParameterWorkspaceRequestDTOValues;
+        this.richParameterEnvironmentCreationDTOValues = builder.richParameterEnvironmentCreationDTOValues;
     }
 
     public String getAutomaticUpdates() {
@@ -37,15 +37,15 @@ public class EnvironmentCreationRequestBodyDTO {
         return templateId;
     }
 
-    public List<ParameterWorkspaceRequestDTO> getRichParameterValues() {
-        return richParameterWorkspaceRequestDTOValues;
+    public List<ParameterEnvironmentCreationDTO> getRichParameterValues() {
+        return richParameterEnvironmentCreationDTOValues;
     }
 
     public static class Builder {
         private String automaticUpdates;
         private String name;
         private String templateId;
-        private List<ParameterWorkspaceRequestDTO> richParameterWorkspaceRequestDTOValues;
+        private List<ParameterEnvironmentCreationDTO> richParameterEnvironmentCreationDTOValues;
 
         public Builder automaticUpdates(String automaticUpdates) {
             this.automaticUpdates = automaticUpdates;
@@ -62,13 +62,13 @@ public class EnvironmentCreationRequestBodyDTO {
             return this;
         }
 
-        public Builder richParameterValues(List<ParameterWorkspaceRequestDTO> richParameterWorkspaceRequestDTOValues) {
-            this.richParameterWorkspaceRequestDTOValues = richParameterWorkspaceRequestDTOValues;
+        public Builder richParameterValues(List<ParameterEnvironmentCreationDTO> richParameterEnvironmentCreationDTOValues) {
+            this.richParameterEnvironmentCreationDTOValues = richParameterEnvironmentCreationDTOValues;
             return this;
         }
 
-        public EnvironmentCreationRequestBodyDTO build() {
-            return new EnvironmentCreationRequestBodyDTO(this);
+        public EnvironmentCreationRequestDTO build() {
+            return new EnvironmentCreationRequestDTO(this);
         }
     }
 

@@ -2,7 +2,7 @@ package com.oxiane.oxcafe.service.platforms;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
-import com.oxiane.oxcafe.dto.coder.EnvironmentCreationRequestBodyDTO;
+import com.oxiane.oxcafe.dto.coder.EnvironmentCreationRequestDTO;
 import com.oxiane.oxcafe.dto.coder.EnvironmentCreationResponseDTO;
 import com.oxiane.oxcafe.exception.ApiException;
 import okhttp3.*;
@@ -26,7 +26,7 @@ public class OkHttpCoderService {
         this.client = client;
     }
 
-    public EnvironmentCreationResponseDTO createWorkspace(EnvironmentCreationRequestBodyDTO dto, URL url) throws IOException, ApiException {
+    public EnvironmentCreationResponseDTO createWorkspace(EnvironmentCreationRequestDTO dto, URL url) throws IOException, ApiException {
         String jsonBody = mapper.writeValueAsString(dto);
 
         RequestBody body = RequestBody.create(jsonBody, MediaType.get("application/json"));

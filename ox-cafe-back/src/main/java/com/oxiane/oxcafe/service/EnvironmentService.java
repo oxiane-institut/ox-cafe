@@ -14,16 +14,15 @@ public class EnvironmentService {
     private final EnvironmentMapper environmentMapper;
     private final EnvironmentRepository environmentRepository;
 
-    public EnvironmentService(CoderService coderService, EnvironmentMapper environmentMapper, EnvironmentRepository environmentRepository) {
-        this.platform = coderService;
+    public EnvironmentService(Platform platform, EnvironmentMapper environmentMapper, EnvironmentRepository environmentRepository) {
+        this.platform = platform;
         this.environmentMapper = environmentMapper;
         this.environmentRepository = environmentRepository;
     }
 
     public EnvironmentDTO createEnvironment(EnvironmentDTO environmentDTO) {
         Environment environment = save(environmentMapper.toEntity(environmentDTO));
-        platform.createEnvironment(environment);
-        return environmentDTO;
+        return environmentMapper.toDto(platform.createEnvironment(environment));
     }
 
     private Environment save(Environment environment) {

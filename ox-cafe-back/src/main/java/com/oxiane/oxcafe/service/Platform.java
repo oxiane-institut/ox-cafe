@@ -7,7 +7,7 @@ import java.net.URISyntaxException;
 
 public interface Platform {
 
-    void createEnvironment(Environment environment);
+    Environment createEnvironment(Environment environment);
 
     default URI getEnvironmentCreationURI(String baseOrganisation, String trainerhandle) throws URISyntaxException {
         return new URI("organizations/" + baseOrganisation + "/members/" + trainerhandle + "/workspaces");
