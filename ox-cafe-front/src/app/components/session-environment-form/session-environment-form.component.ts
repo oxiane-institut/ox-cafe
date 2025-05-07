@@ -2,13 +2,14 @@ import { CommonModule } from '@angular/common';
 import { Component, effect, OnInit, signal } from '@angular/core';
 import { FormGroup, FormBuilder, Validators, ReactiveFormsModule } from '@angular/forms';
 import { emailListValidator } from '../../validators/emails.validator';
-import { minDateValidator } from '../../validators/min.date.validator';
+import { minDateValidator } from '../../validators/min-date.validator';
 import { EnvironmentService } from '../../services/environment.service';
 import { EnvironmentPayload } from '../../models/environment-payload.model';
 import { TRAINEES_SEPARATOR } from '../../constants';
 import { notOnlyWhitespaceValidator } from '../../validators/not-only-whitespace.validator';
 import { integerValidator } from '../../validators/integer.validator';
 import { noSpaceValidator } from '../../validators/no-space.validator';
+import { stricterEmailValidator } from '../../validators/stricter-email.validator';
 
 @Component({
   selector: 'oxi-session-environment-form',
@@ -51,16 +52,16 @@ export class SessionEnvironmentFormComponent implements OnInit {
 
   ngOnInit(): void {
     this.form = this.fb.nonNullable.group({
-      requesterEmail: ['', [Validators.required, Validators.email]],
+      requesterEmail: ['', [Validators.required, stricterEmailValidator()]],
       trainerName: ['', [Validators.required, notOnlyWhitespaceValidator()]],
-      trainerEmail: ['', [Validators.required, Validators.email]],
+      trainerEmail: ['', [Validators.required, stricterEmailValidator()]],
       password: ['', [Validators.required, notOnlyWhitespaceValidator()]],
       startdate: [this.defaultFormattedToday, [Validators.required, minDateValidator()]],
       starttime: [this.defaultStartTime, Validators.required],
       duration: [1, [Validators.required, Validators.min(1), integerValidator()]],
       durationUnit: [this.defaultUnit],
       traineesEmails: ['', [Validators.required, emailListValidator()]],
-      environmentType: ['', [Validators.required, notOnlyWhitespaceValidator()]],
+      environmentType: ['', [Validators.required, notOnlyWhitespaceValidator(), noSpaceValidator()]],
       environmentName: [this.defaultEnvironmentName, [Validators.required, Validators.maxLength(32), notOnlyWhitespaceValidator(), noSpaceValidator()]],
     });
 

@@ -3,7 +3,7 @@ import { AbstractControl, ValidationErrors, ValidatorFn } from '@angular/forms';
 export function integerValidator(): ValidatorFn {
     return (control: AbstractControl): ValidationErrors | null => {
         if (control.value === null || control.value === undefined || control.value === '') {
-            return null; // Ne gère pas la validité du champ vide ici
+            return null;
         }
 
         const value = Number(control.value);

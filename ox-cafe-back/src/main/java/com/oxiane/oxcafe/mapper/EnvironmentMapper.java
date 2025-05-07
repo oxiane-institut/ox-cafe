@@ -1,5 +1,6 @@
 package com.oxiane.oxcafe.mapper;
 
+import com.oxiane.oxcafe.Constants;
 import com.oxiane.oxcafe.dto.EnvironmentDTO;
 import com.oxiane.oxcafe.model.Environment;
 import jakarta.validation.constraints.NotNull;
@@ -22,13 +23,13 @@ public interface EnvironmentMapper {
 
     @Named("fixEnvironmentName")
     static String fixEnvironmentName(@NotNull String name) {
-        if (name.length() >= 26) return name.substring(0, 26);
+        if (name.length() >= Constants.MAX_SIZE_ENVIRONMENT_NAME) return name.substring(0, Constants.MAX_SIZE_ENVIRONMENT_NAME);
         return generateFixedName(name);
     }
 
     private static String generateFixedName(String base) {
         String uuid = UUID.randomUUID().toString().replace("-", "");
-        return (base + uuid).substring(0, 26);
+        return (base + uuid).substring(0, Constants.MAX_SIZE_ENVIRONMENT_NAME);
     }
 
 }

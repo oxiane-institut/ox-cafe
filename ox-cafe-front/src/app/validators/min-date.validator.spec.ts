@@ -1,5 +1,5 @@
 import { FormControl } from '@angular/forms';
-import { minDateValidator } from './min.date.validator';
+import { minDateValidator } from './min-date.validator';
 
 describe('minDateValidator', () => {
     const validator = minDateValidator();
