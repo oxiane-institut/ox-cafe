@@ -148,7 +148,8 @@ export class SessionEnvironmentFormComponent implements OnInit {
           this.form.disable();
           this.formStatus.set('submitted');
           // à supprimer après la démo du 25/04
-          this.successMessage = "L'ordre de création de l'env. de session \"" + this.environmentName.value + "\" a été envoyé";
+          console.log("result:", result);
+          this.successMessage = "L'ordre de création de l'env. de session \"" + result.data.environmentName + "\" a été envoyé";
         } else {
           console.error('❌ Erreur côté serveur :', result.error);
           this.formStatus.set('errorSubmission');

@@ -1,6 +1,7 @@
 package com.oxiane.oxcafe.dto;
 
 import com.oxiane.oxcafe.Constants;
+import jakarta.validation.Valid;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
@@ -49,9 +50,10 @@ public class EnvironmentDTO {
     @Size(max = Constants.MAX_SIZE_ENVIRONMENT_NAME, message = "Environment name must be at most " + Constants.MAX_SIZE_ENVIRONMENT_NAME +" characters long")
     private String environmentName;
 
-    @NotNull(message = "The list of trainees must not be null")
-    @Size(min = 1, message = "There must be at least one trainee")
-    private List<String> trainees;
+    @NotNull(message = "Trainees list is required")
+    @Size(min = 1, message = "At least one trainee email must be provided")
+    @Valid
+    private List<@Email(message = "Each trainee must have a valid email address") String> trainees;
 
     public String getTrainerName() {
         return trainerName;
