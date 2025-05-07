@@ -1,18 +1,27 @@
 import { AbstractControl, ValidationErrors, ValidatorFn } from '@angular/forms';
-import { EMAIL_REGEX, TRAINEES_SEPARATOR } from '../constants';
+import { EMAIL_REGEX, EMAIL_SEPARATOR_REGEX } from '../constants';
 
 export function emailListValidator(): ValidatorFn {
     return (control: AbstractControl): ValidationErrors | null => {
-        if (!control.value || control.value.replaceAll(TRAINEES_SEPARATOR, '').trim() === '') {
+        const rawValue = control.value;
+
+        if (!rawValue || typeof rawValue !== 'string') {
             return { emptyEmailList: true };
         }
 
-        const emails = control.value.trim().split(TRAINEES_SEPARATOR).map((email: string) => email.trim());
+        // Normaliser les séparateurs : ; , espace, \n, \t, etc.
+        const emails = rawValue
+            .split(EMAIL_SEPARATOR_REGEX)
+            .map(email => email.trim())
+            .filter(email => email.length > 0);
 
-        for (const email of emails) {
-            if (!EMAIL_REGEX.test(email) && email.length !== 0) {
-                return { invalidEmail: true };
-            }
+        if (emails.length === 0) {
+            return { emptyEmailList: true };
+        }
+
+        const hasInvalidEmail = emails.some(email => !EMAIL_REGEX.test(email));
+        if (hasInvalidEmail) {
+            return { invalidEmail: true };
         }
 
         return null;
