@@ -1,39 +1,44 @@
 import { FormControl } from '@angular/forms';
 import { emailListValidator } from './emails.validator';
-import { TRAINEES_SEPARATOR } from '../constants';
 
 describe('emailListValidator', () => {
-    it('should return null for a list of valid emails', () => {
-        const control = new FormControl(`john.doe@example.com${TRAINEES_SEPARATOR}jane.doe@test.org`);
-        const result = emailListValidator()(control);
-        expect(result).toBeNull();
+    it('should return null for a valid comma-separated list', () => {
+        const control = new FormControl('user1@example.com,user2@example.com', emailListValidator());
+        expect(control.errors).toBeNull();
     });
 
-    it('should return error if the value is null or empty', () => {
-        expect(emailListValidator()(new FormControl(null))).toEqual({ emptyEmailList: true });
-        expect(emailListValidator()(new FormControl(''))).toEqual({ emptyEmailList: true });
+    it('should return null for a valid list with mixed separators', () => {
+        const control = new FormControl('user1@example.com; user2@example.com\nuser3@example.com\tuser4@example.com', emailListValidator());
+        expect(control.errors).toBeNull();
     });
 
-    it('should return error if the value is only white and ;', () => {
-        expect(emailListValidator()(new FormControl('    '))).toEqual({ emptyEmailList: true });
-        expect(emailListValidator()(new FormControl('   ;    ;'))).toEqual({ emptyEmailList: true });
+    it('should return an error if the list is empty', () => {
+        const control = new FormControl('', emailListValidator());
+        expect(control.errors).toEqual({ emptyEmailList: true });
     });
 
-    it('should return error for at least one invalid email', () => {
-        const control = new FormControl(`valid@example.com${TRAINEES_SEPARATOR}invalid-email`);
-        const result = emailListValidator()(control);
-        expect(result).toEqual({ invalidEmail: true });
+    it('should return an error if the list contains only separators', () => {
+        const control = new FormControl(', ; \n\t', emailListValidator());
+        expect(control.errors).toEqual({ emptyEmailList: true });
     });
 
-    it('should ignore empty entries but validate non-empty invalid ones', () => {
-        const control = new FormControl(`${TRAINEES_SEPARATOR}invalid-email${TRAINEES_SEPARATOR}`);
-        const result = emailListValidator()(control);
-        expect(result).toEqual({ invalidEmail: true });
+    it('should return an error if one of the emails is invalid', () => {
+        const control = new FormControl('user1@example.com, invalid-email', emailListValidator());
+        expect(control.errors).toEqual({ invalidEmail: true });
     });
 
-    it('should trim emails before validation', () => {
-        const control = new FormControl(`  valid@example.com  ${TRAINEES_SEPARATOR} test@test.com `);
-        const result = emailListValidator()(control);
-        expect(result).toBeNull();
+    it('should trim spaces and still validate properly', () => {
+        const control = new FormControl('  user1@example.com ,  user2@example.com  ', emailListValidator());
+        expect(control.errors).toBeNull();
+    });
+
+    it('should ignore empty segments between separators', () => {
+        const control = new FormControl('user1@example.com,,user2@example.com', emailListValidator());
+        expect(control.errors).toBeNull();
+    });
+
+    it('should return invalidEmail if all are invalid', () => {
+        const control = new FormControl('foo@@bar, bar.com', emailListValidator());
+        expect(control.errors).toEqual({ invalidEmail: true });
     });
 });

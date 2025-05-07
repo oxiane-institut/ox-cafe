@@ -5,7 +5,7 @@ import { emailListValidator } from '../../validators/emails.validator';
 import { minDateValidator } from '../../validators/min-date.validator';
 import { EnvironmentService } from '../../services/environment.service';
 import { EnvironmentPayload } from '../../models/environment-payload.model';
-import { TRAINEES_SEPARATOR } from '../../constants';
+import { EMAIL_SEPARATOR_REGEX } from '../../constants';
 import { notOnlyWhitespaceValidator } from '../../validators/not-only-whitespace.validator';
 import { integerValidator } from '../../validators/integer.validator';
 import { noSpaceValidator } from '../../validators/no-space.validator';
@@ -13,13 +13,13 @@ import { stricterEmailValidator } from '../../validators/stricter-email.validato
 import { Subject, takeUntil } from 'rxjs';
 
 @Component({
-  selector: 'oxi-session-environment-form',
+  selector: 'ox-environment-form',
   standalone: true,
   imports: [CommonModule, ReactiveFormsModule],
-  templateUrl: './session-environment-form.component.html',
-  styleUrl: './session-environment-form.component.css'
+  templateUrl: './environment-form.component.html',
+  styleUrl: './environment-form.component.css'
 })
-export class SessionEnvironmentFormComponent implements OnInit, OnDestroy {
+export class EnvironmentFormComponent implements OnInit, OnDestroy {
   private destroy$ = new Subject<void>();
   form!: FormGroup;
   today: Date = new Date();
@@ -114,7 +114,7 @@ export class SessionEnvironmentFormComponent implements OnInit, OnDestroy {
     return {
       ...raw,
       trainees: raw.traineesEmails
-        .split(TRAINEES_SEPARATOR)
+        .split(EMAIL_SEPARATOR_REGEX)
         .map((email: string) => email.trim())
         .filter((email: string) => email.length > 0)
     };

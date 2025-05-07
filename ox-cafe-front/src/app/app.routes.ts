@@ -1,7 +1,7 @@
 import { Routes } from '@angular/router';
 import { LoginComponent } from './components/login/login.component';
 import { DashboardComponent } from './components/dashboard/dashboard.component';
-import { SessionEnvironmentFormComponent } from './components/session-environment-form/session-environment-form.component';
+import { EnvironmentFormComponent } from './components/environment-form/environment-form.component';
 
 export const routes: Routes = [
     { path: '', redirectTo: 'login', pathMatch: 'full' },
@@ -11,7 +11,7 @@ export const routes: Routes = [
         children: [
             {
                 path: '',
-                component: SessionEnvironmentFormComponent,
+                component: EnvironmentFormComponent,
             }
         ]
     },
