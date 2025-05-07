@@ -1,3 +1,5 @@
+app.version: @project.version@
+app.name: OX Cafe
 spring:
   datasource:
     url: jdbc:postgresql://localhost:5432/ox-cafe-db

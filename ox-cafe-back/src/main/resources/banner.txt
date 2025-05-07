@@ -8,5 +8,5 @@ d88P" "Y88b Y88b d88P        d88P  Y88b          d88P"
 Y88b. .d88P d88P Y88b        Y88b  d88P 888  888 888    Y8b.     
  "Y88888P" d88P   Y88b        "Y8888P"  "Y888888 888     "Y8888  
 
+Version: ${app.version}
 Spring Boot Version: ${spring-boot.version}
-
