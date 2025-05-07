@@ -4,7 +4,6 @@ import com.oxiane.oxcafe.dto.EnvironmentDTO;
 import com.oxiane.oxcafe.mapper.EnvironmentMapper;
 import com.oxiane.oxcafe.model.Environment;
 import com.oxiane.oxcafe.repository.EnvironmentRepository;
-import com.oxiane.oxcafe.service.platforms.CoderService;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -20,9 +19,10 @@ public class EnvironmentService {
         this.environmentRepository = environmentRepository;
     }
 
-    public EnvironmentDTO createEnvironment(EnvironmentDTO environmentDTO) {
+    public EnvironmentDTO create(EnvironmentDTO environmentDTO) {
         Environment environment = save(environmentMapper.toEntity(environmentDTO));
-        return environmentMapper.toDto(platform.createEnvironment(environment));
+        // return environmentMapper.toDto(platform.create(environment));
+        return environmentMapper.toDto(environment);
     }
 
     private Environment save(Environment environment) {

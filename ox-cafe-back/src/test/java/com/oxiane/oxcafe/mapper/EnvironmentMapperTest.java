@@ -2,6 +2,7 @@ package com.oxiane.oxcafe.mapper;
 
 import com.oxiane.oxcafe.dto.EnvironmentDTO;
 import com.oxiane.oxcafe.model.Environment;
+import org.jetbrains.annotations.NotNull;
 import org.junit.jupiter.api.Test;
 import org.mapstruct.factory.Mappers;
 
@@ -18,18 +19,7 @@ class EnvironmentMapperTest {
 
     @Test
     void shouldConvertValidEnvironmentDTOToEnvironment() {
-        EnvironmentDTO dto = new EnvironmentDTO();
-        dto.setRequesterEmail("frederic.lanic@outlook.fr");
-        dto.setTrainerName("John Doe");
-        dto.setTrainerEmail("trainer@outlook.fr");
-        dto.setPassword("password123");
-        dto.setStartdate("20240502");
-        dto.setStarttime("0930");
-        dto.setDuration(1);
-        dto.setDurationUnit("days");
-        dto.setEnvironmentType("java-8");
-        dto.setEnvironmentName("VVD_20250502_0930");
-        dto.setTrainees(Arrays.asList("trainee1@example.com", "trainee2@example.com", "trainee3@example.com"));
+        EnvironmentDTO dto = getEnvironmentDTO();
 
         Environment environment = environmentMapper.toEntity(dto);
 
@@ -42,12 +32,29 @@ class EnvironmentMapperTest {
         assertEquals(LocalTime.of(9, 30), environment.getStartTime());
         assertEquals(1, environment.getDuration());
         assertEquals("days", environment.getDurationUnit());
-        assertEquals("java-8", environment.getEnvironmentType());
-        assertEquals("VVD_20250502_0930", environment.getEnvironmentName());
+        assertEquals("java-8", environment.getType());
+        assertEquals("VVD_20250502_0930", environment.getName());
         assertEquals(3, environment.getTrainees().size());
         assertTrue(environment.getTrainees().contains("trainee1@example.com"));
         assertTrue(environment.getTrainees().contains("trainee2@example.com"));
         assertTrue(environment.getTrainees().contains("trainee3@example.com"));
+    }
+
+    @NotNull
+    private static EnvironmentDTO getEnvironmentDTO() {
+        EnvironmentDTO dto = new EnvironmentDTO();
+        dto.setRequesterEmail("frederic.lanic@outlook.fr");
+        dto.setTrainerName("John Doe");
+        dto.setTrainerEmail("trainer@outlook.fr");
+        dto.setPassword("password123");
+        dto.setStartdate("20240502");
+        dto.setStarttime("0930");
+        dto.setDuration(1);
+        dto.setDurationUnit("days");
+        dto.setType("java-8");
+        dto.setName("VVD_20250502_0930");
+        dto.setTrainees(Arrays.asList("trainee1@example.com", "trainee2@example.com", "trainee3@example.com"));
+        return dto;
     }
 
     @Test

@@ -31,12 +31,12 @@ public class EnvironmentController {
             @ApiResponse(responseCode = "201", description = "Creation order has been send and accepted"),
             @ApiResponse(responseCode = "400", description = "Invalid request payload")
     })
-    public ResponseEntity<?> createEnvironment(@Valid @RequestBody EnvironmentDTO environmentDTO, BindingResult bindingResult) {
+    public ResponseEntity<?> create(@Valid @RequestBody EnvironmentDTO environmentDTO, BindingResult bindingResult) {
         if (bindingResult.hasErrors()) {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(bindingResult.getAllErrors());
         }
 
-        EnvironmentDTO returnEnvironmentDTO = environmentService.createEnvironment(environmentDTO);
+        EnvironmentDTO returnEnvironmentDTO = environmentService.create(environmentDTO);
 
         return ResponseEntity.status(HttpStatus.CREATED).body(returnEnvironmentDTO);
     }

@@ -14,22 +14,22 @@ import java.util.UUID;
 public interface EnvironmentMapper {
     @Mapping(source = "startdate", target = "startDate", qualifiedByName = "stringToLocalDate")
     @Mapping(source = "starttime", target = "startTime", qualifiedByName = "stringToLocalTime")
-    @Mapping(source = "environmentName", target = "environmentName", qualifiedByName = "fixEnvironmentName")
+    @Mapping(source = "name", target = "name", qualifiedByName = "fixName")
     Environment toEntity(EnvironmentDTO dto);
 
     @Mapping(source = "startDate", target = "startdate", qualifiedByName = "localDateToString")
     @Mapping(source = "startTime", target = "starttime", qualifiedByName = "localTimeToString")
     EnvironmentDTO toDto(Environment entity);
 
-    @Named("fixEnvironmentName")
-    static String fixEnvironmentName(@NotNull String name) {
+    @Named("fixName")
+    static String fixName(@NotNull String name) {
         if (name.length() >= Constants.MAX_SIZE_ENVIRONMENT_NAME) return name.substring(0, Constants.MAX_SIZE_ENVIRONMENT_NAME);
         return generateFixedName(name);
     }
 
     private static String generateFixedName(String base) {
         String uuid = UUID.randomUUID().toString().replace("-", "");
-        return (base + uuid).substring(0, Constants.MAX_SIZE_ENVIRONMENT_NAME);
+        return (base + "-" + uuid).substring(0, Constants.MAX_SIZE_ENVIRONMENT_NAME);
     }
 
 }
