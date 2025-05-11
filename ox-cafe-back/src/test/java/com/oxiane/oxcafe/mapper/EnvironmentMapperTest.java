@@ -1,6 +1,7 @@
 package com.oxiane.oxcafe.mapper;
 
 import com.oxiane.oxcafe.dto.EnvironmentDTO;
+import com.oxiane.oxcafe.dto.EnvironmentPayload;
 import com.oxiane.oxcafe.model.Environment;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -21,21 +22,21 @@ public class EnvironmentMapperTest {
     @Test
     void shouldMapDtoToEntityCorrectly() {
         // GIVEN
-        EnvironmentDTO dto = new EnvironmentDTO();
-        dto.setRequesterEmail("requester@example.com");
-        dto.setTrainerName("John Doe");
-        dto.setTrainerEmail("trainer@example.com");
-        dto.setPassword("securepassword");
-        dto.setStartdate("2025-05-07");
-        dto.setStarttime("14:30");
-        dto.setDuration(90);
-        dto.setDurationUnit("minutes");
-        dto.setType("formation");
-        dto.setName("training-session-name");
-        dto.setTrainees(List.of("trainee1@example.com", "trainee2@example.com"));
+        EnvironmentPayload environmentPayload = new EnvironmentPayload();
+        environmentPayload.setRequesterEmail("requester@example.com");
+        environmentPayload.setTrainerName("John Doe");
+        environmentPayload.setTrainerEmail("trainer@example.com");
+        environmentPayload.setPassword("securepassword");
+        environmentPayload.setStartdate("2025-05-07");
+        environmentPayload.setStarttime("14:30");
+        environmentPayload.setDuration(90);
+        environmentPayload.setDurationUnit("minutes");
+        environmentPayload.setType("formation");
+        environmentPayload.setName("training-session-name");
+        environmentPayload.setTrainees(List.of("trainee1@example.com", "trainee2@example.com"));
 
         // WHEN
-        Environment entity = environmentMapper.toEntity(dto);
+        Environment entity = environmentMapper.toEntity(environmentPayload);
 
         // THEN
         assertThat(entity).isNotNull();
