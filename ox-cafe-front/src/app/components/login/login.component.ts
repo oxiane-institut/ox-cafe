@@ -24,7 +24,7 @@ export class LoginComponent {
     if (this.loginForm.valid) {
       const { username, password } = this.loginForm.value;
       console.log('Connexion avec :', username, password);
-      this.router.navigate(['/newSession']);
+      this.router.navigate(['/environments/new']);
     }
   }
 }
