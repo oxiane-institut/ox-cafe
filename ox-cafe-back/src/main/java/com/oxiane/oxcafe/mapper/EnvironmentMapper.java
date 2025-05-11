@@ -2,6 +2,7 @@ package com.oxiane.oxcafe.mapper;
 
 import com.oxiane.oxcafe.Constants;
 import com.oxiane.oxcafe.dto.EnvironmentDTO;
+import com.oxiane.oxcafe.dto.EnvironmentPayload;
 import com.oxiane.oxcafe.model.Environment;
 import jakarta.validation.constraints.NotNull;
 import org.mapstruct.Mapper;
@@ -15,7 +16,7 @@ public interface EnvironmentMapper {
     @Mapping(source = "startdate", target = "startDate", qualifiedByName = "stringToLocalDate")
     @Mapping(source = "starttime", target = "startTime", qualifiedByName = "stringToLocalTime")
     @Mapping(source = "name", target = "name", qualifiedByName = "fixName")
-    Environment toEntity(EnvironmentDTO dto);
+    Environment toEntity(EnvironmentPayload dto);
 
     @Mapping(source = "startDate", target = "startdate", qualifiedByName = "localDateToString")
     @Mapping(source = "startTime", target = "starttime", qualifiedByName = "localTimeToString")

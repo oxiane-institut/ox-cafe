@@ -1,3 +1,3 @@
-export type Result<T> =
+export type ApiResult<T> =
     | { success: true; data: T }
     | { success: false; error: any };

@@ -11,6 +11,7 @@ import { integerValidator } from '../../validators/integer.validator';
 import { noSpaceValidator } from '../../validators/no-space.validator';
 import { stricterEmailValidator } from '../../validators/stricter-email.validator';
 import { Subject, takeUntil } from 'rxjs';
+import { ApiResult } from '../../models/api.result.model';
 
 @Component({
   selector: 'ox-environment-form',
@@ -154,7 +155,7 @@ export class EnvironmentFormComponent implements OnInit, OnDestroy {
 
   submit(): void {
     if (this.form.valid) {
-      this.environmentService.createEnvironment(this.formToPayload()).subscribe((result) => {
+      this.environmentService.createEnvironment(this.formToPayload()).subscribe((result: ApiResult<EnvironmentPayload>) => {
         if (result.success) {
           console.log('✅ Environnement créé :', result.data);
           this.form.disable();
