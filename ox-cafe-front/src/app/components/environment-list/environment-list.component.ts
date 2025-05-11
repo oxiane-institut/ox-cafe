@@ -4,6 +4,7 @@ import { EnvironmentService } from '../../services/environment.service';
 import { Subject, takeUntil } from 'rxjs';
 import { ApiResult } from '../../models/api.result.model';
 import { CommonModule } from '@angular/common';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'oxi-environment-list',
@@ -18,7 +19,7 @@ export class EnvironmentListComponent implements OnInit, OnDestroy {
 
   isLoading: boolean = true;
 
-  constructor(private environmentService: EnvironmentService) { }
+  constructor(private environmentService: EnvironmentService, private router: Router) { }
 
   ngOnInit(): void {
     this.environmentService.getAllEnvironments()
@@ -36,5 +37,9 @@ export class EnvironmentListComponent implements OnInit, OnDestroy {
   ngOnDestroy(): void {
     this.destroy$.next();
     this.destroy$.complete();
+  }
+
+  onEnvironmentDetails(id: number) {
+    this.router.navigate(['/environments', id]);
   }
 }

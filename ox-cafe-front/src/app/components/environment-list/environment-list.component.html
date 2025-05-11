@@ -1,5 +1,7 @@
 <div *ngIf="isLoading" class="spinner">Loading...</div>
 
-<ul *ngIf="!isLoading">
-    <li *ngFor="let env of environments">{{ env.name }}</li>
-</ul>
+<ng-container *ngIf="!isLoading">
+    <div *ngFor="let env of environments">
+        <a (click)="onEnvironmentDetails(env.id)">{{ env.name }} - {{ env.id }}</a>
+    </div>
+</ng-container>
