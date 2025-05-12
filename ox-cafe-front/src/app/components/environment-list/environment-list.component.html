@@ -1,7 +1,25 @@
-<div *ngIf="isLoading" class="spinner">Loading...</div>
-
-<ng-container *ngIf="!isLoading">
-    <div *ngFor="let env of environments">
-        <a (click)="onEnvironmentDetails(env.id)">{{ env.name }} - {{ env.id }}</a>
-    </div>
-</ng-container>
+<div class="container mt-5">
+  <h1 class="text-center oxiane-blue">LISTE DES DES ENVIRONNEMENTS</h1>
+  @if (state$ | async; as state) {
+    @switch (state.status) {
+      @case (LoadStatus.Loading) {
+        <div>Chargement des environnements...</div>
+      }
+      @case (LoadStatus.Error) {
+        <div class="alert alert-danger mt-2">{{ state.error }}</div>
+      }
+      @case (LoadStatus.Empty) {
+        <div class="alert alert-warning mt-2">Pas de contenu</div>
+      }
+      @case (LoadStatus.Success) {
+        @for (env of state.data; track env.id) {
+          <div>
+            {{ env.name }} (ID :
+            <a (click)="onEnvironmentDetails(env.id)">{{ env.id }}</a
+            >)
+          </div>
+        }
+      }
+    }
+  }
+</div>

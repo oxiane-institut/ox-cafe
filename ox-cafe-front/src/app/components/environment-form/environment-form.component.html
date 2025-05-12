@@ -1,131 +1,255 @@
 <div class="container mt-5">
-    <h1 class="text-center oxiane-blue">CRÉATION D'UN ENVIRONNEMENT</h1>
-    <form [formGroup]="form" (ngSubmit)="submit()">
-        <div class="row g-2 mb-3">
-            <div class="col-2">
-                <label for="requesterEmail" class="form-label">Email du demandeur</label>
-            </div>
-            <div class="col-10">
-                <input id="requesterEmail" class="form-control" type="text" formControlName="requesterEmail"
-                    [ngClass]="{'is-invalid': form.get('requesterEmail')?.invalid && form.get('requesterEmail')?.touched}" />
-            </div>
+  <h1 class="text-center oxiane-blue">CRÉATION D'UN ENVIRONNEMENT</h1>
+  @if (state$ | async; as state) {
+    @switch (state.status) {
+      @case (LoadStatus.Error) {
+        <div class="alert alert-danger mt-2">{{ state.error }}</div>
+      }
+      @case (LoadStatus.Success) {
+        <div class="alert alert-secondary mt-2">{{ state.data }}</div>
+      }
+    }
+  }
+  <form [formGroup]="form" (ngSubmit)="submit()">
+    <div class="row g-2 mb-3">
+      <div class="col-2">
+        <label for="requesterEmail" class="form-label"
+          >Email du demandeur</label
+        >
+      </div>
+      <div class="col-10">
+        <input
+          id="requesterEmail"
+          class="form-control"
+          type="text"
+          formControlName="requesterEmail"
+          [ngClass]="{
+            'is-invalid':
+              form.get('requesterEmail')?.invalid &&
+              form.get('requesterEmail')?.touched,
+          }"
+        />
+      </div>
+    </div>
+    <div class="row g-2 mb-3">
+      <div class="col-2">
+        <label for="trainerName" class="form-label"
+          >Prénom / nom du formateur</label
+        >
+      </div>
+      <div class="col-10">
+        <input
+          id="trainerName"
+          class="form-control"
+          type="text"
+          formControlName="trainerName"
+          [ngClass]="{
+            'is-invalid':
+              form.get('trainerName')?.invalid &&
+              form.get('trainerName')?.touched,
+          }"
+        />
+      </div>
+    </div>
+    <div class="row g-2 mb-3">
+      <div class="col-2">
+        <label for="trainerEmail" class="form-label">Email du formateur</label>
+      </div>
+      <div class="col-10">
+        <input
+          id="trainerEmail"
+          class="form-control"
+          type="text"
+          formControlName="trainerEmail"
+          [ngClass]="{
+            'is-invalid':
+              form.get('trainerEmail')?.invalid &&
+              form.get('trainerEmail')?.touched,
+          }"
+        />
+      </div>
+    </div>
+    <div class="row g-2 mb-3">
+      <div class="col-2">
+        <label for="password" class="form-label"
+          >Mot de passe du formateur</label
+        >
+      </div>
+      <div class="col-10">
+        <div class="input-group">
+          <input
+            id="password"
+            class="form-control"
+            type="password"
+            formControlName="password"
+            [ngClass]="{
+              'is-invalid':
+                form.get('password')?.invalid && form.get('password')?.touched,
+            }"
+          />
+          <button
+            class="btn btn-outline-secondary"
+            type="button"
+            (click)="togglePasswordVisibility()"
+            [attr.aria-pressed]="passwordVisible ? 'true' : 'false'"
+          >
+            <i
+              class="bi"
+              [ngClass]="passwordVisible ? 'bi-eye-slash' : 'bi-eye'"
+            ></i>
+          </button>
         </div>
-        <div class="row g-2 mb-3">
-            <div class="col-2">
-                <label for="trainerName" class="form-label">Prénom / nom du formateur</label>
-            </div>
-            <div class="col-10">
-                <input id="trainerName" class="form-control" type="text" formControlName="trainerName"
-                    [ngClass]="{'is-invalid': form.get('trainerName')?.invalid && form.get('trainerName')?.touched}" />
-            </div>
+      </div>
+    </div>
+    <div class="row g-2 mb-3">
+      <div class="col-2">
+        <label for="startdate" class="form-label">Date de début</label>
+      </div>
+      <div class="col-6">
+        <input
+          id="startdate"
+          class="form-control"
+          type="date"
+          formControlName="startdate"
+          [ngClass]="{
+            'is-invalid':
+              form.get('startdate')?.invalid && form.get('startdate')?.touched,
+          }"
+        />
+      </div>
+      <div class="col-4 d-flex align-items-end">
+        <button
+          type="button"
+          class="btn oxiane-blue-btn w-100"
+          (click)="setTomorrow()"
+        >
+          Demain
+        </button>
+      </div>
+    </div>
+    <div class="row g-2 mb-3">
+      <div class="col-2">
+        <label for="starttime" class="form-label">Heure du début</label>
+      </div>
+      <div class="col-6">
+        <input
+          id="starttime"
+          class="form-control"
+          type="time"
+          formControlName="starttime"
+          [ngClass]="{
+            'is-invalid':
+              form.get('starttime')?.invalid && form.get('starttime')?.touched,
+          }"
+        />
+      </div>
+    </div>
+    <div class="row g-2 mb-3">
+      <div class="col-2">
+        <label for="duration" class="form-label">Durée</label>
+      </div>
+      <div class="col-6">
+        <input
+          type="number"
+          class="form-control"
+          id="duration"
+          formControlName="duration"
+          [ngClass]="{
+            'is-invalid':
+              form.get('duration')?.invalid && form.get('duration')?.touched,
+          }"
+        />
+      </div>
+      <div class="col-4 d-flex align-items-center">
+        <div class="form-check form-switch">
+          <input
+            class="form-check-input"
+            type="checkbox"
+            id="durationToggle"
+            [checked]="form.controls['durationUnit'].value === 'hours'"
+            (change)="onToggleDurationUnit($event)"
+          />
+          <label class="form-check-label" for="durationToggle">
+            {{
+              form.controls["durationUnit"].value === "hours"
+                ? "Heures"
+                : "Jours"
+            }}
+          </label>
         </div>
-        <div class="row g-2 mb-3">
-            <div class="col-2">
-                <label for="trainerEmail" class="form-label">Email du formateur</label>
-            </div>
-            <div class="col-10">
-                <input id="trainerEmail" class="form-control" type="text" formControlName="trainerEmail"
-                    [ngClass]="{'is-invalid': form.get('trainerEmail')?.invalid && form.get('trainerEmail')?.touched}" />
-            </div>
+      </div>
+    </div>
+    <div class="row g-2 mb-3">
+      <div class="col-2">
+        <label for="traineesEmails" class="form-label"
+          >Emails des stagiaires</label
+        >
+      </div>
+      <div class="col-10">
+        <input
+          id="traineesEmails"
+          class="form-control"
+          type="text"
+          formControlName="traineesEmails"
+          [ngClass]="{
+            'is-invalid':
+              form.get('traineesEmails')?.invalid &&
+              form.get('traineesEmails')?.touched,
+          }"
+        />
+      </div>
+    </div>
+    <div class="row g-2 mb-3">
+      <div class="col-2">
+        <label for="environment" class="form-label">Type</label>
+      </div>
+      <div class="col-10">
+        <div class="input-group">
+          <button type="button" class="btn oxiane-blue-btn">
+            Sélectionner
+          </button>
+          <input
+            id="type"
+            class="form-control"
+            type="text"
+            formControlName="type"
+            [ngClass]="{
+              'is-invalid':
+                form.get('type')?.invalid && form.get('type')?.touched,
+            }"
+          />
         </div>
-        <div class="row g-2 mb-3">
-            <div class="col-2">
-                <label for="password" class="form-label">Mot de passe du formateur</label>
-            </div>
-            <div class="col-10">
-                <div class="input-group">
-                    <input id="password" class="form-control" type="password" formControlName="password"
-                        [ngClass]="{'is-invalid': form.get('password')?.invalid && form.get('password')?.touched}" />
-                    <button class="btn btn-outline-secondary" type="button" (click)="togglePasswordVisibility()"
-                        [attr.aria-pressed]="passwordVisible ? 'true' : 'false'">
-                        <i class="bi" [ngClass]="passwordVisible ? 'bi-eye-slash' : 'bi-eye'"></i>
-                    </button>
-                </div>
-            </div>
-        </div>
-        <div class="row g-2 mb-3">
-            <div class="col-2">
-                <label for="startdate" class="form-label">Date de début</label>
-            </div>
-            <div class="col-6">
-                <input id="startdate" class="form-control" type="date" formControlName="startdate"
-                    [ngClass]="{'is-invalid': form.get('startdate')?.invalid && form.get('startdate')?.touched}" />
-            </div>
-            <div class="col-4 d-flex align-items-end">
-                <button type="button" class="btn oxiane-blue-btn w-100" (click)="setTomorrow()">Demain</button>
-            </div>
-        </div>
-        <div class="row g-2 mb-3">
-            <div class="col-2">
-                <label for="starttime" class="form-label">Heure du début</label>
-            </div>
-            <div class="col-6">
-                <input id="starttime" class="form-control" type="time" formControlName="starttime"
-                    [ngClass]="{'is-invalid': form.get('starttime')?.invalid && form.get('starttime')?.touched}" />
-            </div>
-        </div>
-        <div class="row g-2 mb-3">
-            <div class="col-2">
-                <label for="duration" class="form-label">Durée</label>
-            </div>
-            <div class="col-6">
-                <input type="number" class="form-control" id="duration" formControlName="duration"
-                    [ngClass]="{'is-invalid': form.get('duration')?.invalid && form.get('duration')?.touched}">
-            </div>
-            <div class="col-4 d-flex align-items-center">
-                <div class="form-check form-switch">
-                    <input class="form-check-input" type="checkbox" id="durationToggle"
-                        [checked]="form.controls['durationUnit'].value === 'hours'"
-                        (change)="onToggleDurationUnit($event)" />
-                    <label class="form-check-label" for="durationToggle">
-                        {{ form.controls['durationUnit'].value === 'hours' ? 'Heures' : 'Jours' }}
-                    </label>
-                </div>
-            </div>
-        </div>
-        <div class="row g-2 mb-3">
-            <div class="col-2">
-                <label for="traineesEmails" class="form-label">Emails des stagiaires</label>
-            </div>
-            <div class="col-10">
-                <input id="traineesEmails" class="form-control" type="text" formControlName="traineesEmails"
-                    [ngClass]="{'is-invalid': form.get('traineesEmails')?.invalid && form.get('traineesEmails')?.touched}" />
-            </div>
-        </div>
-        <div class="row g-2 mb-3">
-            <div class="col-2">
-                <label for="environment" class="form-label">Type</label>
-            </div>
-            <div class="col-10">
-                <div class="input-group">
-                    <button type="button" class="btn oxiane-blue-btn">Sélectionner</button>
-                    <input id="type" class="form-control" type="text" formControlName="type"
-                        [ngClass]="{'is-invalid': form.get('type')?.invalid && form.get('type')?.touched}" />
-                </div>
-            </div>
-        </div>
-        <div class="row g-2 mb-3">
-            <div class="col-2">
-                <label for="title" class="form-label">Nom</label>
-            </div>
-            <div class="col-10">
-                <input id="name" class="form-control" type="text" formControlName="name"
-                    [ngClass]="{'is-invalid': form.get('name')?.invalid && form.get('name')?.touched}" />
-            </div>
-        </div>
+      </div>
+    </div>
+    <div class="row g-2 mb-3">
+      <div class="col-2">
+        <label for="title" class="form-label">Nom</label>
+      </div>
+      <div class="col-10">
+        <input
+          id="name"
+          class="form-control"
+          type="text"
+          formControlName="name"
+          [ngClass]="{
+            'is-invalid':
+              form.get('name')?.invalid && form.get('name')?.touched,
+          }"
+        />
+      </div>
+    </div>
 
-        <div class="d-flex justify-content-end">
-            <button type="submit" class="btn oxiane-blue-btn me-2"
-                [disabled]="form.invalid || formStatus() === 'submitted'">Créer</button>
-            <button type="button" class="btn btn-secondary" (click)="cancel()">Annuler</button>
-        </div>
-
-        <div *ngIf="formStatus() === 'errorSubmission'" class="alert alert-danger mt-2">
-            {{ errorMessage }}
-        </div>
-        <div *ngIf="formStatus() === 'submitted'" class="alert alert-secondary mt-2">
-            {{ successMessage }}
-        </div>
-
-    </form>
+    <div class="d-flex justify-content-end">
+      <button
+        type="submit"
+        class="btn oxiane-blue-btn me-2"
+        [disabled]="form.invalid || formStatus() === 'submitted'"
+      >
+        Créer
+      </button>
+      <button type="button" class="btn btn-secondary" (click)="cancel()">
+        Annuler
+      </button>
+    </div>
+  </form>
 </div>
