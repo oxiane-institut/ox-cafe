@@ -16,6 +16,7 @@ import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Optional;
 
 @RestController
 @RequestMapping("/api/environments")
@@ -36,12 +37,11 @@ public class EnvironmentController {
     })
     public ResponseEntity<?> create(@Valid @RequestBody EnvironmentPayload environmentPayload, BindingResult bindingResult) {
         if (bindingResult.hasErrors()) {
-            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(bindingResult.getAllErrors());
+            return ResponseEntity.badRequest().body(bindingResult.getAllErrors());
         }
 
-        EnvironmentDTO returnEnvironmentDTO = environmentService.create(environmentPayload);
-
-        return ResponseEntity.status(HttpStatus.CREATED).body(returnEnvironmentDTO);
+        EnvironmentDTO created = environmentService.create(environmentPayload);
+        return ResponseEntity.status(HttpStatus.CREATED).body(created);
     }
 
 
@@ -54,12 +54,22 @@ public class EnvironmentController {
     })
     public ResponseEntity<List<EnvironmentDTO>> getAll() {
         List<EnvironmentDTO> environments = environmentService.getAll();
+        return environments.isEmpty()
+                ? ResponseEntity.noContent().build()
+                : ResponseEntity.ok(environments);
+    }
 
-        if (environments.isEmpty()) {
-            return new ResponseEntity<>(HttpStatus.NO_CONTENT);
-        }
-
-        return new ResponseEntity<>(environments, HttpStatus.OK);
+    @GetMapping("/{id}")
+    @Operation(summary = "Get one environments",
+            description = "Fetches a list of all environments from the system.")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Successfully retrieved the environment."),
+            @ApiResponse(responseCode = "204", description = "No environment found."),
+    })
+    public ResponseEntity<EnvironmentDTO> getById(@PathVariable Long id) {
+        return environmentService.getById(id)
+                .map(ResponseEntity::ok)
+                .orElseGet(() -> ResponseEntity.noContent().build());
     }
 
     @PutMapping("/{name}")
@@ -71,7 +81,7 @@ public class EnvironmentController {
             @ApiResponse(responseCode = "204", description = "Environment successfully registered"),
             @ApiResponse(responseCode = "400", description = "Invalid request payload")
     })
-    public ResponseEntity<?> environmentCreatedCallback(@PathVariable String name, @Valid @RequestBody EnvironmentCreatedEventDTO environmentCreatedEventDTO, BindingResult bindingResult) {
+    public ResponseEntity<?> createdCallback(@PathVariable String name, @Valid @RequestBody EnvironmentCreatedEventDTO environmentCreatedEventDTO, BindingResult bindingResult) {
         if (bindingResult.hasErrors()) {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(bindingResult.getAllErrors());
         }

@@ -5,9 +5,12 @@ import com.oxiane.oxcafe.dto.EnvironmentPayload;
 import com.oxiane.oxcafe.mapper.EnvironmentMapper;
 import com.oxiane.oxcafe.model.Environment;
 import com.oxiane.oxcafe.repository.EnvironmentRepository;
+import jakarta.persistence.EntityNotFoundException;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Optional;
 import java.util.stream.Collectors;
 
 @Service
@@ -31,8 +34,13 @@ public class EnvironmentService {
     public List<EnvironmentDTO> getAll() {
         return environmentRepository.findAll()
                 .stream()
-                .map(environmentMapper::toDto) // Utilisation du mapper MapStruct
+                .map(environmentMapper::toDto)
                 .collect(Collectors.toList());
+    }
+
+    public Optional<EnvironmentDTO> getById(Long id) {
+        return environmentRepository.findById(id)
+                .map(environmentMapper::toDto);
     }
 
     private Environment save(Environment environment) {
