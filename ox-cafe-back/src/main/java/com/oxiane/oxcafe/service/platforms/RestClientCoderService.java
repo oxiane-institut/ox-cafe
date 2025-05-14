@@ -12,6 +12,8 @@ import org.springframework.web.client.RestClient;
 import org.springframework.web.client.RestClientResponseException;
 
 import java.net.URI;
+import java.net.URISyntaxException;
+import java.net.URL;
 
 @Service
 public class RestClientCoderService {
@@ -28,16 +30,18 @@ public class RestClientCoderService {
                 .build();
     }
 
-    public EnvironmentCreationResponseDTO createWorkspace(EnvironmentCreationRequestDTO dto, URI uri) throws ApiException {
+    public EnvironmentCreationResponseDTO createWorkspace(EnvironmentCreationRequestDTO dto, URL url) throws ApiException {
         try {
             return restClient.post()
-                    .uri(uri)
+                    .uri(url.toURI())
                     .header("Coder-Session-Token", basetoken)
                     .body(dto)
                     .retrieve()
                     .body(EnvironmentCreationResponseDTO.class);
         } catch (RestClientResponseException e) {
             throw new ApiException(e.getStatusCode().value(), e.getResponseBodyAsString());
+        } catch (URISyntaxException e) {
+            throw new ApiException(500, e.getMessage());
         }
     }
 }

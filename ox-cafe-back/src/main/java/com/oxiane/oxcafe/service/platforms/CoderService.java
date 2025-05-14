@@ -32,12 +32,12 @@ public class CoderService implements Platform {
     @Value("${admincoder.templateid}")
     private String templateId;
 
-    private final OkHttpCoderService okHttpCoderService;
+    private final RestClientCoderService restClientCoderService;
 
     private static final Logger logger = LoggerFactory.getLogger(CoderService.class);
 
-    public CoderService(OkHttpCoderService okHttpCoderService) {
-        this.okHttpCoderService = okHttpCoderService;
+    public CoderService(RestClientCoderService restClientCoderService) {
+        this.restClientCoderService = restClientCoderService;
     }
 
     @Override
@@ -46,7 +46,7 @@ public class CoderService implements Platform {
 
         try {
             URL url = baseurl.resolve(getCreationURI(baseOrganisation, trainerhandle)).toURL();
-            EnvironmentCreationResponseDTO responseDTO = okHttpCoderService.createWorkspace(environmentCreationRequestDTO, url);
+            EnvironmentCreationResponseDTO responseDTO = restClientCoderService.createWorkspace(environmentCreationRequestDTO, url);
             logger.info("✅ Creation order has been sent and accepted : " + responseDTO.name());
             return environment;
         } catch (IOException e) {
