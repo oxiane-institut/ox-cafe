@@ -4,12 +4,7 @@
   <p><strong>Formateur :</strong> {{ environment.trainerName }}</p>
   <p>
     <strong>Durée :</strong>
-    {{ environment.duration }}
-    {{
-      environment.duration > 1
-        ? environment.durationUnit
-        : environment.durationUnit.slice(0, -1)
-    }}
+    {{ durationLabel(environment.duration, environment.durationUnit) }}
   </p>
   <p>
     <strong>Date de début :</strong>

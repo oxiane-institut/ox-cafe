@@ -15,8 +15,10 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.Comparator;
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 @RestController
 @RequestMapping("/api/environments")
@@ -53,7 +55,13 @@ public class EnvironmentController {
             @ApiResponse(responseCode = "204", description = "No environments found."),
     })
     public ResponseEntity<List<EnvironmentDTO>> getAll() {
-        List<EnvironmentDTO> environments = environmentService.getAll();
+        List<EnvironmentDTO> environments = environmentService.getAll()
+                    .stream()
+                    .sorted(Comparator.comparing(EnvironmentDTO::getStartdate).reversed()
+                                .thenComparing(EnvironmentDTO::getStarttime, Comparator.reverseOrder())
+                                .thenComparing(EnvironmentDTO::getName, Comparator.reverseOrder())
+                )
+                .collect(Collectors.toList());;
         return environments.isEmpty()
                 ? ResponseEntity.noContent().build()
                 : ResponseEntity.ok(environments);

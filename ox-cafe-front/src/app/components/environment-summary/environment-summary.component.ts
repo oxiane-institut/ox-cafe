@@ -15,7 +15,7 @@ export class EnvironmentSummaryComponent {
 
   constructor(private router: Router) {}
 
-  getDuration(duration: number, unit: 'days' | 'hours'): string {
+  durationLabel(duration: number, unit: 'days' | 'hours'): string {
     const unitLabel =
       unit === 'days'
         ? duration > 1

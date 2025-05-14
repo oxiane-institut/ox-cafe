@@ -5,13 +5,11 @@ import com.oxiane.oxcafe.dto.coder.EnvironmentCreationResponseDTO;
 import com.oxiane.oxcafe.exception.ApiException;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpHeaders;
-import org.springframework.http.HttpStatusCode;
 import org.springframework.http.MediaType;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestClient;
 import org.springframework.web.client.RestClientResponseException;
 
-import java.net.URI;
 import java.net.URISyntaxException;
 import java.net.URL;
 

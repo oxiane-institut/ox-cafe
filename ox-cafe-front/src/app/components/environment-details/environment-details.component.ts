@@ -12,7 +12,7 @@ import { CommonModule } from '@angular/common';
 export class EnvironmentDetailsComponent {
   @Input() environment!: Environment;
 
-  getDuration(duration: number, unit: 'days' | 'hours'): string {
+  durationLabel(duration: number, unit: 'days' | 'hours'): string {
     const unitLabel =
       unit === 'days'
         ? duration > 1
