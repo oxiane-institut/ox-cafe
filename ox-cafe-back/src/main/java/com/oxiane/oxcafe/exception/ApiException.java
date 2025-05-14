@@ -1,6 +1,6 @@
 package com.oxiane.oxcafe.exception;
 
-public class ApiException extends Exception {
+public class ApiException extends RuntimeException {
     private final int statusCode;
     private final String body;
 

@@ -1,0 +1,47 @@
+// environment.mapper.ts
+import { EnvironmentDTO } from './environment-dto.model';
+import { Environment } from './environment.model';
+
+export function mapDtoToEnvironment(dto: EnvironmentDTO): Environment {
+  const startDate = new Date(dto.startdate);
+  const [hours, minutes] = dto.starttime.split(':').map(Number);
+  startDate.setHours(hours, minutes);
+
+  return {
+    id: dto.id,
+    requesterEmail: dto.requesterEmail,
+    trainerEmail: dto.trainerEmail,
+    password: dto.password,
+    startDateTime: startDate,
+    duration: dto.duration,
+    durationUnit: dto.durationUnit,
+    type: dto.type,
+    name: dto.name,
+    trainees: dto.trainees,
+    trainerName: dto.trainerName,
+  };
+}
+
+export function mapDtoToEnvironments(dtos: EnvironmentDTO[]): Environment[] {
+  return dtos.map(mapDtoToEnvironment);
+}
+
+export function mapEnvironmentToDto(env: Environment): EnvironmentDTO {
+  const date = env.startDateTime.toISOString().split('T')[0];
+  const time = env.startDateTime.toTimeString().substring(0, 5);
+
+  return {
+    id: env.id,
+    requesterEmail: env.requesterEmail,
+    trainerEmail: env.trainerEmail,
+    password: env.password,
+    startdate: date,
+    starttime: time,
+    duration: env.duration,
+    durationUnit: env.durationUnit,
+    type: env.type,
+    name: env.name,
+    trainees: env.trainees,
+    trainerName: env.trainerName,
+  };
+}

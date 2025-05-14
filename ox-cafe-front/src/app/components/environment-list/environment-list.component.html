@@ -1,4 +1,4 @@
-<div class="container mt-5">
+<div class="container">
   <h1 class="text-center oxiane-blue">LISTE DES DES ENVIRONNEMENTS</h1>
   @if (state$ | async; as state) {
     @switch (state.status) {
@@ -12,13 +12,13 @@
         <div class="alert alert-warning mt-2">Pas de contenu</div>
       }
       @case (LoadStatus.Success) {
-        @for (env of state.data; track env.id) {
-          <div>
-            {{ env.name }} (ID :
-            <a (click)="onEnvironmentDetails(env.id)">{{ env.id }}</a
-            >)
-          </div>
-        }
+        <div class="grid">
+          @for (env of state.data; track env.id) {
+            <oxi-environment-summary
+              [environment]="env"
+            ></oxi-environment-summary>
+          }
+        </div>
       }
     }
   }

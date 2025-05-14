@@ -1,3 +1,8 @@
 .oxiane-blue {
   color: #2155aa;
 }
+
+.oxiane-header {
+  background-color: white !important;
+  font-weight: bold;
+}

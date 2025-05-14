@@ -1,0 +1,13 @@
+export interface Environment {
+  id: number;
+  trainerName: string;
+  requesterEmail: string;
+  trainerEmail: string;
+  password: string;
+  startDateTime: Date;
+  duration: number;
+  durationUnit: 'days' | 'hours';
+  type: string;
+  name: string;
+  trainees: string[];
+}

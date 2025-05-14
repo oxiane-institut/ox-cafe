@@ -6,6 +6,11 @@ import { EnvironmentDTO } from '../models/environment-dto.model';
 import { extractErrorMessage } from '../utils/error-utils';
 import { LoadStatus } from '../models/load-status.enum';
 import { LoadState } from '../models/load-state.model';
+import { Environment } from '../models/environment.model';
+import {
+  mapDtoToEnvironment,
+  mapDtoToEnvironments,
+} from '../models/environment.mapper';
 
 @Injectable({ providedIn: 'root' })
 export class EnvironmentService {
@@ -36,15 +41,18 @@ export class EnvironmentService {
       .post<EnvironmentDTO>(this.apiUrl, payload)
       .pipe(
         map(
-          (data) =>
-            ({ status: LoadStatus.Success, data }) as LoadState<EnvironmentDTO>,
+          (dto) =>
+            ({
+              status: LoadStatus.Success,
+              data: mapDtoToEnvironment(dto),
+            }) as LoadState<Environment>,
         ),
         catchError((err) => {
           const errorMsg = extractErrorMessage(err);
           return of({
             status: LoadStatus.Error,
             error: errorMsg,
-          } as LoadState<EnvironmentDTO>);
+          } as LoadState<Environment>);
         }),
       )
       .subscribe((state) => this.stateSubject.next(state));
@@ -56,23 +64,23 @@ export class EnvironmentService {
     this.http
       .get<EnvironmentDTO>(`${this.apiUrl}/${id}`)
       .pipe(
-        map((data) => {
-          if (!data) {
+        map((dto) => {
+          if (!dto) {
             return {
               status: LoadStatus.Empty,
-            } as LoadState<EnvironmentDTO>;
+            } as LoadState<Environment>;
           }
           return {
             status: LoadStatus.Success,
-            data,
-          } as LoadState<EnvironmentDTO>;
+            data: mapDtoToEnvironment(dto),
+          } as LoadState<Environment>;
         }),
         catchError((err) => {
           const errorMsg = extractErrorMessage(err);
           return of({
             status: LoadStatus.Error,
             error: errorMsg,
-          } as LoadState<EnvironmentDTO>);
+          } as LoadState<Environment>);
         }),
       )
       .subscribe((state) => this.stateSubject.next(state));
@@ -84,21 +92,21 @@ export class EnvironmentService {
     this.http
       .get<EnvironmentDTO[]>(this.apiUrl)
       .pipe(
-        map((data) => {
-          if (data.length === 0) {
+        map((dtos) => {
+          if (dtos.length === 0) {
             return {
               status: LoadStatus.Empty,
-            } as LoadState<EnvironmentDTO[]>;
+            } as LoadState<Environment[]>;
           }
           return {
             status: LoadStatus.Success,
-            data,
-          } as LoadState<EnvironmentDTO[]>;
+            data: mapDtoToEnvironments(dtos),
+          } as LoadState<Environment[]>;
         }),
         catchError((err) => {
           const errorMsg = extractErrorMessage(err);
           return of({ status: LoadStatus.Error, error: errorMsg } as LoadState<
-            EnvironmentDTO[]
+            Environment[]
           >);
         }),
       )

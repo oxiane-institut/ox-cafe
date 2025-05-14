@@ -71,23 +71,4 @@ public class EnvironmentController {
                 .map(ResponseEntity::ok)
                 .orElseGet(() -> ResponseEntity.noContent().build());
     }
-
-    @PutMapping("/{name}")
-    @Operation(
-            summary = "Callback for environment creation confirmation",
-            description = "Receives information from a third-party system when the named environment has been successfully created."
-    )
-    @ApiResponses(value = {
-            @ApiResponse(responseCode = "204", description = "Environment successfully registered"),
-            @ApiResponse(responseCode = "400", description = "Invalid request payload")
-    })
-    public ResponseEntity<?> createdCallback(@PathVariable String name, @Valid @RequestBody EnvironmentCreatedEventDTO environmentCreatedEventDTO, BindingResult bindingResult) {
-        if (bindingResult.hasErrors()) {
-            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(bindingResult.getAllErrors());
-        }
-
-        // @TODO : add data to environment JIRA OXI-83
-
-        return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
-    }
 }

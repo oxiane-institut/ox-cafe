@@ -1,21 +1,22 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { EnvironmentDTO } from '../../models/environment-dto.model';
 import { EnvironmentService } from '../../services/environment.service';
 import { Observable, Subject, takeUntil } from 'rxjs';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 import { LoadStatus } from '../../models/load-status.enum';
 import { LoadState } from '../../models/load-state.model';
+import { Environment } from '../../models/environment.model';
+import { EnvironmentSummaryComponent } from '../environment-summary/environment-summary.component';
 
 @Component({
   selector: 'oxi-environment-list',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, EnvironmentSummaryComponent],
   templateUrl: './environment-list.component.html',
   styleUrl: './environment-list.component.css',
 })
 export class EnvironmentListComponent implements OnInit {
-  state$: Observable<LoadState<EnvironmentDTO[]>>;
+  state$: Observable<LoadState<Environment[]>>;
   LoadStatus = LoadStatus;
 
   constructor(
@@ -27,9 +28,5 @@ export class EnvironmentListComponent implements OnInit {
 
   ngOnInit(): void {
     this.environmentService.loadEnvironments();
-  }
-
-  onEnvironmentDetails(id: number) {
-    this.router.navigate(['/environments', id]);
   }
 }

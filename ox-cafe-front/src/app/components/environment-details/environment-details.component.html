@@ -1,16 +1,73 @@
-<div class="container mt-5">
-  <h1 class="text-center oxiane-blue">DETAILS D'UN ENVIRONNEMENT</h1>
-  @if (state$ | async; as state) {
-    @switch (state.status) {
-      @case (LoadStatus.Error) {
-        <div class="alert alert-danger mt-2">{{ state.error }}</div>
-      }
-      @case (LoadStatus.Empty) {
-        <div class="alert alert-warning mt-2">Pas de contenu</div>
-      }
-      @case (LoadStatus.Success) {
-        <div class="alert alert-secondary mt-2">{{ state.data }}</div>
-      }
-    }
-  }
+<h1 class="text-center oxiane-blue">ENVIRONNEMENT "{{ environment.name }}"</h1>
+<div class="card bg-light">
+  <div class="card-body">
+    <div class="row">
+      <div class="col-md-6">
+        <p>
+          <strong>Url vers Coder : <a href="">Coder</a></strong>
+        </p>
+        <p>
+          <strong>Date de début :</strong>
+          {{
+            environment.startDateTime | date: "fullDate" : undefined : "fr-FR"
+          }}
+          à {{ environment.startDateTime | date: "shortTime" }}
+        </p>
+        <p>
+          <strong>Durée :</strong>
+          {{ getDuration(environment.duration, environment.durationUnit) }}
+        </p>
+        <p>
+          <strong>Nombre de stagiaires :</strong>
+          {{ environment.trainees.length }}
+        </p>
+      </div>
+
+      <div class="col-md-6">
+        <p>
+          <strong>Nom du formateur :</strong>
+          {{ environment.trainerName }}
+        </p>
+        <p>
+          <strong>Email du formateur :</strong> {{ environment.trainerEmail }}
+        </p>
+        <p>
+          <strong>Mot de passe du formateur :</strong>
+          {{ environment.password }}
+        </p>
+        <p><strong>Etat :</strong></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<h2 class="text-center oxiane-blue mt-4">ENVIRONNEMENTS STAGIAIRES</h2>
+
+<div class="card mt-4">
+  <div class="card-body">
+    <div class="table-responsive">
+      <table class="table table-striped w-100">
+        <thead class="oxiane-header">
+          <tr>
+            <th class="oxiane-blue" scope="col">Email</th>
+            <th class="oxiane-blue" scope="col">Mot de passe</th>
+            <th class="oxiane-blue" scope="col">Url VM</th>
+            <th class="oxiane-blue" scope="col">Statut VM</th>
+            <th class="oxiane-blue" scope="col">Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (trainee of environment.trainees; track trainee) {
+            <tr>
+              <td>{{ trainee }}</td>
+              <td>mdp</td>
+              <td>url</td>
+              <td>statut</td>
+              <td>action</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
 </div>
