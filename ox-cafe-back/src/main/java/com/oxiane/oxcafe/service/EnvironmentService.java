@@ -28,7 +28,7 @@ public class EnvironmentService {
 
     public EnvironmentDTO create(EnvironmentPayload environmentPayload) {
         Environment environment = save(environmentMapper.toEntity(environmentPayload));
-        // return environmentMapper.toDto(platform.create(environment));
+        //return environmentMapper.toDto(platform.create(environment));
         return environmentMapper.toDto(environment);
     }
     public List<EnvironmentDTO> getAll() {

@@ -1,0 +1,26 @@
+<div class="card">
+  <h3 class="title oxiane-blue">{{ environment.name }}</h3>
+  <hr />
+  <p><strong>Formateur :</strong> {{ environment.trainerName }}</p>
+  <p>
+    <strong>Durée :</strong>
+    {{ environment.duration }}
+    {{
+      environment.duration > 1
+        ? environment.durationUnit
+        : environment.durationUnit.slice(0, -1)
+    }}
+  </p>
+  <p>
+    <strong>Date de début :</strong>
+    {{ environment.startDateTime | date: "fullDate" : undefined : "fr-FR" }}
+    à {{ environment.startDateTime | date: "shortTime" }}
+  </p>
+  <p><strong>Stagiaires :</strong> {{ environment.trainees.length }}</p>
+  <button
+    class="btn oxiane-blue-btn"
+    (click)="onEnvironmentDetails(environment.id)"
+  >
+    Détails
+  </button>
+</div>

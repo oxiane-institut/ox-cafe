@@ -1,0 +1,19 @@
+<div class="container mt-5">
+  @if (state$ | async; as state) {
+    @switch (state.status) {
+      @case (LoadStatus.Error) {
+        <h1 class="text-center oxiane-blue">DETAILS D'UN ENVIRONNEMENT</h1>
+        <div class="alert alert-danger mt-2">{{ state.error }}</div>
+      }
+      @case (LoadStatus.Empty) {
+        <h1 class="text-center oxiane-blue">DETAILS D'UN ENVIRONNEMENT</h1>
+        <div class="alert alert-warning mt-2">Pas de contenu</div>
+      }
+      @case (LoadStatus.Success) {
+        <oxi-environment-details
+          [environment]="state.data"
+        ></oxi-environment-details>
+      }
+    }
+  }
+</div>

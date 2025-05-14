@@ -1,10 +1,5 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
-import { Observable, Subject, takeUntil } from 'rxjs';
-import { EnvironmentDTO } from '../../models/environment-dto.model';
-import { LoadState } from '../../models/load-state.model';
-import { EnvironmentService } from '../../services/environment.service';
-import { LoadStatus } from '../../models/load-status.enum';
+import { Component, Input } from '@angular/core';
+import { Environment } from '../../models/environment.model';
 import { CommonModule } from '@angular/common';
 
 @Component({
@@ -14,28 +9,18 @@ import { CommonModule } from '@angular/common';
   templateUrl: './environment-details.component.html',
   styleUrl: './environment-details.component.css',
 })
-export class EnvironmentDetailsComponent implements OnInit, OnDestroy {
-  state$: Observable<LoadState<EnvironmentDTO>>;
-  private destroy$ = new Subject<void>();
-  LoadStatus = LoadStatus;
+export class EnvironmentDetailsComponent {
+  @Input() environment!: Environment;
 
-  constructor(
-    private activatedRoute: ActivatedRoute,
-    private environmentService: EnvironmentService,
-  ) {
-    this.state$ = environmentService.state$;
-  }
-
-  ngOnInit(): void {
-    this.activatedRoute.params
-      .pipe(takeUntil(this.destroy$))
-      .subscribe((params) => {
-        this.environmentService.loadEnvironment(params['id']);
-      });
-  }
-
-  ngOnDestroy(): void {
-    this.destroy$.next();
-    this.destroy$.complete();
+  getDuration(duration: number, unit: 'days' | 'hours'): string {
+    const unitLabel =
+      unit === 'days'
+        ? duration > 1
+          ? 'jours'
+          : 'jour'
+        : duration > 1
+          ? 'heures'
+          : 'heure';
+    return `${duration} ${unitLabel}`;
   }
 }

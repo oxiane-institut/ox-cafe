@@ -16,11 +16,11 @@ import { integerValidator } from '../../validators/integer.validator';
 import { noSpaceValidator } from '../../validators/no-space.validator';
 import { stricterEmailValidator } from '../../validators/stricter-email.validator';
 import { Observable, Subject, takeUntil } from 'rxjs';
-import { EnvironmentDTO } from '../../models/environment-dto.model';
 import { LoadState } from '../../models/load-state.model';
 import { LoadStatus } from '../../models/load-status.enum';
 import { generateTrigram } from '../../utils/strings-utils';
 import { convertDateToString } from '../../utils/date-utils';
+import { Environment } from '../../models/environment.model';
 
 @Component({
   selector: 'ox-environment-form',
@@ -34,7 +34,7 @@ export class EnvironmentFormComponent implements OnInit, OnDestroy {
   form!: FormGroup;
   today: Date = new Date();
   defaultUnit: string = 'days';
-  state$: Observable<LoadState<EnvironmentDTO>>;
+  state$: Observable<LoadState<Environment>>;
 
   defaultFormattedToday: string = this.today.toISOString().split('T')[0];
   defaultStartTime: string = '09:30';
