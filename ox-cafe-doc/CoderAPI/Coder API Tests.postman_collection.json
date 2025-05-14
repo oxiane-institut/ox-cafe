@@ -1,0 +1,1493 @@
+{
+	"info": {
+		"_postman_id": "b71c30b1-dc73-4424-b7c3-46e9308e8700",
+		"name": "Coder API Tests",
+		"description": "# About this collection\n\nA set of requests for managing CoderAdmin, CoderSession and training workspaces.\n\n## **Using the collection**\n\n**Step 1:** Send the sample requests and view the response and test results.\n\n**Step 2:** Replace the sample request URLs with your desired API endpoints.\n\n**Step 3:** Customize the tests in the \"Tests\" tab if needed. Don't forget to save your changes.\n\n### Resources\n\n[Scripting in Postman](https://learning.postman.com/docs/writing-scripts/intro-to-scripts/)\n\n[Test script examples](https://learning.postman.com/docs/writing-scripts/script-references/test-examples/)\n\n[Postman Sandbox API reference](https://learning.postman.com/docs/sending-requests/grpc/postman-sandbox-api/#writing-assertions)\n\n[Using the Collection Runner](https://learning.postman.com/docs/collections/running-collections/intro-to-collection-runs/)\n\n[](https://postman.postman.co/documentation/24552533-5bead607-0197-4e1d-87d4-3160bc7631c1?entity=&branch=&version=)",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "5643186"
+	},
+	"item": [
+		{
+			"name": "Archived",
+			"item": [
+				{
+					"name": "Create Coder Workspace",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"const json = pm.response.json();\r",
+									"\r",
+									"// Validate raw body sent in the request, be it form-data or JSON\r",
+									"pm.test(\"`form` should contain the correct form data\", function () {\r",
+									"    pm.expect(json.form).to.be.an('object');\r",
+									"    pm.expect(json.form.foo1).to.eql('bar1');\r",
+									"    pm.expect(json.form.foo2).to.eql('bar2');\r",
+									"});\r",
+									"\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Coder-Session-Token",
+								"value": "{{baseToken}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"automatic_updates\": \"always\",\n  \"name\": \"{{templateName}}-{{trainingDateTrimmed}}\",\n  \"template_id\": \"{{templateId}}\"\n}\n"
+						},
+						"url": {
+							"raw": "https://{{baseUrl}}/api/v2/organizations/{{baseOrganization}}/members/{{trainerHandle}}/workspaces",
+							"protocol": "https",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v2",
+								"organizations",
+								"{{baseOrganization}}",
+								"members",
+								"{{trainerHandle}}",
+								"workspaces"
+							]
+						},
+						"description": "The tests in this request validate that the request body sent as form-data is valid."
+					},
+					"response": []
+				},
+				{
+					"name": "All members for an organization",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"// Validate that the response code should be 200",
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"// Validate that the response is json object",
+									"pm.test(\"Response is a json object\", function () {",
+									"    pm.expect(pm.response.json()).to.be.an('object');",
+									"});",
+									"",
+									"// Validate that the response has an arg object",
+									"pm.test(\"Response to have 'arg' object\", function () {",
+									"    pm.expect(pm.response.json()).to.have.property('args');",
+									"});",
+									"",
+									"// Validate that the response has headers object",
+									"pm.test(\"Response to have 'headers' object\", function () {",
+									"    pm.expect(pm.response.json()).to.have.property('headers');",
+									"});",
+									"",
+									"// Validate that the response has url property",
+									"pm.test(\"Response to have 'url' property\", function () {",
+									"    pm.expect(pm.response.json()).to.have.property('url');",
+									"});",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Coder-Session-Token",
+								"value": "{{baseToken}}",
+								"type": "text"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "https://{{baseUrl}}/api/v2/organizations/{{baseOrganization}}/members",
+							"protocol": "https",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v2",
+								"organizations",
+								"{{baseOrganization}}",
+								"members"
+							]
+						},
+						"description": "The tests in this request validate that:\n\n- the response code is 200\n- the response is a JSON object\n- the response has an 'arg' object\n- the response has 'headers' object\n- the response has a 'URL' property"
+					},
+					"response": []
+				},
+				{
+					"name": "Find Template by Organization and Name",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"// Validate that the response code should be 200",
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"// Validate that the response is json object",
+									"pm.test(\"Response is a json object\", function () {",
+									"    pm.expect(pm.response.json()).to.be.an('object');",
+									"});",
+									"",
+									"// Validate that the response has an arg object",
+									"pm.test(\"Response to have 'arg' object\", function () {",
+									"    pm.expect(pm.response.json()).to.have.property('args');",
+									"});",
+									"",
+									"// Validate that the response has headers object",
+									"pm.test(\"Response to have 'headers' object\", function () {",
+									"    pm.expect(pm.response.json()).to.have.property('headers');",
+									"});",
+									"",
+									"// Validate that the response has url property",
+									"pm.test(\"Response to have 'url' property\", function () {",
+									"    pm.expect(pm.response.json()).to.have.property('url');",
+									"});",
+									"",
+									"pm.test(\"Extract templateId from response\", function () {",
+									"    // Parse the response JSON",
+									"    const response = pm.response.json();",
+									"    // Set the environment variable \"templateId\" to the value of \"id\"",
+									"    pm.environment.set(\"templateId\", response.id);",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Coder-Session-Token",
+								"value": "{{baseToken}}",
+								"type": "text"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "https://{{baseUrl}}/api/v2/organizations/{{baseOrganization}}/templates/{{templateName}}",
+							"protocol": "https",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v2",
+								"organizations",
+								"{{baseOrganization}}",
+								"templates",
+								"{{templateName}}"
+							]
+						},
+						"description": "The tests in this request validate that:\n\n- the response code is 200\n- the response is a JSON object\n- the response has an 'arg' object\n- the response has 'headers' object\n- the response has a 'URL' property"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Start a new Environment",
+			"item": [
+				{
+					"name": "Create Session",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"// Validate that the response code should be 200\r",
+									"pm.test(\"Status code is 201\", function () {\r",
+									"    pm.response.to.have.status(201);\r",
+									"});\r",
+									"\r",
+									"// Validate that the response is json object\r",
+									"pm.test(\"Response is a json object\", function () {\r",
+									"    pm.expect(pm.response.json()).to.be.an('object');\r",
+									"});\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Coder-Session-Token",
+								"value": "{{coderAdminAPIToken}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"automatic_updates\": \"always\",\n  \"name\": \"{{sessionName}}\",\n  \"template_id\": \"{{coderEnfantTemplateId}}\",\n  \"rich_parameter_values\": [\n    {\n      \"name\": \"trainee_emails\",\n      \"value\": \"flanic@clever-age.com,adepaz@clever-age.com\"\n    },\n    {\n        \"name\": \"template_name\",\n        \"value\": \"{{environmentType}}\"\n    }\n  ]\n}\n"
+						},
+						"url": {
+							"raw": "https://{{coderAdminUrl}}/api/v2/organizations/{{baseOrganization}}/members/{{trainerHandle}}/workspaces",
+							"protocol": "https",
+							"host": [
+								"{{coderAdminUrl}}"
+							],
+							"path": [
+								"api",
+								"v2",
+								"organizations",
+								"{{baseOrganization}}",
+								"members",
+								"{{trainerHandle}}",
+								"workspaces"
+							]
+						},
+						"description": "The tests in this request validate that the request body sent as form-data is valid."
+					},
+					"response": []
+				},
+				{
+					"name": "Session by User and SessionName",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"// Validate that the response code should be 200",
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"// Validate that the response is json object",
+									"pm.test(\"Response is a json object\", function () {",
+									"    pm.expect(pm.response.json()).to.be.an('object');",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Coder-Session-Token",
+								"value": "{{coderAdminAPIToken}}",
+								"type": "text"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "https://{{coderAdminUrl}}/api/v2/users/{{trainerHandle}}/workspace/{{sessionName}}",
+							"protocol": "https",
+							"host": [
+								"{{coderAdminUrl}}"
+							],
+							"path": [
+								"api",
+								"v2",
+								"users",
+								"{{trainerHandle}}",
+								"workspace",
+								"{{sessionName}}"
+							]
+						},
+						"description": "The tests in this request validate that:\n\n- the response code is 200\n- the response is a JSON object\n- the response has an 'arg' object\n- the response has 'headers' object\n- the response has a 'URL' property"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Add New Trainee to Session",
+			"item": [
+				{
+					"name": "Session - Load Organisation Id",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"// Validate that the response code should be 200",
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"// Validate that the response is json object",
+									"pm.test(\"Response is a json object\", function () {",
+									"    pm.expect(pm.response.json()).to.be.an('object');",
+									"});",
+									"",
+									"pm.test(\"Load the default organization id for the trainer\", function () {",
+									"    pm.environment.set(\"coderSessionOrganizationId\", pm.response.json().organization_ids[0]);",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Coder-Session-Token",
+								"value": "{{sessionAPIToken}}",
+								"type": "text"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "https://{{coderSessionUrl}}/api/v2/users/{{trainerHandle}}",
+							"protocol": "https",
+							"host": [
+								"{{coderSessionUrl}}"
+							],
+							"path": [
+								"api",
+								"v2",
+								"users",
+								"{{trainerHandle}}"
+							]
+						},
+						"description": "The tests in this request validate that:\n\n- the response code is 200\n- the response is a JSON object\n- the response has an 'arg' object\n- the response has 'headers' object\n- the response has a 'URL' property"
+					},
+					"response": []
+				},
+				{
+					"name": "Session - Create User",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"// Validate that the response code should be 200\r",
+									"pm.test(\"Status code is 201\", function () {\r",
+									"    pm.response.to.have.status(201);\r",
+									"});\r",
+									"\r",
+									"// Validate that the response is json object\r",
+									"pm.test(\"Response is a json object\", function () {\r",
+									"    pm.expect(pm.response.json()).to.be.an('object');\r",
+									"});\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Coder-Session-Token",
+								"value": "{{sessionAPIToken}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"{{traineeEmail}}\",\n  \"login_type\": \"password\",\n  \"name\": \"Toto Titi\",\n  \"organization_ids\": [\n    \"{{coderSessionOrganizationId}}\"\n  ],\n  \"password\": \"{{defaultPassword}}\",\n  \"user_status\": \"active\",\n  \"username\": \"{{traineeHandle}}\"\n}\n"
+						},
+						"url": {
+							"raw": "https://{{coderSessionUrl}}/api/v2/users",
+							"protocol": "https",
+							"host": [
+								"{{coderSessionUrl}}"
+							],
+							"path": [
+								"api",
+								"v2",
+								"users"
+							]
+						},
+						"description": "The tests in this request validate that the request body sent as form-data is valid."
+					},
+					"response": []
+				},
+				{
+					"name": "Session - Load Session Environment Template Id",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"// Validate that the response code should be 200",
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Set the variable for sessionEnvironmentTemplateId\", function () {",
+									"    pm.environment.set(\"sessionEnvironmentTemplateId\", pm.response.json()[0].id);",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Coder-Session-Token",
+								"value": "{{sessionAPIToken}}",
+								"type": "text"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "https://{{coderSessionUrl}}/api/v2/templates/",
+							"protocol": "https",
+							"host": [
+								"{{coderSessionUrl}}"
+							],
+							"path": [
+								"api",
+								"v2",
+								"templates",
+								""
+							]
+						},
+						"description": "The tests in this request validate that:\n\n- the response code is 200\n- the response is a JSON object\n- the response has an 'arg' object\n- the response has 'headers' object\n- the response has a 'URL' property"
+					},
+					"response": []
+				},
+				{
+					"name": "Session - Create Workspace",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Extract workspace_id from response\", function () {\r",
+									"    // Parse the response JSON\r",
+									"    const response = pm.response.json();\r",
+									"    // Set the environment variable \"templateId\" to the value of \"id\"\r",
+									"    pm.environment.set(\"sessionWorkspaceId\", response.id);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Coder-Session-Token",
+								"value": "{{sessionAPIToken}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"automatic_updates\": \"always\",\n  \"name\": \"{{traineeHandle}}{{environmentType}}\",\n  \"template_id\": \"{{sessionEnvironmentTemplateId}}\",\n  \"rich_parameter_values\": [\n    {\n      \"name\": \"password\",\n      \"value\": \"{{defaultPassword}}\"\n    }\n  ]\n}\n"
+						},
+						"url": {
+							"raw": "https://{{coderSessionUrl}}/api/v2/organizations/{{baseOrganization}}/members/{{traineeHandle}}/workspaces",
+							"protocol": "https",
+							"host": [
+								"{{coderSessionUrl}}"
+							],
+							"path": [
+								"api",
+								"v2",
+								"organizations",
+								"{{baseOrganization}}",
+								"members",
+								"{{traineeHandle}}",
+								"workspaces"
+							]
+						},
+						"description": "The tests in this request validate that the request body sent as form-data is valid."
+					},
+					"response": []
+				},
+				{
+					"name": "Session - Workspace",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"// Validate that the response code should be 200",
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Extract workspace_id from response\", function () {",
+									"    // Parse the response JSON",
+									"    const response = pm.response.json();",
+									"    // Set the environment variable \"templateId\" to the value of \"id\"",
+									"    pm.environment.set(\"sessionWorkspaceId\", response.id);",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Coder-Session-Token",
+								"value": "{{sessionAPIToken}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "https://{{coderSessionUrl}}/api/v2/workspaces/{{sessionWorkspaceId}}",
+							"protocol": "https",
+							"host": [
+								"{{coderSessionUrl}}"
+							],
+							"path": [
+								"api",
+								"v2",
+								"workspaces",
+								"{{sessionWorkspaceId}}"
+							]
+						},
+						"description": "The tests in this request validate that:\n\n- the response code is 200\n- the response is a JSON object\n- the response has an 'arg' object\n- the response has 'headers' object\n- the response has a 'URL' property"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Remove Trainee from Session",
+			"item": [
+				{
+					"name": "Session - Load Workspace Id",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"// Validate that the response code should be 200",
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Extract workspace_id from response\", function () {",
+									"    // Parse the response JSON",
+									"    const response = pm.response.json();",
+									"    // Set the environment variable \"templateId\" to the value of \"id\"",
+									"    pm.environment.set(\"traineeWorkspaceId\", response.id);",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Coder-Session-Token",
+								"value": "{{sessionAPIToken}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "https://{{coderSessionUrl}}/api/v2/users/{{traineeHandle}}/workspace/{{traineeHandle}}{{environmentType}}",
+							"protocol": "https",
+							"host": [
+								"{{coderSessionUrl}}"
+							],
+							"path": [
+								"api",
+								"v2",
+								"users",
+								"{{traineeHandle}}",
+								"workspace",
+								"{{traineeHandle}}{{environmentType}}"
+							]
+						},
+						"description": "The tests in this request validate that:\n\n- the response code is 200\n- the response is a JSON object\n- the response has an 'arg' object\n- the response has 'headers' object\n- the response has a 'URL' property"
+					},
+					"response": []
+				},
+				{
+					"name": "Session - Dormant Workspace",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"// Validate that the response code should be 200",
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"// Validate that the response is json object",
+									"pm.test(\"Response is a json object\", function () {",
+									"    pm.expect(pm.response.json()).to.be.an('object');",
+									"});",
+									"",
+									"// Validate that the response has an arg object",
+									"pm.test(\"Response to have 'arg' object\", function () {",
+									"    pm.expect(pm.response.json()).to.have.property('args');",
+									"});",
+									"",
+									"// Validate that the response has headers object",
+									"pm.test(\"Response to have 'headers' object\", function () {",
+									"    pm.expect(pm.response.json()).to.have.property('headers');",
+									"});",
+									"",
+									"// Validate that the response has url property",
+									"pm.test(\"Response to have 'url' property\", function () {",
+									"    pm.expect(pm.response.json()).to.have.property('url');",
+									"});",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Coder-Session-Token",
+								"value": "{{sessionAPIToken}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"dormant\": true\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "https://{{coderSessionUrl}}/api/v2/workspaces/{{traineeWorkspaceId}}/dormant",
+							"protocol": "https",
+							"host": [
+								"{{coderSessionUrl}}"
+							],
+							"path": [
+								"api",
+								"v2",
+								"workspaces",
+								"{{traineeWorkspaceId}}",
+								"dormant"
+							]
+						},
+						"description": "The tests in this request validate that:\n\n- the response code is 200\n- the response is a JSON object\n- the response has an 'arg' object\n- the response has 'headers' object\n- the response has a 'URL' property"
+					},
+					"response": []
+				},
+				{
+					"name": "Session - Stop Workspace",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"// Validate that the response code should be 200",
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Coder-Session-Token",
+								"value": "{{sessionAPIToken}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"transition\": \"stop\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "https://{{coderSessionUrl}}/api/v2/workspaces/{{traineeWorkspaceId}}/builds",
+							"protocol": "https",
+							"host": [
+								"{{coderSessionUrl}}"
+							],
+							"path": [
+								"api",
+								"v2",
+								"workspaces",
+								"{{traineeWorkspaceId}}",
+								"builds"
+							]
+						},
+						"description": "The tests in this request validate that:\n\n- the response code is 200\n- the response is a JSON object\n- the response has an 'arg' object\n- the response has 'headers' object\n- the response has a 'URL' property"
+					},
+					"response": []
+				},
+				{
+					"name": "Session - Delete Workspace",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"// Validate that the response code should be 200",
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Coder-Session-Token",
+								"value": "{{sessionAPIToken}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"transition\": \"delete\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "https://{{coderSessionUrl}}/api/v2/workspaces/{{traineeWorkspaceId}}/builds",
+							"protocol": "https",
+							"host": [
+								"{{coderSessionUrl}}"
+							],
+							"path": [
+								"api",
+								"v2",
+								"workspaces",
+								"{{traineeWorkspaceId}}",
+								"builds"
+							]
+						},
+						"description": "The tests in this request validate that:\n\n- the response code is 200\n- the response is a JSON object\n- the response has an 'arg' object\n- the response has 'headers' object\n- the response has a 'URL' property"
+					},
+					"response": []
+				},
+				{
+					"name": "Session - Delete User",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"const json = pm.response.json();\r",
+									"\r",
+									"// Validate raw body sent in the request, be it form-data or JSON\r",
+									"pm.test(\"`form` should contain the correct form data\", function () {\r",
+									"    pm.expect(json.form).to.be.an('object');\r",
+									"    pm.expect(json.form.foo1).to.eql('bar1');\r",
+									"    pm.expect(json.form.foo2).to.eql('bar2');\r",
+									"});\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Coder-Session-Token",
+								"value": "{{sessionAPIToken}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": ""
+						},
+						"url": {
+							"raw": "https://{{coderSessionUrl}}/api/v2/users/{{traineeHandle}}",
+							"protocol": "https",
+							"host": [
+								"{{coderSessionUrl}}"
+							],
+							"path": [
+								"api",
+								"v2",
+								"users",
+								"{{traineeHandle}}"
+							]
+						},
+						"description": "The tests in this request validate that the request body sent as form-data is valid."
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Stop and Delete Training Session",
+			"item": [
+				{
+					"name": "Load Workspace Id for training session",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"// Validate that the response code should be 200",
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Extract workspace_id from response\", function () {",
+									"    // Parse the response JSON",
+									"    const response = pm.response.json();",
+									"    // Set the environment variable \"templateId\" to the value of \"id\"",
+									"    pm.environment.set(\"sessionWorkspaceId\", response.id);",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Coder-Session-Token",
+								"value": "{{coderAdminAPIToken}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "https://{{coderAdminUrl}}/api/v2/users/{{trainerHandle}}/workspace/{{sessionName}}",
+							"protocol": "https",
+							"host": [
+								"{{coderAdminUrl}}"
+							],
+							"path": [
+								"api",
+								"v2",
+								"users",
+								"{{trainerHandle}}",
+								"workspace",
+								"{{sessionName}}"
+							]
+						},
+						"description": "The tests in this request validate that:\n\n- the response code is 200\n- the response is a JSON object\n- the response has an 'arg' object\n- the response has 'headers' object\n- the response has a 'URL' property"
+					},
+					"response": []
+				},
+				{
+					"name": "Set Dormant Workspace",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"// Validate that the response code should be 200",
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Coder-Session-Token",
+								"value": "{{coderAdminAPIToken}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"dormant\": true\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "https://{{coderAdminUrl}}/api/v2/workspaces/{{sessionWorkspaceId}}/dormant",
+							"protocol": "https",
+							"host": [
+								"{{coderAdminUrl}}"
+							],
+							"path": [
+								"api",
+								"v2",
+								"workspaces",
+								"{{sessionWorkspaceId}}",
+								"dormant"
+							]
+						},
+						"description": "The tests in this request validate that:\n\n- the response code is 200\n- the response is a JSON object\n- the response has an 'arg' object\n- the response has 'headers' object\n- the response has a 'URL' property"
+					},
+					"response": []
+				},
+				{
+					"name": "Stop Session by id",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"// Validate that the response code should be 200",
+									"pm.test(\"Status code is 201\", function () {",
+									"    pm.response.to.have.status(201);",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Coder-Session-Token",
+								"value": "{{coderAdminAPIToken}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"transition\": \"stop\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "https://{{coderAdminUrl}}/api/v2/workspaces/{{sessionWorkspaceId}}/builds",
+							"protocol": "https",
+							"host": [
+								"{{coderAdminUrl}}"
+							],
+							"path": [
+								"api",
+								"v2",
+								"workspaces",
+								"{{sessionWorkspaceId}}",
+								"builds"
+							]
+						},
+						"description": "The tests in this request validate that:\n\n- the response code is 200\n- the response is a JSON object\n- the response has an 'arg' object\n- the response has 'headers' object\n- the response has a 'URL' property"
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Session by id",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"// Validate that the response code should be 200",
+									"pm.test(\"Status code is 201\", function () {",
+									"    pm.response.to.have.status(201);",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Coder-Session-Token",
+								"value": "{{coderAdminAPIToken}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"transition\": \"delete\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "https://{{coderAdminUrl}}/api/v2/workspaces/{{sessionWorkspaceId}}/builds",
+							"protocol": "https",
+							"host": [
+								"{{coderAdminUrl}}"
+							],
+							"path": [
+								"api",
+								"v2",
+								"workspaces",
+								"{{sessionWorkspaceId}}",
+								"builds"
+							]
+						},
+						"description": "The tests in this request validate that:\n\n- the response code is 200\n- the response is a JSON object\n- the response has an 'arg' object\n- the response has 'headers' object\n- the response has a 'URL' property"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Session Details",
+			"item": [
+				{
+					"name": "Session - Users",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"// Validate that the response code should be 200",
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"// Validate that the response is json object",
+									"pm.test(\"Response is a json object\", function () {",
+									"    pm.expect(pm.response.json()).to.be.an('object');",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Coder-Session-Token",
+								"value": "{{sessionAPIToken}}",
+								"type": "text"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "https://{{coderSessionUrl}}/api/v2/users/",
+							"protocol": "https",
+							"host": [
+								"{{coderSessionUrl}}"
+							],
+							"path": [
+								"api",
+								"v2",
+								"users",
+								""
+							]
+						},
+						"description": "The tests in this request validate that:\n\n- the response code is 200\n- the response is a JSON object\n- the response has an 'arg' object\n- the response has 'headers' object\n- the response has a 'URL' property"
+					},
+					"response": []
+				},
+				{
+					"name": "Session - All Workspaces",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"// Validate that the response code should be 200",
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"// Validate that the response is json object",
+									"pm.test(\"Response is a json object\", function () {",
+									"    pm.expect(pm.response.json()).to.be.an('object');",
+									"});",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Coder-Session-Token",
+								"value": "{{sessionAPIToken}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "https://{{coderSessionUrl}}/api/v2/workspaces",
+							"protocol": "https",
+							"host": [
+								"{{coderSessionUrl}}"
+							],
+							"path": [
+								"api",
+								"v2",
+								"workspaces"
+							]
+						},
+						"description": "The tests in this request validate that:\n\n- the response code is 200\n- the response is a JSON object\n- the response has an 'arg' object\n- the response has 'headers' object\n- the response has a 'URL' property"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Coder Admin Details",
+			"item": [
+				{
+					"name": "Workspaces for trainer",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"// Validate that the response code should be 200",
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"// Validate that the response is json object",
+									"pm.test(\"Response is a json object\", function () {",
+									"    pm.expect(pm.response.json()).to.be.an('object');",
+									"});",
+									"",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Coder-Session-Token",
+								"value": "{{coderAdminAPIToken}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "https://{{coderAdminUrl}}/api/v2/workspaces?q=owner:{{trainerHandle}}",
+							"protocol": "https",
+							"host": [
+								"{{coderAdminUrl}}"
+							],
+							"path": [
+								"api",
+								"v2",
+								"workspaces"
+							],
+							"query": [
+								{
+									"key": "q",
+									"value": "owner:{{trainerHandle}}"
+								}
+							]
+						},
+						"description": "The tests in this request validate that:\n\n- the response code is 200\n- the response is a JSON object\n- the response has an 'arg' object\n- the response has 'headers' object\n- the response has a 'URL' property"
+					},
+					"response": []
+				},
+				{
+					"name": "All Workspaces",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"// Validate that the response code should be 200",
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"// Validate that the response is json object",
+									"pm.test(\"Response is a json object\", function () {",
+									"    pm.expect(pm.response.json()).to.be.an('object');",
+									"});",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Coder-Session-Token",
+								"value": "{{coderAdminAPIToken}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "https://{{coderAdminUrl}}/api/v2/workspaces",
+							"protocol": "https",
+							"host": [
+								"{{coderAdminUrl}}"
+							],
+							"path": [
+								"api",
+								"v2",
+								"workspaces"
+							]
+						},
+						"description": "The tests in this request validate that:\n\n- the response code is 200\n- the response is a JSON object\n- the response has an 'arg' object\n- the response has 'headers' object\n- the response has a 'URL' property"
+					},
+					"response": []
+				},
+				{
+					"name": "All Users",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"// Validate that the response code should be 200",
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"// Validate that the response is json object",
+									"pm.test(\"Response is a json object\", function () {",
+									"    pm.expect(pm.response.json()).to.be.an('object');",
+									"});",
+									"",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Coder-Session-Token",
+								"value": "{{coderAdminAPIToken}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "https://{{coderAdminUrl}}/api/v2/users/",
+							"protocol": "https",
+							"host": [
+								"{{coderAdminUrl}}"
+							],
+							"path": [
+								"api",
+								"v2",
+								"users",
+								""
+							]
+						},
+						"description": "The tests in this request validate that:\n\n- the response code is 200\n- the response is a JSON object\n- the response has an 'arg' object\n- the response has 'headers' object\n- the response has a 'URL' property"
+					},
+					"response": []
+				},
+				{
+					"name": "All Templates",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"// Validate that the response code should be 200",
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"// Validate that the response is json object",
+									"pm.test(\"Response is a json object\", function () {",
+									"    pm.expect(pm.response.json()).to.be.an('object');",
+									"});",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Coder-Session-Token",
+								"value": "{{coderAdminAPIToken}}",
+								"type": "text"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "https://{{coderAdminUrl}}/api/v2/templates",
+							"protocol": "https",
+							"host": [
+								"{{coderAdminUrl}}"
+							],
+							"path": [
+								"api",
+								"v2",
+								"templates"
+							]
+						},
+						"description": "The tests in this request validate that:\n\n- the response code is 200\n- the response is a JSON object\n- the response has an 'arg' object\n- the response has 'headers' object\n- the response has a 'URL' property"
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	]
+}
