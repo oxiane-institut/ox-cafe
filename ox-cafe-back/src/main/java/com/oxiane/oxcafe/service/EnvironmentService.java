@@ -5,8 +5,7 @@ import com.oxiane.oxcafe.dto.EnvironmentPayload;
 import com.oxiane.oxcafe.mapper.EnvironmentMapper;
 import com.oxiane.oxcafe.model.Environment;
 import com.oxiane.oxcafe.repository.EnvironmentRepository;
-import jakarta.persistence.EntityNotFoundException;
-import org.springframework.http.ResponseEntity;
+import com.oxiane.oxcafe.service.creator.EnvironmentCreator;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -16,21 +15,21 @@ import java.util.stream.Collectors;
 @Service
 public class EnvironmentService {
 
-    private final Platform platform;
+    private final EnvironmentCreator environmentCreator;
     private final EnvironmentMapper environmentMapper;
     private final EnvironmentRepository environmentRepository;
 
-    public EnvironmentService(Platform platform, EnvironmentMapper environmentMapper, EnvironmentRepository environmentRepository) {
-        this.platform = platform;
+    public EnvironmentService(EnvironmentCreator environmentCreator, EnvironmentMapper environmentMapper, EnvironmentRepository environmentRepository) {
+        this.environmentCreator = environmentCreator;
         this.environmentMapper = environmentMapper;
         this.environmentRepository = environmentRepository;
     }
 
     public EnvironmentDTO create(EnvironmentPayload environmentPayload) {
         Environment environment = save(environmentMapper.toEntity(environmentPayload));
-        return environmentMapper.toDto(platform.create(environment));
-        // return environmentMapper.toDto(environment);
+        return environmentMapper.toDto(environmentCreator.create(environment));
     }
+
     public List<EnvironmentDTO> getAll() {
         return environmentRepository.findAll()
                 .stream()
