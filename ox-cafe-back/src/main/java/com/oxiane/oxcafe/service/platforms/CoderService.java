@@ -45,14 +45,10 @@ public class CoderService implements Platform {
         EnvironmentCreationRequestDTO environmentCreationRequestDTO = getEnvironmentCreationRequestBodyDTO(environment);
 
         try {
-            URL url = baseurl.resolve(getCreationURI(baseOrganisation, trainerhandle)).toURL();
-            EnvironmentCreationResponseDTO responseDTO = restClientCoderService.createWorkspace(environmentCreationRequestDTO, url);
+            URI uri = baseurl.resolve(getCreationURI(baseOrganisation, trainerhandle));
+            EnvironmentCreationResponseDTO responseDTO = restClientCoderService.createWorkspace(environmentCreationRequestDTO, uri);
             logger.info("✅ Creation order has been sent and accepted : " + responseDTO.name());
             return environment;
-        } catch (IOException e) {
-            String msg = "🚨 Network error : " + e.getMessage();
-            logger.error(msg);
-            throw new RuntimeException(msg);
         } catch (URISyntaxException e) {
             String msg = "🚨 URL error : " + e.getMessage();
             logger.error(msg);
