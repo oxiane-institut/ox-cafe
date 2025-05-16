@@ -10,4 +10,5 @@ export interface Environment {
   type: string;
   name: string;
   trainees: string[];
+  state: string | undefined ;
 }

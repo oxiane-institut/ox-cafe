@@ -1,4 +1,7 @@
-<div class="card">
+<div
+  class="card"
+  [ngClass]="{ 'not-found-bg': environment.state === 'not_found' }"
+>
   <h3 class="title oxiane-blue">{{ environment.name }}</h3>
   <hr />
   <p><strong>Formateur :</strong> {{ environment.trainerName }}</p>
@@ -12,6 +15,29 @@
     à {{ environment.startDateTime | date: "shortTime" }}
   </p>
   <p><strong>Stagiaires :</strong> {{ environment.trainees.length }}</p>
+  <p class="state-line">
+    <strong>État : </strong>
+    <ng-container [ngSwitch]="environment.state || 'unknown'">
+      <span
+        *ngSwitchCase="'not_found'"
+        class="status-icon cross"
+        [title]="environment.state || 'unknown'"
+        >❌</span
+      >
+      <span
+        *ngSwitchCase="'unknown'"
+        class="status-icon cross"
+        [title]="environment.state || 'unknown'"
+        >❌</span
+      >
+      <span
+        *ngSwitchDefault
+        class="status-indicator"
+        [ngClass]="getStatusClass(environment.state || 'unknown')"
+        [title]="environment.state || 'unknown'"
+      ></span>
+    </ng-container>
+  </p>
   <button
     class="btn oxiane-blue-btn"
     (click)="onEnvironmentDetails(environment.id)"

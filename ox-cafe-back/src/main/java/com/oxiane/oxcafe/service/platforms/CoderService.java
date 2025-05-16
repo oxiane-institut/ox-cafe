@@ -3,6 +3,8 @@ package com.oxiane.oxcafe.service.platforms;
 import com.oxiane.oxcafe.dto.coder.EnvironmentCreationRequestDTO;
 import com.oxiane.oxcafe.dto.coder.EnvironmentCreationResponseDTO;
 import com.oxiane.oxcafe.dto.coder.ParameterEnvironmentCreationDTO;
+import com.oxiane.oxcafe.dto.coder.details.WorkspaceDTO;
+import com.oxiane.oxcafe.dto.coder.details.WorkspaceResponseDTO;
 import com.oxiane.oxcafe.exception.ApiException;
 import com.oxiane.oxcafe.model.Environment;
 import com.oxiane.oxcafe.service.Platform;
@@ -11,11 +13,11 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
-import java.io.IOException;
 import java.net.URI;
 import java.net.URISyntaxException;
-import java.net.URL;
+import java.util.Collections;
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class CoderService implements Platform {
@@ -24,7 +26,7 @@ public class CoderService implements Platform {
     private String baseOrganisation;
 
     @Value("${admincoder.trainerhandle}")
-    private String trainerhandle;
+    private String trainerHandle;
 
     @Value("${admincoder.baseurl}")
     private URI baseurl;
@@ -45,7 +47,7 @@ public class CoderService implements Platform {
         EnvironmentCreationRequestDTO environmentCreationRequestDTO = getEnvironmentCreationRequestBodyDTO(environment);
 
         try {
-            URI uri = baseurl.resolve(getCreationURI(baseOrganisation, trainerhandle));
+            URI uri = baseurl.resolve(getCreationURI());
             EnvironmentCreationResponseDTO responseDTO = restClientCoderService.createWorkspace(environmentCreationRequestDTO, uri);
             logger.info("✅ Creation order has been sent and accepted : " + responseDTO.name());
             return environment;
@@ -72,7 +74,15 @@ public class CoderService implements Platform {
                 .build();
     }
 
-    private URI getCreationURI(String baseOrganisation, String trainerHandle) throws URISyntaxException {
+    private URI getCreationURI() throws URISyntaxException {
         return new URI("organizations/" + baseOrganisation + "/members/" + trainerHandle + "/workspaces");
+    }
+
+    @Override
+    public List<WorkspaceDTO> getAllWorkspaces() {
+        URI uri = baseurl.resolve("workspaces");
+        return restClientCoderService.getAllWorkspaces(uri)
+                .map(WorkspaceResponseDTO::getWorkspaceDTOS)
+                .orElse(Collections.emptyList());
     }
 }
