@@ -7,11 +7,12 @@ import { LoadStatus } from '../../models/load-status.enum';
 import { LoadState } from '../../models/load-state.model';
 import { Environment } from '../../models/environment.model';
 import { EnvironmentSummaryComponent } from '../environment-summary/environment-summary.component';
+import { LoadingDisplayComponent } from "../loading-display/loading-display.component";
 
 @Component({
   selector: 'oxi-environment-list',
   standalone: true,
-  imports: [CommonModule, EnvironmentSummaryComponent],
+  imports: [CommonModule, EnvironmentSummaryComponent, LoadingDisplayComponent],
   templateUrl: './environment-list.component.html',
   styleUrl: './environment-list.component.css',
 })
@@ -27,6 +28,10 @@ export class EnvironmentListComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    this.reloadData();
+  }
+
+  reloadData(): void {
     this.environmentService.loadEnvironments();
   }
 }

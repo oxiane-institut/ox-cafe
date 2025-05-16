@@ -1,84 +1,99 @@
 /* Conteneur principal du header */
 .header-container {
-    display: flex;
-    align-items: stretch;
-    padding: 0;
+  display: flex;
+  align-items: stretch;
+  padding: 0;
 }
 
 /* Colonne du logo */
 .logo-container {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    width: 160px;
-    padding: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 160px;
+  padding: 10px;
 }
 
 .logo-container img {
-    width: 100%;
-    max-height: 100%;
-    object-fit: contain;
-    border-radius: 0.25rem;
-    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.1);
+  width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: 0.25rem;
+  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.1);
 }
 
 /* Conteneur du texte à droite */
 .text-container {
-    display: flex;
-    flex-direction: column;
-    flex: 1;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
 }
 
 /* Bannières hautes et basses */
 .top-banner,
 .bottom-banner {
-    padding: 10px 20px;
-    height: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+  padding: 10px 20px;
+  height: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
 }
 
 /* Bande supérieure */
 .top-banner {
-    background-color: #ffffff;
-    border-bottom: 1px solid #ddd;
+  background-color: #ffffff;
+  border-bottom: 1px solid #ddd;
 }
 
 /* Titre Oxiane */
 .top-banner h1 {
-    margin: 0;
-    font-style: italic;
-    font-size: 1.25rem;
-    color: #2155AA;
+  margin: 0;
+  font-style: italic;
+  font-size: 1.25rem;
+  color: #2155aa;
 }
 
 /* Cercle "OX Cafe" */
 .ox-cafe-circle {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background-color: #2155AA;
-    color: #ffffff;
-    font-weight: bold;
-    font-size: 14px;
-    border-radius: 50%;
-    width: 60px;
-    height: 60px;
-    margin-left: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #2155aa;
+  color: #ffffff;
+  font-weight: bold;
+  font-size: 14px;
+  border-radius: 50%;
+  width: 60px;
+  height: 60px;
+  margin-left: 20px;
 }
 
 /* Bande inférieure */
 .bottom-banner {
-    background-color: #f8f9fa;
-    justify-content: center;
+  background-color: #f8f9fa;
+  justify-content: center;
 }
 
 .bottom-banner p {
-    margin: 0;
-    color: #6c757d;
+  margin: 0;
+  color: #6c757d;
 }
 
 .oxiane-blue {
-    color: #2155AA;
+  color: #2155aa;
+}
+
+.menu-zone {
+  background-color: #2155aa; /* Bleu Oxiane */
+  color: white;
+  min-width: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.25rem; /* équivalent Bootstrap "rounded" */
+}
+
+.menu-zone:hover {
+  background-color: #1a4485; /* Bleu Oxiane foncé */
+  cursor: pointer;
 }

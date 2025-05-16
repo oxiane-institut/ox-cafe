@@ -1,9 +1,17 @@
 <div class="container mt-5">
-  <h1 class="text-center oxiane-blue">LISTE DES DES ENVIRONNEMENTS</h1>
+  <h1 class="text-center oxiane-blue">
+    LISTE DES DES ENVIRONNEMENTS
+    <img
+      src="recharger.png"
+      alt="Recharger"
+      style="width: 24px; height: 24px; cursor: pointer"
+      (click)="reloadData()"
+    />
+  </h1>
   @if (state$ | async; as state) {
     @switch (state.status) {
       @case (LoadStatus.Loading) {
-        <div>Chargement des environnements...</div>
+        <oxi-loading-display></oxi-loading-display>
       }
       @case (LoadStatus.Error) {
         <div class="alert alert-danger mt-2">{{ state.error }}</div>

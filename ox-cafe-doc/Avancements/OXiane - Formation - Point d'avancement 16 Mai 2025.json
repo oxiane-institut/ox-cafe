@@ -19,7 +19,7 @@
             "Principales évolutions",
             "Demo",
             "Evolutions prévues",
-            "Création d'une nouvelle version"
+            "Création d'une nouvelle version OX-Cafe"
           ]
         },
         {
@@ -60,15 +60,18 @@
             "Evolutions fonctionnelles",
             "  Affichage de la listes des environnements",
             "    affichage du résumé de chaque environnements depuis la base ox-cafe",
+            "    récupération des états des environnements depuis la plateforme",
             "  Affichage des détails d'un environnment",
             "    affichage des données issues depuis la base ox-cafe",
             "  Formulaire de création",
             "    gestion du copier coller des emails depuis Excel",
             "    génération du nom de l'environnement unique automatique",
+            "    ajustement des validateurs du formulaire",
+            "    envoi l'ordre de création de l'environnement à la plateforme",
             "",
             "Evolutions techniques",
             "  Analyse de l'api de la plateforme Coder",
-            "  Utilisation de RestClient pour dialoguer entre ox-cafe et codeur",
+            "  Utilisation de RestClient pour dialoguer entre ox-cafe et la plateforme",
             "  Mise en place de la base ox-cafe",
             "  "
           ],
@@ -92,8 +95,8 @@
           "lines": [
             "Actions ",
             "  Le login",
-            "  Affichage du formulaire",
-            "  Affichage de la liste des environnements",
+            "  Affichage du formulaire (création env à la plateforme)",
+            "  Affichage de la liste des environnements (état)",
             "  Affichage d'un détails d'un environnement",
             "",
             "Vos avis ",
@@ -116,11 +119,10 @@
             "  Mise en place de la sécurité",
             "  Point avec l'équipe IT",
             "Affichage des environnements",
-            "  Jointure environnements de la plateforme Coder et la liste des environnements",
             "  Filtre des environnements",
             "Affichage d'un environnement",
             "  Récupération des informations depuis le coder",
-            "  Ajout de boutons pour stopper, lancer l'environnement stagiaire",
+            "  Ajout de boutons pour &quot;stopper, lancer&quot; l'environnement stagiaire",
             "  Création des liens vers les applications disponibles par utilisateur",
             "  Ajout du bouton de suppression de l'environnement"
           ]
@@ -131,7 +133,7 @@
       ]
     },
     {
-      "title": "Création d'une nouvelle version",
+      "title": "Création d'une nouvelle version OX-Cafe",
       "style": "contenu",
       "blocks": [
         {
@@ -152,7 +154,8 @@
       "style": "chapitre",
       "titleComp": [
         ""
-      ]
+      ],
+      "blocks": []
     }
   ]
 }

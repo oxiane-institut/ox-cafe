@@ -34,6 +34,10 @@ export class EnvironmentService {
     return this.stateSubject.asObservable();
   }
 
+  initState() {
+    this.updateState(LoadStatus.Empty);
+  }
+
   createEnvironment(payload: EnvironmentPayload): void {
     this.updateState(LoadStatus.Loading);
 

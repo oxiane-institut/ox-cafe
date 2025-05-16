@@ -6,7 +6,9 @@
         <div class="alert alert-danger mt-2">{{ state.error }}</div>
       }
       @case (LoadStatus.Success) {
-        <div class="alert alert-secondary mt-2">{{ state.data.id }}</div>
+        <div class="alert alert-secondary mt-2">
+          L'environnement {{ state.data.name }} est en cours de création
+        </div>
       }
     }
   }
@@ -243,12 +245,12 @@
       <button
         type="submit"
         class="btn oxiane-blue-btn me-2"
-        [disabled]="form.invalid || formStatus() === 'submitted'"
+        [disabled]="form.invalid || (isSubmitDisabled$ | async)"
       >
         Créer
       </button>
-      <button type="button" class="btn btn-secondary" (click)="cancel()">
-        Annuler
+      <button type="button" class="btn btn-secondary" (click)="reset()">
+        Réinitialiser
       </button>
     </div>
   </form>

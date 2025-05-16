@@ -15,7 +15,7 @@ import { notOnlyWhitespaceValidator } from '../../validators/not-only-whitespace
 import { integerValidator } from '../../validators/integer.validator';
 import { noSpaceValidator } from '../../validators/no-space.validator';
 import { stricterEmailValidator } from '../../validators/stricter-email.validator';
-import { Observable, Subject, takeUntil } from 'rxjs';
+import { map, Observable, Subject, takeUntil } from 'rxjs';
 import { LoadState } from '../../models/load-state.model';
 import { LoadStatus } from '../../models/load-status.enum';
 import { generateTrigram } from '../../utils/strings-utils';
@@ -35,13 +35,13 @@ export class EnvironmentFormComponent implements OnInit, OnDestroy {
   today: Date = new Date();
   defaultUnit: string = 'days';
   state$: Observable<LoadState<Environment>>;
+  isSubmitDisabled$!: Observable<boolean>;
 
   defaultFormattedToday: string = this.today.toISOString().split('T')[0];
   defaultStartTime: string = '09:30';
   trainerName: string = '';
   defaultName = '';
 
-  formStatus = signal<'submitted' | 'errorSubmission' | 'pending'>('pending');
   startdateSignal = signal<string>(this.defaultFormattedToday);
   starttimeSignal = signal<string>(this.defaultStartTime);
   trainerNameSignal = signal<string>(this.trainerName);
@@ -74,6 +74,11 @@ export class EnvironmentFormComponent implements OnInit, OnDestroy {
   }
 
   ngOnInit(): void {
+    this.environmentService.initState();
+    this.isSubmitDisabled$ = this.state$.pipe(
+      map((state: LoadState<Environment>) => state.status !== LoadStatus.Empty),
+    );
+
     this.form = this.fb.nonNullable.group({
       requesterEmail: ['', [Validators.required, stricterEmailValidator()]],
       trainerName: ['', [Validators.required, notOnlyWhitespaceValidator()]],
@@ -178,10 +183,10 @@ export class EnvironmentFormComponent implements OnInit, OnDestroy {
     }
   }
 
-  cancel() {
+  reset() {
     this.form.reset();
     this.form.enable();
-    this.formStatus.set('pending');
+    this.environmentService.initState();
     this.errorMessage = '';
     this.successMessage = '';
   }
