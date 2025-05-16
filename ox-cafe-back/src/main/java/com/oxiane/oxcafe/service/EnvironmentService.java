@@ -2,6 +2,8 @@ package com.oxiane.oxcafe.service;
 
 import com.oxiane.oxcafe.dto.EnvironmentDTO;
 import com.oxiane.oxcafe.dto.EnvironmentPayload;
+import com.oxiane.oxcafe.dto.coder.details.BuildDTO;
+import com.oxiane.oxcafe.dto.coder.details.WorkspaceDTO;
 import com.oxiane.oxcafe.mapper.EnvironmentMapper;
 import com.oxiane.oxcafe.model.Environment;
 import com.oxiane.oxcafe.repository.EnvironmentRepository;
@@ -9,7 +11,10 @@ import com.oxiane.oxcafe.service.creator.EnvironmentCreator;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Locale;
+import java.util.Map;
 import java.util.Optional;
+import java.util.function.Function;
 import java.util.stream.Collectors;
 
 @Service
@@ -18,11 +23,13 @@ public class EnvironmentService {
     private final EnvironmentCreator environmentCreator;
     private final EnvironmentMapper environmentMapper;
     private final EnvironmentRepository environmentRepository;
+    private final Platform platform;
 
-    public EnvironmentService(EnvironmentCreator environmentCreator, EnvironmentMapper environmentMapper, EnvironmentRepository environmentRepository) {
+    public EnvironmentService(EnvironmentCreator environmentCreator, EnvironmentMapper environmentMapper, EnvironmentRepository environmentRepository, Platform platform) {
         this.environmentCreator = environmentCreator;
         this.environmentMapper = environmentMapper;
         this.environmentRepository = environmentRepository;
+        this.platform = platform;
     }
 
     public EnvironmentDTO create(EnvironmentPayload environmentPayload) {
@@ -31,10 +38,38 @@ public class EnvironmentService {
     }
 
     public List<EnvironmentDTO> getAll() {
-        return environmentRepository.findAll()
-                .stream()
-                .map(environmentMapper::toDto)
-                .collect(Collectors.toList());
+        List<EnvironmentDTO> environmentDTOS =
+                environmentRepository.findAll()
+                        .stream()
+                        .map(environmentMapper::toDto)
+                        .toList();
+
+        List<WorkspaceDTO> workspaceDTOS = platform.getAllWorkspaces();
+
+        return updateEnvironmentsState(environmentDTOS, workspaceDTOS);
+    }
+
+    public List<EnvironmentDTO> updateEnvironmentsState(List<EnvironmentDTO> environments, List<WorkspaceDTO> workspaces) {
+        Map<String, WorkspaceDTO> workspaceMap = mapWorkspacesByName(workspaces);
+
+        environments.forEach(env -> {
+            WorkspaceDTO workspace = workspaceMap.get(env.getName());
+            env.setState(resolveEnvironmentState(workspace));
+        });
+
+        return environments;
+    }
+
+    private Map<String, WorkspaceDTO> mapWorkspacesByName(List<WorkspaceDTO> workspaces) {
+        return workspaces.stream()
+                .collect(Collectors.toMap(WorkspaceDTO::getName, Function.identity(), (w1, w2) -> w1));
+    }
+
+    private String resolveEnvironmentState(WorkspaceDTO workspace) {
+        return Optional.ofNullable(workspace)
+                .map(WorkspaceDTO::getLatestBuild)
+                .map(BuildDTO::getStatus)
+                .orElse(workspace == null ? "not_found" : "unknown");
     }
 
     public Optional<EnvironmentDTO> getById(Long id) {

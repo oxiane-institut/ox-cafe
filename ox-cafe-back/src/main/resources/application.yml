@@ -2,7 +2,7 @@ app.version: @project.version@
 app.name: OX Cafe
 spring:
   profiles:
-    active: dev # dev prod
+    active: prod # dev prod
   datasource:
     url: jdbc:postgresql://localhost:5432/ox-cafe-db
     driver-class-name: org.postgresql.Driver
@@ -31,6 +31,7 @@ admincoder:
     baseorganisation: coder
     trainerhandle: "flanic"
     basetoken: qa2X4inlq3-xz9FWU7JRbGyhuq7hX0Ea3 # flanic 05.05.2025 - 30 jours
+    admintoken: XzfHiZ4UJP-a2j9JazMdEGMuKzqwIV2Uz # je ne sais pas à qui appartient ce token
     templateid: 60affe5c-4b7b-4438-b154-ffad8188ab21 # cf CoderChildv2, Coder-Child-Generic-v2
 
 

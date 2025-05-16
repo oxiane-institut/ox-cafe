@@ -11,6 +11,10 @@
   background-color: #fff;
 }
 
+.not-found-bg {
+  background-color: #e0e0e0; /* gris clair */
+}
+
 .title {
   text-align: center;
   margin-bottom: 12px;
@@ -46,4 +50,62 @@
   background-color: #1a4485;
   border-color: #1a4485;
   color: white;
+}
+
+.status-indicator {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-right: 6px;
+}
+
+/* États standards */
+.status-pending {
+  background-color: #f0ad4e;
+} /* orange clair */
+.status-starting {
+  background-color: #5bc0de;
+} /* bleu clair */
+.status-running {
+  background-color: #5cb85c;
+} /* vert */
+.status-stopping {
+  background-color: #f0ad4e;
+} /* orange clair */
+.status-stopped {
+  background-color: #999;
+} /* gris */
+.status-failed {
+  background-color: #d9534f;
+} /* rouge */
+.status-canceling {
+  background-color: #f0ad4e;
+}
+.status-canceled {
+  background-color: #999;
+}
+.status-deleting {
+  background-color: #f0ad4e;
+}
+.status-deleted {
+  background-color: #999;
+}
+
+/* États personnalisés */
+.status-not-found {
+  background-color: #6c757d;
+} /* gris foncé (bootstrap-like) */
+.status-unknown {
+  background-color: #cccccc;
+} /* gris clair */
+
+.status-icon.cross {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  line-height: 12px;
+  font-size: 12px;
+  color: #d9534f; /* rouge */
+  margin-right: 6px;
 }

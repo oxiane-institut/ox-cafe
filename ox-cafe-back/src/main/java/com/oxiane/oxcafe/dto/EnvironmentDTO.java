@@ -7,12 +7,22 @@ public class EnvironmentDTO extends EnvironmentPayload {
     @NotNull(message = "Id is required")
     private Integer id;
 
+    private String state;
+
     public Integer getId() {
         return id;
     }
 
     public void setId(Integer id) {
         this.id = id;
+    }
+
+    public String getState() {
+        return state;
+    }
+
+    public void setState(String state) {
+        this.state = state;
     }
 
     @Override
@@ -30,6 +40,7 @@ public class EnvironmentDTO extends EnvironmentPayload {
                 ", type='" + getType() + '\'' +
                 ", name='" + getName() + '\'' +
                 ", trainees=" + getTrainees() +
+                ", state=" + getState() +
                 '}';
     }
 }
