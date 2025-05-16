@@ -11,4 +11,5 @@ export interface EnvironmentDTO {
   type: string;
   name: string;
   trainees: string[];
+  state: string | undefined;
 }
