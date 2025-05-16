@@ -2,11 +2,12 @@ import { Component, Input } from '@angular/core';
 import { Environment } from '../../models/environment.model';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
+import { StateDisplayComponent } from "../state-display/state-display.component";
 
 @Component({
   selector: 'oxi-environment-summary',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, StateDisplayComponent],
   templateUrl: './environment-summary.component.html',
   styleUrl: './environment-summary.component.css',
 })
@@ -29,36 +30,5 @@ export class EnvironmentSummaryComponent {
 
   onEnvironmentDetails(id: number) {
     this.router.navigate(['/environments', id]);
-  }
-
-  getStatusClass(status: string): string {
-    switch (status || '') {
-      case 'pending':
-        return 'status-pending';
-      case 'starting':
-        return 'status-starting';
-      case 'running':
-        return 'status-running';
-      case 'stopping':
-        return 'status-stopping';
-      case 'stopped':
-        return 'status-stopped';
-      case 'failed':
-        return 'status-failed';
-      case 'canceling':
-        return 'status-canceling';
-      case 'canceled':
-        return 'status-canceled';
-      case 'deleting':
-        return 'status-deleting';
-      case 'deleted':
-        return 'status-deleted';
-      case 'not_found':
-        return 'status-not-found';
-      case 'unknown':
-        return 'status-unknown';
-      default:
-        return 'status-unknown';
-    }
   }
 }

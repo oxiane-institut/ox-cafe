@@ -1,6 +1,6 @@
 <div class="container mt-5">
   <h1 class="text-center oxiane-blue">
-    LISTE DES DES ENVIRONNEMENTS
+    LISTE DES ENVIRONNEMENTS
     <img
       src="recharger.png"
       alt="Recharger"
@@ -20,11 +20,13 @@
         <div class="alert alert-warning mt-2">Pas de contenu</div>
       }
       @case (LoadStatus.Success) {
-        <div class="grid">
+        <div class="env-container">
           @for (env of state.data; track env.id) {
-            <oxi-environment-summary
-              [environment]="env"
-            ></oxi-environment-summary>
+            <div class="env-item">
+              <oxi-environment-summary
+                [environment]="env"
+              ></oxi-environment-summary>
+            </div>
           }
         </div>
       }
