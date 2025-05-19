@@ -17,6 +17,6 @@ public class ProdEnvironmentCreator implements EnvironmentCreator {
 
     @Override
     public Environment create(Environment environment) {
-        return platform.create(environment);
+        return platform.createEnvironment(environment);
     }
 }

@@ -303,7 +303,7 @@ class RestClientCoderServiceTest {
     }
 
     @Test
-    public void createWorkspace_shouldReturnSuccessWithWorkspaceDetails() throws Exception {
+    public void createEnvironmentWorkspace_shouldReturnSuccessWithWorkspaceDetails() throws Exception {
         String responseJson = """
             {
                         "id": "0a0e0429-4cfb-4cbb-a2a9-56e1242a0252",

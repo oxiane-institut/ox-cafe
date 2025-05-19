@@ -6,7 +6,7 @@ import { Observable } from 'rxjs';
   providedIn: 'root',
 })
 export class AppService {
-  private readonly apiUrl = '/api/app';
+  private readonly apiUrl = '/api';
 
   constructor(private http: HttpClient) {}
 
