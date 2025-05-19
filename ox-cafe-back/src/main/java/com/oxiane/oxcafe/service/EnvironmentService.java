@@ -2,8 +2,8 @@ package com.oxiane.oxcafe.service;
 
 import com.oxiane.oxcafe.dto.EnvironmentDTO;
 import com.oxiane.oxcafe.dto.EnvironmentPayload;
-import com.oxiane.oxcafe.dto.coder.details.BuildDTO;
-import com.oxiane.oxcafe.dto.coder.details.WorkspaceDTO;
+import com.oxiane.oxcafe.dto.coder.responses.WorkspaceDTO;
+import com.oxiane.oxcafe.dto.coder.responses.workspace.BuildDTO;
 import com.oxiane.oxcafe.mapper.EnvironmentMapper;
 import com.oxiane.oxcafe.model.Environment;
 import com.oxiane.oxcafe.repository.EnvironmentRepository;
@@ -11,7 +11,6 @@ import com.oxiane.oxcafe.service.creator.EnvironmentCreator;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
-import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
 import java.util.function.Function;

@@ -17,13 +17,15 @@ import org.springframework.web.bind.annotation.RestController;
 public class AppController {
 
     private final Platform platform;
+    @Value("${app.version}")
+    private String appVersion;
+
+    @Value("${spring.profiles.active}")
+    private String activeProfil;
 
     public AppController(Platform platform) {
         this.platform = platform;
     }
-
-    @Value("${app.version}")
-    private String appVersion;
 
     @GetMapping("/version")
     @Operation(
@@ -35,11 +37,11 @@ public class AppController {
     })
 
     public ResponseEntity<String> getOxCafePlateformVersion() {
-        String oxCafeVersion = "OxCafe v" + appVersion;
+        String oxCafePlateformVersions = "OxCafe v" + appVersion + " (" + activeProfil + ")";
 
         String platformVersion = platform.getVersion().orElse("");
-        platformVersion = (platformVersion.isEmpty() ? "":" - " + platformVersion);
+        platformVersion = (platformVersion.isEmpty() ? "" : " - " + platformVersion);
 
-        return ResponseEntity.ok(oxCafeVersion + platformVersion);
+        return ResponseEntity.ok(oxCafePlateformVersions + platformVersion);
     }
 }

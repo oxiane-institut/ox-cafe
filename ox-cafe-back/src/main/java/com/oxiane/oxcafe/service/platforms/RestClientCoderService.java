@@ -1,11 +1,11 @@
 package com.oxiane.oxcafe.service.platforms;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.oxiane.oxcafe.dto.coder.EnvironmentCreationRequestDTO;
-import com.oxiane.oxcafe.dto.coder.EnvironmentCreationResponseDTO;
-import com.oxiane.oxcafe.dto.coder.details.WorkspaceResponseDTO;
-import com.oxiane.oxcafe.dto.coder.dto.BuildInfoResponseDTO;
-import com.oxiane.oxcafe.dto.coder.dto.UpdateCheckResponseDTO;
+import com.oxiane.oxcafe.dto.coder.CreateWorkspaceRequestDTO;
+import com.oxiane.oxcafe.dto.coder.responses.BuildInfoResponseDTO;
+import com.oxiane.oxcafe.dto.coder.responses.UpdateCheckResponseDTO;
+import com.oxiane.oxcafe.dto.coder.responses.WorkspaceDTO;
+import com.oxiane.oxcafe.dto.coder.responses.WorkspacesDTO;
 import com.oxiane.oxcafe.exception.ApiException;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpHeaders;
@@ -16,22 +16,18 @@ import org.springframework.web.client.RestClientResponseException;
 
 import java.io.IOException;
 import java.net.URI;
-import java.util.Collections;
 import java.util.Optional;
 
 @Service
 public class RestClientCoderService {
 
+    private final RestClient restClient;
     @Value("${admincoder.basetoken}")
     private String baseToken;
-
     @Value("${admincoder.basetoken}")
     private String adminToken;
-
     @Value("${admincoder.baseurl}")
     private URI baseurl;
-
-    private final RestClient restClient;
 
     public RestClientCoderService(RestClient.Builder builder) {
         this.restClient = builder
@@ -40,26 +36,26 @@ public class RestClientCoderService {
                 .build();
     }
 
-    public EnvironmentCreationResponseDTO createWorkspace(EnvironmentCreationRequestDTO dto, URI uri) {
+    public WorkspaceDTO createWorkspace(CreateWorkspaceRequestDTO dto, URI uri) {
         try {
             return restClient.post()
                     .uri(uri)
                     .header("Coder-Session-Token", baseToken)
                     .body(dto)
                     .retrieve()
-                    .body(EnvironmentCreationResponseDTO.class);
+                    .body(WorkspaceDTO.class);
         } catch (RestClientResponseException e) {
             throw new ApiException(e.getStatusCode().value(), e.getResponseBodyAsString());
         }
     }
 
-    public EnvironmentCreationResponseDTO getWorkspaceByUserAndName(URI uri) {
+    public WorkspaceDTO getWorkspaceByUserAndName(URI uri) {
         try {
             return restClient.get()
                     .uri(uri)
                     .header("Coder-Session-Token", baseToken)
                     .retrieve()
-                    .body(EnvironmentCreationResponseDTO.class);
+                    .body(WorkspaceDTO.class);
         } catch (RestClientResponseException e) {
             throw new ApiException(e.getStatusCode().value(), e.getResponseBodyAsString());
         }
@@ -89,13 +85,13 @@ public class RestClientCoderService {
 //        }
 //    }
 
-    public Optional<WorkspaceResponseDTO> getAllWorkspaces(URI uri) {
+    public Optional<WorkspacesDTO> getAllWorkspaces(URI uri) {
         try {
             return Optional.ofNullable(restClient.get()
                     .uri(uri)
                     .header("Coder-Session-Token", adminToken)
                     .retrieve()
-                    .body(WorkspaceResponseDTO.class));
+                    .body(WorkspacesDTO.class));
         } catch (RestClientResponseException e) {
             try {
                 ObjectMapper mapper = new ObjectMapper();

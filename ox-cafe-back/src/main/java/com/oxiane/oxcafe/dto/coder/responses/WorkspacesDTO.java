@@ -1,11 +1,11 @@
-package com.oxiane.oxcafe.dto.coder.details;
+package com.oxiane.oxcafe.dto.coder.responses;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 
 import java.util.List;
 
-public class WorkspaceResponseDTO {
-    @JsonProperty("workspaces") // aligne avec le JSON réel
+public class WorkspacesDTO {
+    @JsonProperty("workspaces")
     private List<WorkspaceDTO> workspaceDTOS;
 
     private int count;

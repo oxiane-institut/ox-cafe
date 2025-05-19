@@ -2,9 +2,9 @@ package com.oxiane.oxcafe.dto.coder;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 
-import java.util.List;
+import java.util.Map;
 
-public class EnvironmentCreationRequestDTO {
+public class CreateWorkspaceRequestDTO {
 
     @JsonProperty("automatic_updates")
     private final String automaticUpdates;
@@ -16,13 +16,17 @@ public class EnvironmentCreationRequestDTO {
     private final String templateId;
 
     @JsonProperty("rich_parameter_values")
-    private final List<ParameterEnvironmentCreationDTO> richParameterEnvironmentCreationDTOValues;
+    private final Map<String, String> richParameterValues;
 
-    private EnvironmentCreationRequestDTO(Builder builder) {
+    private CreateWorkspaceRequestDTO(Builder builder) {
         this.automaticUpdates = builder.automaticUpdates;
         this.name = builder.name;
         this.templateId = builder.templateId;
-        this.richParameterEnvironmentCreationDTOValues = builder.richParameterEnvironmentCreationDTOValues;
+        this.richParameterValues = builder.richParameterValues;
+    }
+
+    public static Builder builder() {
+        return new Builder();
     }
 
     public String getAutomaticUpdates() {
@@ -37,15 +41,15 @@ public class EnvironmentCreationRequestDTO {
         return templateId;
     }
 
-    public List<ParameterEnvironmentCreationDTO> getRichParameterValues() {
-        return richParameterEnvironmentCreationDTOValues;
+    public Map<String, String> getRichParameterValues() {
+        return richParameterValues;
     }
 
     public static class Builder {
         private String automaticUpdates;
         private String name;
         private String templateId;
-        private List<ParameterEnvironmentCreationDTO> richParameterEnvironmentCreationDTOValues;
+        private Map<String, String> richParameterValues;
 
         public Builder automaticUpdates(String automaticUpdates) {
             this.automaticUpdates = automaticUpdates;
@@ -62,17 +66,13 @@ public class EnvironmentCreationRequestDTO {
             return this;
         }
 
-        public Builder richParameterValues(List<ParameterEnvironmentCreationDTO> richParameterEnvironmentCreationDTOValues) {
-            this.richParameterEnvironmentCreationDTOValues = richParameterEnvironmentCreationDTOValues;
+        public Builder richParameterValues(Map<String, String> richParameterValues) {
+            this.richParameterValues = richParameterValues;
             return this;
         }
 
-        public EnvironmentCreationRequestDTO build() {
-            return new EnvironmentCreationRequestDTO(this);
+        public CreateWorkspaceRequestDTO build() {
+            return new CreateWorkspaceRequestDTO(this);
         }
-    }
-
-    public static Builder builder() {
-        return new Builder();
     }
 }

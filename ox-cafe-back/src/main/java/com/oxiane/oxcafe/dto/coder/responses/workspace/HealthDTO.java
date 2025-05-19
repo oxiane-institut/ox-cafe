@@ -1,6 +1,7 @@
-package com.oxiane.oxcafe.dto.coder.details;
+package com.oxiane.oxcafe.dto.coder.responses.workspace;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
+
 import java.util.List;
 
 public class HealthDTO {
