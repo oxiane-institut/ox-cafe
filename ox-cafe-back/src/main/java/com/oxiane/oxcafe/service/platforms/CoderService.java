@@ -5,6 +5,8 @@ import com.oxiane.oxcafe.dto.coder.EnvironmentCreationResponseDTO;
 import com.oxiane.oxcafe.dto.coder.ParameterEnvironmentCreationDTO;
 import com.oxiane.oxcafe.dto.coder.details.WorkspaceDTO;
 import com.oxiane.oxcafe.dto.coder.details.WorkspaceResponseDTO;
+import com.oxiane.oxcafe.dto.coder.dto.BuildInfoResponseDTO;
+import com.oxiane.oxcafe.dto.coder.dto.UpdateCheckResponseDTO;
 import com.oxiane.oxcafe.exception.ApiException;
 import com.oxiane.oxcafe.model.Environment;
 import com.oxiane.oxcafe.service.Platform;
@@ -43,7 +45,7 @@ public class CoderService implements Platform {
     }
 
     @Override
-    public Environment create(Environment environment) {
+    public Environment createEnvironment(Environment environment) {
         EnvironmentCreationRequestDTO environmentCreationRequestDTO = getEnvironmentCreationRequestBodyDTO(environment);
 
         try {
@@ -84,5 +86,41 @@ public class CoderService implements Platform {
         return restClientCoderService.getAllWorkspaces(uri)
                 .map(WorkspaceResponseDTO::getWorkspaceDTOS)
                 .orElse(Collections.emptyList());
+    }
+
+    @Override
+    public Optional<String> getVersion() {
+        Optional<String> currentVersion = getCurrentVersion();
+        Optional<String> latestVersion = getLastestVersion();
+
+        System.out.println(getCurrentVersion());
+        System.out.println(getLastestVersion());
+
+        return currentVersion.flatMap(cv ->
+                latestVersion.map(lv -> cv + lv)
+                        .or(() -> Optional.of(cv))
+        );
+    }
+
+    private Optional<String> getCurrentVersion() {
+        URI uri = baseurl.resolve("buildinfo");
+        return restClientCoderService.getBuildInfo(uri)
+                .map(BuildInfoResponseDTO::getVersion)
+                .map(version -> "Coder " + version);
+    }
+
+    private Optional<String> getLastestVersion() {
+        URI uri = baseurl.resolve("updatecheck");
+        Optional<UpdateCheckResponseDTO> updateCheckResponseDTO = restClientCoderService.getUpdateCheck(uri);
+
+        return updateCheckResponseDTO.flatMap(dto -> {
+            if (dto.isCurrent()) {
+                return Optional.of(" is latest");
+            } else if (dto.getVersion() != null && !dto.getVersion().isEmpty()) {
+                return Optional.of(" - Latest available : " + dto.getVersion());
+            } else {
+                return Optional.empty();
+            }
+        });
     }
 }

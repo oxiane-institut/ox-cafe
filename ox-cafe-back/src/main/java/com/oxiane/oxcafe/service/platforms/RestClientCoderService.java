@@ -4,6 +4,8 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.oxiane.oxcafe.dto.coder.EnvironmentCreationRequestDTO;
 import com.oxiane.oxcafe.dto.coder.EnvironmentCreationResponseDTO;
 import com.oxiane.oxcafe.dto.coder.details.WorkspaceResponseDTO;
+import com.oxiane.oxcafe.dto.coder.dto.BuildInfoResponseDTO;
+import com.oxiane.oxcafe.dto.coder.dto.UpdateCheckResponseDTO;
 import com.oxiane.oxcafe.exception.ApiException;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpHeaders;
@@ -94,6 +96,44 @@ public class RestClientCoderService {
                     .header("Coder-Session-Token", adminToken)
                     .retrieve()
                     .body(WorkspaceResponseDTO.class));
+        } catch (RestClientResponseException e) {
+            try {
+                ObjectMapper mapper = new ObjectMapper();
+                ErrorResponse errorResponse = mapper.readValue(e.getResponseBodyAsString(), ErrorResponse.class);
+                System.err.println("Erreur de l'API Coder : " + errorResponse.getMessage());
+                return Optional.empty();
+            } catch (IOException ioException) {
+                System.err.println("Erreur brute reçue de l'API : " + e.getResponseBodyAsString());
+                return Optional.empty();
+            }
+        }
+    }
+
+    public Optional<BuildInfoResponseDTO> getBuildInfo(URI uri) {
+        try {
+            return Optional.ofNullable(restClient.get()
+                    .uri(uri)
+                    .retrieve()
+                    .body(BuildInfoResponseDTO.class));
+        } catch (RestClientResponseException e) {
+            try {
+                ObjectMapper mapper = new ObjectMapper();
+                ErrorResponse errorResponse = mapper.readValue(e.getResponseBodyAsString(), ErrorResponse.class);
+                System.err.println("Erreur de l'API Coder : " + errorResponse.getMessage());
+                return Optional.empty();
+            } catch (IOException ioException) {
+                System.err.println("Erreur brute reçue de l'API : " + e.getResponseBodyAsString());
+                return Optional.empty();
+            }
+        }
+    }
+
+    public Optional<UpdateCheckResponseDTO> getUpdateCheck(URI uri) {
+        try {
+            return Optional.ofNullable(restClient.get()
+                    .uri(uri)
+                    .retrieve()
+                    .body(UpdateCheckResponseDTO.class));
         } catch (RestClientResponseException e) {
             try {
                 ObjectMapper mapper = new ObjectMapper();
