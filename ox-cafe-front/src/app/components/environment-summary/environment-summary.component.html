@@ -1,22 +1,22 @@
-<!---->
-@let env = "environment()";
-<div class="card" [ngClass]="{ 'not-found-bg': env.state === 'not_found' }">
-  <h3 class="title oxiane-blue">{{ env.name }}</h3>
-  <hr />
-  <p class="mb-0 d-inline"><strong>Formateur :</strong></p>
-  <p class="mb-0 d-inline text-end">{{ env.trainerName }}</p>
-  <p class="mb-0">
-    <strong>Durée :</strong>
-    {{ durationLabel(env.duration, env.durationUnit) }}
-  </p>
-  <p class="mb-0">
-    <strong>Date de début :</strong>
-    {{ env.startDateTime | date: "fullDate" : undefined : "fr-FR" }}
-    à {{ env.startDateTime | date: "shortTime" }}
-  </p>
-  <p class="mb-0"><strong>Stagiaires :</strong> {{ env.trainees.length }}</p>
-  <oxi-state-display [state]="env.state"></oxi-state-display>
-  <button class="btn oxiane-blue-btn" (click)="onEnvironmentDetails(env.id)">
-    Détails
-  </button>
-</div>
+@if (environment(); as env) {
+  <div class="card" [ngClass]="{ 'not-found-bg': env.state === 'not_found' }">
+    <h3 class="title oxiane-blue">{{ env.name }}</h3>
+    <hr />
+    <p class="mb-0 d-inline"><strong>Formateur :</strong></p>
+    <p class="mb-0 d-inline text-end">{{ env.trainerName }}</p>
+    <p class="mb-0">
+      <strong>Durée :</strong>
+      {{ durationLabel(env.duration, env.durationUnit) }}
+    </p>
+    <p class="mb-0">
+      <strong>Date de début :</strong>
+      {{ env.startDateTime | date: "fullDate" : undefined : "fr-FR" }}
+      à {{ env.startDateTime | date: "shortTime" }}
+    </p>
+    <p class="mb-0"><strong>Stagiaires :</strong> {{ env.trainees.length }}</p>
+    <oxi-state-display [state]="env.state"></oxi-state-display>
+    <button class="btn oxiane-blue-btn" (click)="onEnvironmentDetails(env.id)">
+      Détails
+    </button>
+  </div>
+}

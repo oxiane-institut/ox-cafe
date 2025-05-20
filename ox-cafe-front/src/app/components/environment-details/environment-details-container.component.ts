@@ -4,14 +4,14 @@ import { Observable, Subject, takeUntil } from 'rxjs';
 import { LoadState } from '../../models/load-state.model';
 import { EnvironmentService } from '../../services/environment.service';
 import { LoadStatus } from '../../models/load-status.enum';
-import { CommonModule } from '@angular/common';
 import { EnvironmentDetailsComponent } from './environment-details.component';
 import { Environment } from '../../models/environment.model';
+import { AsyncPipe } from '@angular/common';
 
 @Component({
   selector: 'oxi-environment-details-container',
   standalone: true,
-  imports: [CommonModule, EnvironmentDetailsComponent],
+  imports: [EnvironmentDetailsComponent, AsyncPipe],
   templateUrl: './environment-details-container.component.html',
   styleUrl: './environment-details-container.component.css',
 })

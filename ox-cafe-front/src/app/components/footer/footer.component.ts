@@ -3,11 +3,10 @@ import { AppService } from '../../services/app.service';
 import { Subject, takeUntil } from 'rxjs';
 
 @Component({
-  selector: 'oxi-footer',
-  standalone: true,
-  imports: [],
-  templateUrl: './footer.component.html',
-  styleUrl: './footer.component.css',
+    selector: 'oxi-footer',
+    imports: [],
+    templateUrl: './footer.component.html',
+    styleUrl: './footer.component.css'
 })
 export class FooterComponent implements OnInit {
   oxCafePlatformReleases: string = 'Chargement des versions';

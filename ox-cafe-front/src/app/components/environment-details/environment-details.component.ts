@@ -1,11 +1,11 @@
 import { Component, Input } from '@angular/core';
 import { Environment } from '../../models/environment.model';
-import { CommonModule } from '@angular/common';
+import { AsyncPipe, DatePipe } from '@angular/common';
 
 @Component({
   selector: 'oxi-environment-details',
   standalone: true,
-  imports: [CommonModule],
+  imports: [DatePipe],
   templateUrl: './environment-details.component.html',
   styleUrl: './environment-details.component.css',
 })

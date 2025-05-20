@@ -5,8 +5,6 @@ import { Component } from '@angular/core';
   standalone: true,
   imports: [],
   templateUrl: './loading-display.component.html',
-  styleUrl: './loading-display.component.css'
+  styleUrl: './loading-display.component.css',
 })
-export class LoadingDisplayComponent {
-
-}
+export class LoadingDisplayComponent {}

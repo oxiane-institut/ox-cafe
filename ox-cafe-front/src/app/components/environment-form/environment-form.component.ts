@@ -1,4 +1,3 @@
-import { CommonModule } from '@angular/common';
 import { Component, effect, OnInit, OnDestroy, signal } from '@angular/core';
 import {
   FormGroup,
@@ -21,11 +20,12 @@ import { LoadStatus } from '../../models/load-status.enum';
 import { generateTrigram } from '../../utils/strings-utils';
 import { convertDateToString } from '../../utils/date-utils';
 import { Environment } from '../../models/environment.model';
+import { AsyncPipe, NgClass } from '@angular/common';
 
 @Component({
   selector: 'ox-environment-form',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule],
+  imports: [AsyncPipe, NgClass, ReactiveFormsModule],
   templateUrl: './environment-form.component.html',
   styleUrl: './environment-form.component.css',
 })

@@ -1,13 +1,13 @@
 import { Component, input, Input, InputSignal } from '@angular/core';
 import { Environment } from '../../models/environment.model';
-import { CommonModule } from '@angular/common';
+import { DatePipe, NgClass } from '@angular/common';
 import { Router } from '@angular/router';
 import { StateDisplayComponent } from '../state-display/state-display.component';
 
 @Component({
   selector: 'oxi-environment-summary',
   standalone: true,
-  imports: [CommonModule, StateDisplayComponent],
+  imports: [NgClass, DatePipe, StateDisplayComponent],
   templateUrl: './environment-summary.component.html',
   styleUrl: './environment-summary.component.css',
 })
