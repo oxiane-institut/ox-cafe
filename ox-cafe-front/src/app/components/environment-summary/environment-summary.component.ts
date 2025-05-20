@@ -1,8 +1,8 @@
-import { Component, Input } from '@angular/core';
+import { Component, input, Input, InputSignal } from '@angular/core';
 import { Environment } from '../../models/environment.model';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
-import { StateDisplayComponent } from "../state-display/state-display.component";
+import { StateDisplayComponent } from '../state-display/state-display.component';
 
 @Component({
   selector: 'oxi-environment-summary',
@@ -12,7 +12,8 @@ import { StateDisplayComponent } from "../state-display/state-display.component"
   styleUrl: './environment-summary.component.css',
 })
 export class EnvironmentSummaryComponent {
-  @Input() environment!: Environment;
+  // environment!: InputSignal<Environment>;
+  environment = input<Environment>({} as Environment);
 
   constructor(private router: Router) {}
 

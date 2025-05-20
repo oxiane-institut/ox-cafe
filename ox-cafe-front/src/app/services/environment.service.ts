@@ -10,7 +10,7 @@ import { Environment } from '../models/environment.model';
 import {
   mapDtoToEnvironment,
   mapDtoToEnvironments,
-} from '../models/environment.mapper';
+} from '../mappers/environment.mapper';
 
 @Injectable({ providedIn: 'root' })
 export class EnvironmentService {
@@ -18,11 +18,7 @@ export class EnvironmentService {
 
   constructor(private http: HttpClient) {}
 
-  private updateState(
-    status: LoadStatus,
-    data: any = null,
-    error: string = '',
-  ): void {
+  private updateState(status: LoadStatus, data = null, error = ''): void {
     this.stateSubject.next({ status, data, error });
   }
 
@@ -94,24 +90,23 @@ export class EnvironmentService {
     this.updateState(LoadStatus.Loading);
 
     this.http
-      .get<EnvironmentDTO[]>(this.apiUrl)
+      .get<EnvironmentDTO[]>(this.apiUrl) // retourne un observable
       .pipe(
-        map((dtos) => {
+        map((dtos): LoadState<Environment[]> => {
           if (dtos.length === 0) {
             return {
               status: LoadStatus.Empty,
-            } as LoadState<Environment[]>;
+            };
           }
           return {
             status: LoadStatus.Success,
             data: mapDtoToEnvironments(dtos),
-          } as LoadState<Environment[]>;
+          };
         }),
-        catchError((err) => {
+        catchError((err): Observable<LoadState<Environment[]>> => {
+          // c'est pour ça qu'on a un observable ici
           const errorMsg = extractErrorMessage(err);
-          return of({ status: LoadStatus.Error, error: errorMsg } as LoadState<
-            Environment[]
-          >);
+          return of({ status: LoadStatus.Error, error: errorMsg });
         }),
       )
       .subscribe((state) => this.stateSubject.next(state));

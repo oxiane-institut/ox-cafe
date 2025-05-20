@@ -1,6 +1,6 @@
 // environment.mapper.ts
-import { EnvironmentDTO } from './environment-dto.model';
-import { Environment } from './environment.model';
+import { EnvironmentDTO } from '../models/environment-dto.model';
+import { Environment } from '../models/environment.model';
 
 export function mapDtoToEnvironment(dto: EnvironmentDTO): Environment {
   const startDate = new Date(dto.startdate);
