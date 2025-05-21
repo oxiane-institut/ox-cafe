@@ -22,10 +22,8 @@ import java.util.Optional;
 public class RestClientCoderService {
 
     private final RestClient restClient;
-    @Value("${admincoder.basetoken}")
-    private String baseToken;
-    @Value("${admincoder.basetoken}")
-    private String adminToken;
+    @Value("${admincoder.currentusertoken}")
+    private String currentUserToken;
     @Value("${admincoder.baseurl}")
     private URI baseurl;
 
@@ -40,7 +38,7 @@ public class RestClientCoderService {
         try {
             return restClient.post()
                     .uri(uri)
-                    .header("Coder-Session-Token", baseToken)
+                    .header("Coder-Session-Token", currentUserToken)
                     .body(dto)
                     .retrieve()
                     .body(WorkspaceDTO.class);
@@ -53,7 +51,7 @@ public class RestClientCoderService {
         try {
             return restClient.get()
                     .uri(uri)
-                    .header("Coder-Session-Token", baseToken)
+                    .header("Coder-Session-Token", currentUserToken)
                     .retrieve()
                     .body(WorkspaceDTO.class);
         } catch (RestClientResponseException e) {
@@ -89,7 +87,7 @@ public class RestClientCoderService {
         try {
             return Optional.ofNullable(restClient.get()
                     .uri(uri)
-                    .header("Coder-Session-Token", adminToken)
+                    .header("Coder-Session-Token", currentUserToken)
                     .retrieve()
                     .body(WorkspacesDTO.class));
         } catch (RestClientResponseException e) {

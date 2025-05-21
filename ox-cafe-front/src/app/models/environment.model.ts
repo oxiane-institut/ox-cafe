@@ -3,12 +3,12 @@ export interface Environment {
   trainerName: string;
   requesterEmail: string;
   trainerEmail: string;
-  password: string;
+  trainerPassword: string;
   startDateTime: Date;
   duration: number;
   durationUnit: 'days' | 'hours';
   type: string;
   name: string;
   trainees: string[];
-  state: string | undefined ;
+  state: string | undefined;
 }

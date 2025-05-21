@@ -2,7 +2,7 @@ export interface EnvironmentPayload {
   trainerName: string;
   requesterEmail: string;
   trainerEmail: string;
-  password: string;
+  trainerPassword: string;
   startdate: string;
   starttime: string;
   duration: number;

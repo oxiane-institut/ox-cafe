@@ -8,6 +8,7 @@ import com.oxiane.oxcafe.mapper.EnvironmentMapper;
 import com.oxiane.oxcafe.model.Environment;
 import com.oxiane.oxcafe.repository.EnvironmentRepository;
 import com.oxiane.oxcafe.service.creator.EnvironmentCreator;
+import com.oxiane.oxcafe.utils.PasswordGenerator;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -32,7 +33,9 @@ public class EnvironmentService {
     }
 
     public EnvironmentDTO create(EnvironmentPayload environmentPayload) {
-        Environment environment = save(environmentMapper.toEntity(environmentPayload));
+        Environment environment = environmentMapper.toEntity(environmentPayload);
+        environment.setRequesterPassword(PasswordGenerator.generatePassword());
+        environment = save(environment);
         return environmentMapper.toDto(environmentCreator.create(environment));
     }
 

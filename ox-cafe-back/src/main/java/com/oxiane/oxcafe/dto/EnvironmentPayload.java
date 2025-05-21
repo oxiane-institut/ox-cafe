@@ -22,9 +22,9 @@ public class EnvironmentPayload {
     @Email(message = "Trainer email must be valid")
     private String trainerEmail;
 
-    @NotNull(message = "Password is required")
-    @Size(min = 1, message = "Password cannot be empty")
-    private String password;
+    @NotNull(message = "Trainer password is required")
+    @Size(min = 1, message = "Trainer password cannot be empty")
+    private String trainerPassword;
 
     @NotNull(message = "Start date is required")
     @Size(min = 1, message = "Start date  cannot be empty")
@@ -88,12 +88,12 @@ public class EnvironmentPayload {
         this.trainerEmail = trainerEmail;
     }
 
-    public String getPassword() {
-        return password;
+    public String getTrainerPassword() {
+        return trainerPassword;
     }
 
-    public void setPassword(String password) {
-        this.password = password;
+    public void setTrainerPassword(String trainerPassword) {
+        this.trainerPassword = trainerPassword;
     }
 
     public String getStartdate() {
@@ -150,7 +150,7 @@ public class EnvironmentPayload {
                 "requesterEmail='" + requesterEmail + '\'' +
                 ", trainerName='" + trainerName + '\'' +
                 ", trainerEmail='" + trainerEmail + '\'' +
-                ", password='" + password + '\'' +
+                ", trainerPassword='" + trainerPassword + '\'' +
                 ", startdate='" + startdate + '\'' +
                 ", starttime='" + starttime + '\'' +
                 ", duration=" + duration +

@@ -14,9 +14,10 @@ public class Environment {
     private Long id;
 
     private String requesterEmail;
+    private String requesterPassword;
     private String trainerName;
     private String trainerEmail;
-    private String password;
+    private String trainerPassword;
 
     private LocalDate startDate;
     private LocalTime startTime;
@@ -47,6 +48,14 @@ public class Environment {
         this.requesterEmail = requesterEmail;
     }
 
+    public String getRequesterPassword() {
+        return requesterPassword;
+    }
+
+    public void setRequesterPassword(String requesterPassword) {
+        this.requesterPassword = requesterPassword;
+    }
+
     public String getTrainerName() {
         return trainerName;
     }
@@ -63,12 +72,12 @@ public class Environment {
         this.trainerEmail = trainerEmail;
     }
 
-    public String getPassword() {
-        return password;
+    public String getTrainerPassword() {
+        return trainerPassword;
     }
 
-    public void setPassword(String password) {
-        this.password = password;
+    public void setTrainerPassword(String trainerPassword) {
+        this.trainerPassword = trainerPassword;
     }
 
     public LocalDate getStartDate() {
@@ -134,7 +143,7 @@ public class Environment {
                 ", requesterEmail='" + requesterEmail + '\'' +
                 ", trainerName='" + trainerName + '\'' +
                 ", trainerEmail='" + trainerEmail + '\'' +
-                ", password='" + password + '\'' +
+                ", password='" + trainerPassword + '\'' +
                 ", startDate=" + startDate +
                 ", startTime=" + startTime +
                 ", duration=" + duration +

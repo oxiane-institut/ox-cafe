@@ -92,7 +92,7 @@ export class EnvironmentService {
       .get<EnvironmentDTO[]>(this.apiUrl)
       .pipe(
         map((dtos): LoadState<Environment[]> => {
-          if (dtos.length === 0) {
+          if (dtos == null || dtos.length === 0) {
             return {
               status: LoadStatus.Empty,
             };

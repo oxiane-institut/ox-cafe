@@ -60,7 +60,7 @@ public class CoderService implements Platform {
 
     private CreateWorkspaceRequestDTO getEnvironmentCreationRequestBodyDTO(Environment environment) {
         Map<String, String> richParams = Map.of(
-                "trainee_emails", String.join(",", environment.getTrainees()),
+                "password", environment.getRequesterPassword(),
                 "template_name", environment.getType()
         );
 

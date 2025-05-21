@@ -32,7 +32,7 @@ public class EnvironmentDTO extends EnvironmentPayload {
                 "requesterEmail='" + getRequesterEmail() + '\'' +
                 ", trainerName='" + getTrainerName() + '\'' +
                 ", trainerEmail='" + getTrainerEmail() + '\'' +
-                ", password='" + getPassword() + '\'' +
+                ", trainerPassword='" + getTrainerPassword() + '\'' +
                 ", startdate='" + getStartdate() + '\'' +
                 ", starttime='" + getStarttime() + '\'' +
                 ", duration=" + getDuration() +

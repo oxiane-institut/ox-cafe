@@ -80,13 +80,14 @@
       <div class="col-10">
         <div class="input-group">
           <input
-            id="password"
+            id="trainerPassword"
             class="form-control"
-            type="password"
-            formControlName="password"
+            type="trainerPassword"
+            formControlName="trainerPassword"
             [ngClass]="{
               'is-invalid':
-                form.get('password')?.invalid && form.get('password')?.touched,
+                form.get('trainerPassword')?.invalid &&
+                form.get('trainerPassword')?.touched,
             }"
           />
           <button

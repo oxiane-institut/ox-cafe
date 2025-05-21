@@ -2,6 +2,7 @@ package com.oxiane.oxcafe.dto.coder;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 
+import java.util.List;
 import java.util.Map;
 
 public class CreateWorkspaceRequestDTO {
@@ -16,7 +17,7 @@ public class CreateWorkspaceRequestDTO {
     private final String templateId;
 
     @JsonProperty("rich_parameter_values")
-    private final Map<String, String> richParameterValues;
+    private final List<CreateWorkspaceRequestParameterDTO> richParameterValues;
 
     private CreateWorkspaceRequestDTO(Builder builder) {
         this.automaticUpdates = builder.automaticUpdates;
@@ -41,7 +42,7 @@ public class CreateWorkspaceRequestDTO {
         return templateId;
     }
 
-    public Map<String, String> getRichParameterValues() {
+    public List<CreateWorkspaceRequestParameterDTO> getRichParameterValues() {
         return richParameterValues;
     }
 
@@ -49,7 +50,7 @@ public class CreateWorkspaceRequestDTO {
         private String automaticUpdates;
         private String name;
         private String templateId;
-        private Map<String, String> richParameterValues;
+        private List<CreateWorkspaceRequestParameterDTO> richParameterValues;
 
         public Builder automaticUpdates(String automaticUpdates) {
             this.automaticUpdates = automaticUpdates;
@@ -66,8 +67,11 @@ public class CreateWorkspaceRequestDTO {
             return this;
         }
 
-        public Builder richParameterValues(Map<String, String> richParameterValues) {
-            this.richParameterValues = richParameterValues;
+        public Builder richParameterValues(Map<String, String> richParams) {
+            this.richParameterValues = richParams.entrySet().stream()
+                    .map(entry -> new CreateWorkspaceRequestParameterDTO(entry.getKey(), entry.getValue()))
+                    .toList();
+            ;
             return this;
         }
 

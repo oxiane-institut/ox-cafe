@@ -17,7 +17,7 @@
         <div class="alert alert-danger mt-2">{{ state.error }}</div>
       }
       @case (LoadStatus.Empty) {
-        <div class="alert alert-warning mt-2">Pas de contenu</div>
+        <div class="alert text-center alert-warning mt-2">Pas de contenu</div>
       }
       @case (LoadStatus.Success) {
         <div class="env-container">

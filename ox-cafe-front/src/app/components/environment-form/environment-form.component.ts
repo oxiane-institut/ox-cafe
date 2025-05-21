@@ -80,7 +80,10 @@ export class EnvironmentFormComponent implements OnInit {
       requesterEmail: ['', [Validators.required, stricterEmailValidator()]],
       trainerName: ['', [Validators.required, notOnlyWhitespaceValidator()]],
       trainerEmail: ['', [Validators.required, stricterEmailValidator()]],
-      password: ['', [Validators.required, notOnlyWhitespaceValidator()]],
+      trainerPassword: [
+        '',
+        [Validators.required, notOnlyWhitespaceValidator()],
+      ],
       startdate: [
         this.defaultFormattedToday,
         [Validators.required, minDateValidator()],
