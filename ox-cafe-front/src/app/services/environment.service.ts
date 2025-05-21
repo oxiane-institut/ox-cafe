@@ -41,18 +41,17 @@ export class EnvironmentService {
       .post<EnvironmentDTO>(this.apiUrl, payload)
       .pipe(
         map(
-          (dto) =>
-            ({
-              status: LoadStatus.Success,
-              data: mapDtoToEnvironment(dto),
-            }) as LoadState<Environment>,
+          (dto): LoadState<Environment> => ({
+            status: LoadStatus.Success,
+            data: mapDtoToEnvironment(dto),
+          }),
         ),
-        catchError((err) => {
+        catchError((err): Observable<LoadState<Environment>> => {
           const errorMsg = extractErrorMessage(err);
           return of({
             status: LoadStatus.Error,
             error: errorMsg,
-          } as LoadState<Environment>);
+          });
         }),
       )
       .subscribe((state) => this.stateSubject.next(state));
@@ -64,23 +63,23 @@ export class EnvironmentService {
     this.http
       .get<EnvironmentDTO>(`${this.apiUrl}/${id}`)
       .pipe(
-        map((dto) => {
+        map((dto): LoadState<Environment> => {
           if (!dto) {
             return {
               status: LoadStatus.Empty,
-            } as LoadState<Environment>;
+            };
           }
           return {
             status: LoadStatus.Success,
             data: mapDtoToEnvironment(dto),
-          } as LoadState<Environment>;
+          };
         }),
-        catchError((err) => {
+        catchError((err): Observable<LoadState<Environment>> => {
           const errorMsg = extractErrorMessage(err);
           return of({
             status: LoadStatus.Error,
             error: errorMsg,
-          } as LoadState<Environment>);
+          });
         }),
       )
       .subscribe((state) => this.stateSubject.next(state));
@@ -90,7 +89,7 @@ export class EnvironmentService {
     this.updateState(LoadStatus.Loading);
 
     this.http
-      .get<EnvironmentDTO[]>(this.apiUrl) // retourne un observable
+      .get<EnvironmentDTO[]>(this.apiUrl)
       .pipe(
         map((dtos): LoadState<Environment[]> => {
           if (dtos.length === 0) {
@@ -104,7 +103,6 @@ export class EnvironmentService {
           };
         }),
         catchError((err): Observable<LoadState<Environment[]>> => {
-          // c'est pour ça qu'on a un observable ici
           const errorMsg = extractErrorMessage(err);
           return of({ status: LoadStatus.Error, error: errorMsg });
         }),

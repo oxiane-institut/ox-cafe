@@ -29,8 +29,7 @@ import { AsyncPipe, NgClass } from '@angular/common';
   templateUrl: './environment-form.component.html',
   styleUrl: './environment-form.component.css',
 })
-export class EnvironmentFormComponent implements OnInit, OnDestroy {
-  private destroy$ = new Subject<void>();
+export class EnvironmentFormComponent implements OnInit {
   form!: FormGroup;
   today: Date = new Date();
   defaultUnit: string = 'days';
@@ -47,8 +46,6 @@ export class EnvironmentFormComponent implements OnInit, OnDestroy {
   trainerNameSignal = signal<string>(this.trainerName);
 
   passwordVisible: boolean = false;
-  errorMessage: string = '';
-  successMessage: string = '';
 
   LoadStatus = LoadStatus;
 
@@ -110,31 +107,17 @@ export class EnvironmentFormComponent implements OnInit, OnDestroy {
       ],
     });
 
-    this.form
-      .get('startdate')
-      ?.valueChanges.pipe(takeUntil(this.destroy$))
-      .subscribe((newValue) => {
-        this.startdateSignal.set(newValue);
-      });
+    this.form.get('startdate')?.valueChanges.subscribe((newValue) => {
+      this.startdateSignal.set(newValue);
+    });
 
-    this.form
-      .get('starttime')
-      ?.valueChanges.pipe(takeUntil(this.destroy$))
-      .subscribe((newValue) => {
-        this.starttimeSignal.set(newValue);
-      });
+    this.form.get('starttime')?.valueChanges.subscribe((newValue) => {
+      this.starttimeSignal.set(newValue);
+    });
 
-    this.form
-      .get('trainerName')
-      ?.valueChanges.pipe(takeUntil(this.destroy$))
-      .subscribe((newValue) => {
-        this.trainerNameSignal.set(newValue);
-      });
-  }
-
-  ngOnDestroy(): void {
-    this.destroy$.next();
-    this.destroy$.complete();
+    this.form.get('trainerName')?.valueChanges.subscribe((newValue) => {
+      this.trainerNameSignal.set(newValue);
+    });
   }
 
   onToggleDurationUnit(event: Event) {
@@ -172,9 +155,9 @@ export class EnvironmentFormComponent implements OnInit, OnDestroy {
   private buildEnvironmentName(
     startdate: string,
     starttime: string,
-    trainerTrigram: string,
+    trainerName: string,
   ): string {
-    return `${generateTrigram(trainerTrigram)}-${startdate.replace(/\D/g, '')}-${starttime.replace(/\D/g, '')}`;
+    return `${generateTrigram(trainerName)}-${startdate.replace(/\D/g, '')}-${starttime.replace(/\D/g, '')}`;
   }
 
   submit(): void {
@@ -187,11 +170,5 @@ export class EnvironmentFormComponent implements OnInit, OnDestroy {
     this.form.reset();
     this.form.enable();
     this.environmentService.initState();
-    this.errorMessage = '';
-    this.successMessage = '';
-  }
-
-  get name() {
-    return this.form.get('name')!;
   }
 }

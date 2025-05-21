@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, input, Input } from '@angular/core';
 import { Environment } from '../../models/environment.model';
 import { AsyncPipe, DatePipe } from '@angular/common';
 
@@ -10,7 +10,7 @@ import { AsyncPipe, DatePipe } from '@angular/common';
   styleUrl: './environment-details.component.css',
 })
 export class EnvironmentDetailsComponent {
-  @Input() environment!: Environment;
+  environment = input<Environment>({} as Environment);
 
   durationLabel(duration: number, unit: 'days' | 'hours'): string {
     const unitLabel =

@@ -1,73 +1,71 @@
-<h1 class="text-center oxiane-blue">ENVIRONNEMENT "{{ environment.name }}"</h1>
-<div class="card bg-light">
-  <div class="card-body">
-    <div class="row">
-      <div class="col-md-6">
-        <p>
-          <strong>Url vers Coder : <a href="">Coder</a></strong>
-        </p>
-        <p>
-          <strong>Date de début :</strong>
-          {{
-            environment.startDateTime | date: "fullDate" : undefined : "fr-FR"
-          }}
-          à {{ environment.startDateTime | date: "shortTime" }}
-        </p>
-        <p>
-          <strong>Durée :</strong>
-          {{ durationLabel(environment.duration, environment.durationUnit) }}
-        </p>
-        <p>
-          <strong>Nombre de stagiaires :</strong>
-          {{ environment.trainees.length }}
-        </p>
-      </div>
+@if (environment(); as env) {
+  <h1 class="text-center oxiane-blue">ENVIRONNEMENT "{{ env.name }}"</h1>
+  <div class="card bg-light">
+    <div class="card-body">
+      <div class="row">
+        <div class="col-md-6">
+          <p>
+            <strong>Url vers Coder : <a href="">Coder</a></strong>
+          </p>
+          <p>
+            <strong>Date de début :</strong>
+            {{ env.startDateTime | date: "fullDate" : undefined : "fr-FR" }}
+            à {{ env.startDateTime | date: "shortTime" }}
+          </p>
+          <p>
+            <strong>Durée :</strong>
+            {{ durationLabel(env.duration, env.durationUnit) }}
+          </p>
+          <p>
+            <strong>Nombre de stagiaires :</strong>
+            {{ env.trainees.length }}
+          </p>
+        </div>
 
-      <div class="col-md-6">
-        <p>
-          <strong>Nom du formateur :</strong>
-          {{ environment.trainerName }}
-        </p>
-        <p>
-          <strong>Email du formateur :</strong> {{ environment.trainerEmail }}
-        </p>
-        <p>
-          <strong>Mot de passe du formateur :</strong>
-          {{ environment.password }}
-        </p>
-        <p><strong>Etat :</strong></p>
+        <div class="col-md-6">
+          <p>
+            <strong>Nom du formateur :</strong>
+            {{ env.trainerName }}
+          </p>
+          <p><strong>Email du formateur :</strong> {{ env.trainerEmail }}</p>
+          <p>
+            <strong>Mot de passe du formateur :</strong>
+            {{ env.password }}
+          </p>
+          <p><strong>Etat :</strong></p>
+        </div>
       </div>
     </div>
   </div>
-</div>
 
-<h2 class="text-center oxiane-blue mt-4">ENVIRONNEMENTS STAGIAIRES</h2>
+  <h2 class="text-center oxiane-blue mt-4">ENVIRONNEMENTS STAGIAIRES</h2>
 
-<div class="card mt-4">
-  <div class="card-body">
-    <div class="table-responsive">
-      <table class="table table-striped w-100">
-        <thead class="oxiane-header">
-          <tr>
-            <th class="oxiane-blue" scope="col">Email</th>
-            <th class="oxiane-blue" scope="col">Mot de passe</th>
-            <th class="oxiane-blue" scope="col">Url VM</th>
-            <th class="oxiane-blue" scope="col">Statut VM</th>
-            <th class="oxiane-blue" scope="col">Action</th>
-          </tr>
-        </thead>
-        <tbody>
-          @for (trainee of environment.trainees; track trainee) {
+  <div class="card mt-4">
+    <div class="card-body">
+      <div class="table-responsive">
+        <table class="table table-striped w-100">
+          <thead class="oxiane-header">
             <tr>
-              <td>{{ trainee }}</td>
-              <td>mdp</td>
-              <td>url</td>
-              <td>statut</td>
-              <td>action</td>
+              <th class="oxiane-blue" scope="col">Email</th>
+              <th class="oxiane-blue" scope="col">Mot de passe</th>
+              <th class="oxiane-blue" scope="col">Url VM</th>
+              <th class="oxiane-blue" scope="col">Statut VM</th>
+              <th class="oxiane-blue" scope="col">Action</th>
             </tr>
-          }
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            @for (trainee of env.trainees; track trainee) {
+              <tr>
+                <td>{{ trainee }}</td>
+                <td>mdp</td>
+                <td>url</td>
+                <td>statut</td>
+                <td>action</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
     </div>
   </div>
-</div>
+}
