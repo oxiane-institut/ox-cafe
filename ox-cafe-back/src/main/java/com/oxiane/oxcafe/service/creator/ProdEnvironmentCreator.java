@@ -1,7 +1,7 @@
 package com.oxiane.oxcafe.service.creator;
 
 import com.oxiane.oxcafe.model.Environment;
-import com.oxiane.oxcafe.service.Platform;
+import com.oxiane.oxcafe.service.PlatformService;
 import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Service;
 
@@ -9,9 +9,9 @@ import org.springframework.stereotype.Service;
 @Service
 public class ProdEnvironmentCreator implements EnvironmentCreator {
 
-    private final Platform platform;
+    private final PlatformService platform;
 
-    public ProdEnvironmentCreator(Platform platform) {
+    public ProdEnvironmentCreator(PlatformService platform) {
         this.platform = platform;
     }
 

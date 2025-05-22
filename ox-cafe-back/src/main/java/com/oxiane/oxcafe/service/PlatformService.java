@@ -6,7 +6,7 @@ import com.oxiane.oxcafe.model.Environment;
 import java.util.List;
 import java.util.Optional;
 
-public interface Platform {
+public interface PlatformService {
 
     Environment createEnvironment(Environment environment);
 

@@ -27,4 +27,12 @@ public class EnvironmentCreatedEventDTO {
     public void setEnvironmentUrl(String environmentUrl) {
         this.environmentUrl = environmentUrl;
     }
+
+    @Override
+    public String toString() {
+        return getClass().getSimpleName() + "{" +
+                "environmentToken='" + environmentToken + '\'' +
+                ", environmentUrl='" + environmentUrl + '\'' +
+                '}';
+    }
 }

@@ -30,6 +30,8 @@ public class CoderController {
         }
 
         // @TODO : add data to environment JIRA OXI-83
+        System.out.println("name:" + name);
+        System.out.println(environmentCreatedEventDTO);
 
         return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
     }

@@ -1,6 +1,6 @@
 package com.oxiane.oxcafe.controller;
 
-import com.oxiane.oxcafe.service.Platform;
+import com.oxiane.oxcafe.service.PlatformService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
@@ -16,14 +16,14 @@ import org.springframework.web.bind.annotation.RestController;
 @Tag(name = "OXCafe", description = "Endpoints to manage oxCafe information")
 public class AppController {
 
-    private final Platform platform;
+    private final PlatformService platform;
     @Value("${app.version}")
     private String appVersion;
 
     @Value("${spring.profiles.active}")
     private String activeProfil;
 
-    public AppController(Platform platform) {
+    public AppController(PlatformService platform) {
         this.platform = platform;
     }
 

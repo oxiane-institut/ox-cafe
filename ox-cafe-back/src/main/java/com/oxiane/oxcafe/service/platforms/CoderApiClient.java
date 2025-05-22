@@ -19,7 +19,7 @@ import java.net.URI;
 import java.util.Optional;
 
 @Service
-public class RestClientCoderService {
+public class CoderApiClient {
 
     private final RestClient restClient;
     @Value("${admincoder.currentusertoken}")
@@ -27,7 +27,7 @@ public class RestClientCoderService {
     @Value("${admincoder.baseurl}")
     private URI baseurl;
 
-    public RestClientCoderService(RestClient.Builder builder) {
+    public CoderApiClient(RestClient.Builder builder) {
         this.restClient = builder
                 .defaultHeader(HttpHeaders.ACCEPT, MediaType.APPLICATION_JSON_VALUE)
                 .defaultHeader(HttpHeaders.CONTENT_TYPE, MediaType.APPLICATION_JSON_VALUE)

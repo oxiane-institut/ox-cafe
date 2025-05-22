@@ -7,24 +7,23 @@ import com.oxiane.oxcafe.dto.coder.responses.WorkspaceDTO;
 import com.oxiane.oxcafe.dto.coder.responses.WorkspacesDTO;
 import com.oxiane.oxcafe.exception.ApiException;
 import com.oxiane.oxcafe.model.Environment;
-import com.oxiane.oxcafe.service.Platform;
+import com.oxiane.oxcafe.service.PlatformService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
 import java.net.URI;
-import java.net.URISyntaxException;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
 @Service
-public class CoderService implements Platform {
+public class CoderService implements PlatformService {
 
     private static final Logger logger = LoggerFactory.getLogger(CoderService.class);
-    private final RestClientCoderService restClientCoderService;
+    private final CoderApiClient coderApiClient;
     @Value("${admincoder.baseorganisation}")
     private String baseOrganisation;
     @Value("${admincoder.trainerhandle}")
@@ -34,8 +33,8 @@ public class CoderService implements Platform {
     @Value("${admincoder.templateid}")
     private String templateId;
 
-    public CoderService(RestClientCoderService restClientCoderService) {
-        this.restClientCoderService = restClientCoderService;
+    public CoderService(CoderApiClient coderApiClient) {
+        this.coderApiClient = coderApiClient;
     }
 
     @Override
@@ -43,14 +42,10 @@ public class CoderService implements Platform {
         CreateWorkspaceRequestDTO createWorkspaceRequestDTO = getEnvironmentCreationRequestBodyDTO(environment);
 
         try {
-            URI uri = baseurl.resolve(getCreationURI());
-            WorkspaceDTO responseDTO = restClientCoderService.createWorkspace(createWorkspaceRequestDTO, uri);
+            URI uri = baseurl.resolve("organizations/" + baseOrganisation + "/members/" + trainerHandle + "/workspaces");
+            WorkspaceDTO responseDTO = coderApiClient.createWorkspace(createWorkspaceRequestDTO, uri);
             logger.info("✅ Creation order has been sent and accepted : " + responseDTO.getName());
             return environment;
-        } catch (URISyntaxException e) {
-            String msg = "🚨 URL error : " + e.getMessage();
-            logger.error(msg);
-            throw new RuntimeException(msg);
         } catch (ApiException e) {
             String msg = "❌ API call failed [" + e.getStatusCode() + "] : " + e.getBody();
             logger.error(msg);
@@ -72,14 +67,10 @@ public class CoderService implements Platform {
                 .build();
     }
 
-    private URI getCreationURI() throws URISyntaxException {
-        return new URI("organizations/" + baseOrganisation + "/members/" + trainerHandle + "/workspaces");
-    }
-
     @Override
     public List<WorkspaceDTO> getAllWorkspaces() {
         URI uri = baseurl.resolve("workspaces");
-        return restClientCoderService.getAllWorkspaces(uri)
+        return coderApiClient.getAllWorkspaces(uri)
                 .map(WorkspacesDTO::getWorkspaceDTOS)
                 .orElse(Collections.emptyList());
     }
@@ -100,14 +91,14 @@ public class CoderService implements Platform {
 
     private Optional<String> getCurrentVersion() {
         URI uri = baseurl.resolve("buildinfo");
-        return restClientCoderService.getBuildInfo(uri)
+        return coderApiClient.getBuildInfo(uri)
                 .map(BuildInfoResponseDTO::getVersion)
                 .map(version -> "Coder " + version);
     }
 
     private Optional<String> getLastestVersion() {
         URI uri = baseurl.resolve("updatecheck");
-        Optional<UpdateCheckResponseDTO> updateCheckResponseDTO = restClientCoderService.getUpdateCheck(uri);
+        Optional<UpdateCheckResponseDTO> updateCheckResponseDTO = coderApiClient.getUpdateCheck(uri);
 
         return updateCheckResponseDTO.flatMap(dto -> {
             if (dto.isCurrent()) {
@@ -118,5 +109,15 @@ public class CoderService implements Platform {
                 return Optional.empty();
             }
         });
+    }
+
+    public void updateEnvironmentAfterCreationCallback(Environment environment) {
+/*        - Récupération des templates présents dans l’environnement créé (exemple : java-8) : depuis la base ou depuis coder
+        - Récupération des emails, nom et mdp pour le formateur depuis la base
+        - Créer le user formateur dans l’environnement créé
+        - Mettre les droits « owner » à cet user
+                - Parcours des mails des stagiaires - pour chaque mail
+        - Création de l’utilisateur stagiaire dans l’environnement créé
+        - Création du workspace stagiaire*/
     }
 }

@@ -2,7 +2,7 @@ app.version: @project.version@
 app.name: OX Cafe
 spring:
   profiles:
-    active: prod # dev prod
+    active: dev # dev prod
   datasource:
     url: jdbc:postgresql://localhost:5432/ox-cafe-db
     driver-class-name: org.postgresql.Driver

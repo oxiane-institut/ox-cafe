@@ -23,9 +23,9 @@ public class EnvironmentService {
     private final EnvironmentCreator environmentCreator;
     private final EnvironmentMapper environmentMapper;
     private final EnvironmentRepository environmentRepository;
-    private final Platform platform;
+    private final PlatformService platform;
 
-    public EnvironmentService(EnvironmentCreator environmentCreator, EnvironmentMapper environmentMapper, EnvironmentRepository environmentRepository, Platform platform) {
+    public EnvironmentService(EnvironmentCreator environmentCreator, EnvironmentMapper environmentMapper, EnvironmentRepository environmentRepository, PlatformService platform) {
         this.environmentCreator = environmentCreator;
         this.environmentMapper = environmentMapper;
         this.environmentRepository = environmentRepository;
