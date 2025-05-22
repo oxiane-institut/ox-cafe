@@ -2,76 +2,55 @@ package com.oxiane.oxcafe.service;
 
 import com.oxiane.oxcafe.dto.EnvironmentDTO;
 import com.oxiane.oxcafe.dto.EnvironmentPayload;
-import com.oxiane.oxcafe.dto.coder.responses.WorkspaceDTO;
-import com.oxiane.oxcafe.dto.coder.responses.workspace.BuildDTO;
 import com.oxiane.oxcafe.mapper.EnvironmentMapper;
 import com.oxiane.oxcafe.model.Environment;
 import com.oxiane.oxcafe.repository.EnvironmentRepository;
-import com.oxiane.oxcafe.service.creator.EnvironmentCreator;
+import com.oxiane.oxcafe.service.platforms.Platform;
 import com.oxiane.oxcafe.utils.PasswordGenerator;
+import jakarta.persistence.EntityNotFoundException;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
-import java.util.function.Function;
-import java.util.stream.Collectors;
 
 @Service
 public class EnvironmentService {
 
-    private final EnvironmentCreator environmentCreator;
     private final EnvironmentMapper environmentMapper;
     private final EnvironmentRepository environmentRepository;
-    private final PlatformService platform;
+    private final Platform platform;
 
-    public EnvironmentService(EnvironmentCreator environmentCreator, EnvironmentMapper environmentMapper, EnvironmentRepository environmentRepository, PlatformService platform) {
-        this.environmentCreator = environmentCreator;
+    public EnvironmentService(EnvironmentMapper environmentMapper, EnvironmentRepository environmentRepository, Platform platform) {
         this.environmentMapper = environmentMapper;
         this.environmentRepository = environmentRepository;
         this.platform = platform;
+    }
+
+    private Environment updateStatus(Environment env, Map<Long, Environment.Status> environmentStatusMap) {
+        env.setStatus(
+                environmentStatusMap.getOrDefault(
+                        env.getId(), Environment.Status.UNFOUND)
+        );
+        return env;
     }
 
     public EnvironmentDTO create(EnvironmentPayload environmentPayload) {
         Environment environment = environmentMapper.toEntity(environmentPayload);
         environment.setRequesterPassword(PasswordGenerator.generatePassword());
         environment = save(environment);
-        return environmentMapper.toDto(environmentCreator.create(environment));
+
+        return environmentMapper.toDto(platform.createEnvironment(environment));
     }
 
-    public List<EnvironmentDTO> getAll() {
-        List<EnvironmentDTO> environmentDTOS =
-                environmentRepository.findAll()
-                        .stream()
-                        .map(environmentMapper::toDto)
-                        .toList();
+    public List<EnvironmentDTO> getEnvironments() {
+        List<Environment> environments = environmentRepository.findAll();
+        Map<Long, Environment.Status> environmentStatusMap = platform.getStatus(environments);
 
-        List<WorkspaceDTO> workspaceDTOS = platform.getAllWorkspaces();
-
-        return updateEnvironmentsState(environmentDTOS, workspaceDTOS);
-    }
-
-    public List<EnvironmentDTO> updateEnvironmentsState(List<EnvironmentDTO> environments, List<WorkspaceDTO> workspaces) {
-        Map<String, WorkspaceDTO> workspaceMap = mapWorkspacesByName(workspaces);
-
-        environments.forEach(env -> {
-            WorkspaceDTO workspace = workspaceMap.get(env.getName());
-            env.setState(resolveEnvironmentState(workspace));
-        });
-
-        return environments;
-    }
-
-    private Map<String, WorkspaceDTO> mapWorkspacesByName(List<WorkspaceDTO> workspaces) {
-        return workspaces.stream()
-                .collect(Collectors.toMap(WorkspaceDTO::getName, Function.identity(), (w1, w2) -> w1));
-    }
-
-    private String resolveEnvironmentState(WorkspaceDTO workspace) {
-        return Optional.ofNullable(workspace)
-                .map(WorkspaceDTO::getLatestBuild)
-                .map(BuildDTO::getStatus)
-                .orElse(workspace == null ? "not_found" : "unknown");
+        return environments.stream()
+                .map(env -> updateStatus(env, environmentStatusMap))
+                .map(environmentMapper::toDto)
+                .toList();
     }
 
     public Optional<EnvironmentDTO> getById(Long id) {
@@ -81,5 +60,12 @@ public class EnvironmentService {
 
     private Environment save(Environment environment) {
         return environmentRepository.save(environment);
+    }
+
+    public Environment addPlateformParams(String environmentName, Map<String, String> platformParam) {
+        Environment environment = environmentRepository.findByName(environmentName)
+                .orElseThrow(() -> new EntityNotFoundException("Environment " + environmentName + " not found"));
+        environment.setPlatformParams(platformParam);
+        return save(environment);
     }
 }

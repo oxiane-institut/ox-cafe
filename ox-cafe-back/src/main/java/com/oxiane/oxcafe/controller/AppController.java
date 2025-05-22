@@ -1,6 +1,6 @@
 package com.oxiane.oxcafe.controller;
 
-import com.oxiane.oxcafe.service.PlatformService;
+import com.oxiane.oxcafe.service.platforms.Platform;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
@@ -16,14 +16,14 @@ import org.springframework.web.bind.annotation.RestController;
 @Tag(name = "OXCafe", description = "Endpoints to manage oxCafe information")
 public class AppController {
 
-    private final PlatformService platform;
+    private final Platform platform;
     @Value("${app.version}")
     private String appVersion;
 
     @Value("${spring.profiles.active}")
     private String activeProfil;
 
-    public AppController(PlatformService platform) {
+    public AppController(Platform platform) {
         this.platform = platform;
     }
 
@@ -37,11 +37,9 @@ public class AppController {
     })
 
     public ResponseEntity<String> getOxCafePlateformVersion() {
-        String oxCafePlateformVersions = "OxCafe v" + appVersion + " (" + activeProfil + ")";
+        String oxCafeVersion = "OxCafe v" + appVersion + " (" + activeProfil + ")";
+        String platformVersion = platform.getVersions();
 
-        String platformVersion = platform.getVersion().orElse("");
-        platformVersion = (platformVersion.isEmpty() ? "" : " - " + platformVersion);
-
-        return ResponseEntity.ok(oxCafePlateformVersions + platformVersion);
+        return ResponseEntity.ok(oxCafeVersion + " - " + platformVersion);
     }
 }

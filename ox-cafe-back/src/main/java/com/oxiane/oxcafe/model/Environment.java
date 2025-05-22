@@ -4,7 +4,10 @@ import jakarta.persistence.*;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
+import java.util.Arrays;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 @Entity
 @Table(name = "environments")
@@ -12,25 +15,36 @@ public class Environment {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-
     private String requesterEmail;
     private String requesterPassword;
     private String trainerName;
     private String trainerEmail;
     private String trainerPassword;
-
     private LocalDate startDate;
     private LocalTime startTime;
-
     private Integer duration;
     private String durationUnit;
-
     private String name;
     private String type;
-
+    @Transient
+    private Status status;
     @ElementCollection
     @CollectionTable(name = "environment_trainees", joinColumns = @JoinColumn(name = "environment_id"))
     private List<String> trainees;
+
+    @ElementCollection
+    @CollectionTable(name = "platform_params", joinColumns = @JoinColumn(name = "environment_id"))
+    @MapKeyColumn(name = "param_key")
+    @Column(name = "param_value")
+    private Map<String, String> platformParams = new HashMap<>();
+
+    public Map<String, String> getPlatformParams() {
+        return platformParams;
+    }
+
+    public void setPlatformParams(Map<String, String> platformParams) {
+        this.platformParams = platformParams;
+    }
 
     public Long getId() {
         return id;
@@ -136,6 +150,14 @@ public class Environment {
         this.trainees = trainees;
     }
 
+    public Status getStatus() {
+        return status;
+    }
+
+    public void setStatus(Status status) {
+        this.status = status;
+    }
+
     @Override
     public String toString() {
         return "Environment{" +
@@ -152,5 +174,39 @@ public class Environment {
                 ", name='" + name + '\'' +
                 ", trainees=" + trainees +
                 '}';
+    }
+
+
+    public enum Status {
+        PENDING("pending"),
+        STARTING("starting"),
+        RUNNING("running"),
+        STOPPING("stopping"),
+        STOPPED("stopped"),
+        FAILED("failed"),
+        CANCELING("canceling"),
+        CANCELED("canceled"),
+        DELETING("deleting"),
+        DELETED("deleted"),
+        UNKNOWN("unknown"),
+        UNFOUND("unfound");
+
+        private final String value;
+
+        Status(String value) {
+            this.value = value;
+        }
+
+        public static Status fromValueOrUnknown(String value) {
+            return Arrays.stream(values())
+                    .filter(s -> s.value.equalsIgnoreCase(value))
+                    .findFirst()
+                    .orElse(UNKNOWN);
+        }
+
+        @Override
+        public String toString() {
+            return value;
+        }
     }
 }

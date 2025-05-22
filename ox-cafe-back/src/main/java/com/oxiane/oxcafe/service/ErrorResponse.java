@@ -1,4 +1,4 @@
-package com.oxiane.oxcafe.service.platforms;
+package com.oxiane.oxcafe.service;
 
 public class ErrorResponse {
     private String message;

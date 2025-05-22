@@ -21,3 +21,11 @@ export function generateTrigram(name: string): string {
     return words[0][0] + words[1][0] + words[2][0];
   }
 }
+
+export function equalsIgnoreCase(
+  str1: string | undefined,
+  str2: string,
+): boolean {
+  if (str1 === undefined) return false;
+  return str1.toLowerCase() === str2.toLowerCase();
+}

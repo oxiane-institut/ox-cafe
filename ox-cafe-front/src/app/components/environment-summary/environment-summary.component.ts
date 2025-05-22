@@ -1,8 +1,9 @@
-import { Component, input, Input, InputSignal } from '@angular/core';
-import { Environment } from '../../models/environment.model';
 import { DatePipe, NgClass } from '@angular/common';
+import { Component, input } from '@angular/core';
 import { Router } from '@angular/router';
+import { Environment } from '../../models/environment.model';
 import { StateDisplayComponent } from '../state-display/state-display.component';
+import { equalsIgnoreCase } from '../../utils/strings-utils';
 
 @Component({
   selector: 'oxi-environment-summary',
@@ -12,8 +13,10 @@ import { StateDisplayComponent } from '../state-display/state-display.component'
   styleUrl: './environment-summary.component.css',
 })
 export class EnvironmentSummaryComponent {
-  // environment!: InputSignal<Environment>;
+  [x: string]: any;
   environment = input<Environment>({} as Environment);
+
+  equalsIgnoreCase = equalsIgnoreCase;
 
   constructor(private router: Router) {}
 

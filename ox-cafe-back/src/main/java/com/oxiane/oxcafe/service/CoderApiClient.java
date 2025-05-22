@@ -1,4 +1,4 @@
-package com.oxiane.oxcafe.service.platforms;
+package com.oxiane.oxcafe.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.oxiane.oxcafe.dto.coder.CreateWorkspaceRequestDTO;
@@ -58,30 +58,6 @@ public class CoderApiClient {
             throw new ApiException(e.getStatusCode().value(), e.getResponseBodyAsString());
         }
     }
-
-//    public Optional<WorkspaceDTO> getCoderEnvironmentDetails(URI uri) {
-//        try {
-//            WorkspaceDTO workspace = restClient.get()
-//                    .uri(uri)
-//                    .header("Coder-Session-Token", baseToken)
-//                    .retrieve()
-//                    .body(WorkspaceDTO.class);
-//
-//            assert workspace != null;
-//            return Optional.of(workspace);
-//
-//        } catch (RestClientResponseException e) {
-//            try {
-//                ObjectMapper mapper = new ObjectMapper();
-//                ErrorResponse errorResponse = mapper.readValue(e.getResponseBodyAsString(), ErrorResponse.class);
-//                System.err.println("Erreur de l'API Coder : " + errorResponse.getMessage());
-//                return Optional.empty();
-//            } catch (IOException ioException) {
-//                System.err.println("Erreur brute reçue de l'API : " + e.getResponseBodyAsString());
-//                return Optional.empty();
-//            }
-//        }
-//    }
 
     public Optional<WorkspacesDTO> getAllWorkspaces(URI uri) {
         try {

@@ -2,7 +2,6 @@ package com.oxiane.oxcafe.controller;
 
 import com.oxiane.oxcafe.dto.EnvironmentDTO;
 import com.oxiane.oxcafe.dto.EnvironmentPayload;
-import com.oxiane.oxcafe.dto.coder.EnvironmentCreatedEventDTO;
 import com.oxiane.oxcafe.service.EnvironmentService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
@@ -17,8 +16,6 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.Comparator;
 import java.util.List;
-import java.util.Optional;
-import java.util.stream.Collectors;
 
 @RestController
 @RequestMapping("/api/environments")
@@ -52,19 +49,17 @@ public class EnvironmentController {
             description = "Fetches a list of all environments from the system.")
     @ApiResponses(value = {
             @ApiResponse(responseCode = "200", description = "Successfully retrieved the list of environments."),
-            @ApiResponse(responseCode = "204", description = "No environments found."),
     })
     public ResponseEntity<List<EnvironmentDTO>> getAll() {
-        List<EnvironmentDTO> environments = environmentService.getAll()
-                    .stream()
-                    .sorted(Comparator.comparing(EnvironmentDTO::getStartdate).reversed()
-                                .thenComparing(EnvironmentDTO::getStarttime, Comparator.reverseOrder())
-                                .thenComparing(EnvironmentDTO::getName, Comparator.reverseOrder())
+        List<EnvironmentDTO> environments = environmentService.getEnvironments()
+                .stream()
+                .sorted(Comparator.comparing(EnvironmentDTO::getStartdate).reversed()
+                        .thenComparing(EnvironmentDTO::getStarttime, Comparator.reverseOrder())
+                        .thenComparing(EnvironmentDTO::getName, Comparator.reverseOrder())
                 )
-                .collect(Collectors.toList());;
-        return environments.isEmpty()
-                ? ResponseEntity.noContent().build()
-                : ResponseEntity.ok(environments);
+                .toList();
+
+        return ResponseEntity.ok(environments);
     }
 
     @GetMapping("/{id}")

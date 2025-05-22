@@ -1,6 +1,8 @@
 package com.oxiane.oxcafe.controller;
 
-import com.oxiane.oxcafe.dto.coder.EnvironmentCreatedEventDTO;
+import com.oxiane.oxcafe.dto.coder.CreatedCoderEnvironmentEventDTO;
+import com.oxiane.oxcafe.service.EnvironmentService;
+import com.oxiane.oxcafe.utils.DtoUtils;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
@@ -15,7 +17,14 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping("/api/coder-callback")
 @Tag(name = "Coder", description = "Endpoints to manage environments data from coder")
 public class CoderController {
-    @PutMapping("/{name}")
+
+    private final EnvironmentService environmentService;
+
+    public CoderController(EnvironmentService environmentService) {
+        this.environmentService = environmentService;
+    }
+
+    @PutMapping("/{environmentName}")
     @Operation(
             summary = "Callback for environment creation confirmation",
             description = "Receives information from a third-party system when the named environment has been successfully created."
@@ -24,15 +33,11 @@ public class CoderController {
             @ApiResponse(responseCode = "204", description = "Environment successfully registered"),
             @ApiResponse(responseCode = "400", description = "Invalid request payload")
     })
-    public ResponseEntity<?> createdCallback(@PathVariable String name, @Valid @RequestBody EnvironmentCreatedEventDTO environmentCreatedEventDTO, BindingResult bindingResult) {
+    public ResponseEntity<?> createdCallback(@PathVariable String environmentName, @Valid @RequestBody CreatedCoderEnvironmentEventDTO createdCoderEnvironmentEventDTO, BindingResult bindingResult) {
         if (bindingResult.hasErrors()) {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(bindingResult.getAllErrors());
         }
-
-        // @TODO : add data to environment JIRA OXI-83
-        System.out.println("name:" + name);
-        System.out.println(environmentCreatedEventDTO);
-
+        environmentService.addPlateformParams(environmentName, DtoUtils.toMap(createdCoderEnvironmentEventDTO));
         return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
     }
 }

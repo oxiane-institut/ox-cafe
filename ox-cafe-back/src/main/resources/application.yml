@@ -2,7 +2,7 @@ app.version: @project.version@
 app.name: OX Cafe
 spring:
   profiles:
-    active: dev # dev prod
+    active: prod # dev prod
   datasource:
     url: jdbc:postgresql://localhost:5432/ox-cafe-db
     driver-class-name: org.postgresql.Driver
@@ -27,7 +27,7 @@ spring:
 frontend:
   origin: http://x.x.x.x
 admincoder:
-  baseurl: https://coder.fmt.oxiane-institut.com/api/v2/  #  https://coder.fmt.oxiane-institut.com/ https://jsonplaceholder.typicode.com
+  baseurl: https://coder.fmt.oxiane-institut.com/api/v2/RRR  #  https://coder.fmt.oxiane-institut.com/ https://jsonplaceholder.typicode.com
   baseorganisation: coder
   trainerhandle: "flanic"
   currentusertoken: qa2X4inlq3-xz9FWU7JRbGyhuq7hX0Ea3 # flanic 05.05.2025 - 30 jours

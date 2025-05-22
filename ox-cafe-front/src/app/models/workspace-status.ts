@@ -9,7 +9,7 @@ export enum WorkspaceStatus {
   Canceled = 'canceled',
   Deleting = 'deleting',
   Deleted = 'deleted',
-  NotFound = 'not_found',
+  NotFound = 'unfound',
   Error = 'error',
 }
 
