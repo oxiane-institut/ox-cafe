@@ -1,6 +1,11 @@
 package com.oxiane.oxcafe.dto;
 
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
+
+import java.util.List;
 
 public class EnvironmentDTO extends EnvironmentPayload {
 
@@ -8,6 +13,10 @@ public class EnvironmentDTO extends EnvironmentPayload {
     private Integer id;
 
     private String status;
+    @NotNull(message = "Trainees list is required")
+    @Size(min = 1, message = "At least one trainee email must be provided")
+    @Valid
+    private List<@Email(message = "Each trainee must have a valid email address") String> trainees;
 
     public Integer getId() {
         return id;
@@ -25,6 +34,14 @@ public class EnvironmentDTO extends EnvironmentPayload {
         this.status = status;
     }
 
+    public List<String> getTrainees() {
+        return trainees;
+    }
+
+    public void setTrainees(List<String> trainees) {
+        this.trainees = trainees;
+    }
+
     @Override
     public String toString() {
         return "EnvironmentDTO{" +
@@ -39,8 +56,8 @@ public class EnvironmentDTO extends EnvironmentPayload {
                 ", durationUnit='" + getDurationUnit() + '\'' +
                 ", type='" + getType() + '\'' +
                 ", name='" + getName() + '\'' +
-                ", trainees=" + getTrainees() +
-                ", status=" + getStatus() +
+                ", trainees=" + trainees +
+                ", status=" + status +
                 '}';
     }
 }

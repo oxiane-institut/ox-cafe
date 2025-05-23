@@ -1,26 +1,26 @@
-import { Component, effect, OnInit, OnDestroy, signal } from '@angular/core';
+import { AsyncPipe, NgClass } from '@angular/common';
+import { Component, effect, OnInit, signal } from '@angular/core';
 import {
-  FormGroup,
   FormBuilder,
-  Validators,
+  FormGroup,
   ReactiveFormsModule,
+  Validators,
 } from '@angular/forms';
-import { emailListValidator } from '../../validators/emails.validator';
-import { minDateValidator } from '../../validators/min-date.validator';
-import { EnvironmentService } from '../../services/environment.service';
-import { EnvironmentPayload } from '../../models/environment-payload.model';
+import { map, Observable } from 'rxjs';
 import { EMAIL_SEPARATORS_REGEX } from '../../constants';
-import { notOnlyWhitespaceValidator } from '../../validators/not-only-whitespace.validator';
-import { integerValidator } from '../../validators/integer.validator';
-import { noSpaceValidator } from '../../validators/no-space.validator';
-import { stricterEmailValidator } from '../../validators/stricter-email.validator';
-import { map, Observable, Subject, takeUntil } from 'rxjs';
+import { EnvironmentPayload } from '../../models/environment-payload.model';
+import { Environment } from '../../models/environment.model';
 import { LoadState } from '../../models/load-state.model';
 import { LoadStatus } from '../../models/load-status.enum';
-import { generateTrigram } from '../../utils/strings-utils';
+import { EnvironmentService } from '../../services/environment.service';
 import { convertDateToString } from '../../utils/date-utils';
-import { Environment } from '../../models/environment.model';
-import { AsyncPipe, NgClass } from '@angular/common';
+import { generateTrigram } from '../../utils/strings-utils';
+import { emailListValidator } from '../../validators/emails.validator';
+import { integerValidator } from '../../validators/integer.validator';
+import { minDateValidator } from '../../validators/min-date.validator';
+import { noSpaceValidator } from '../../validators/no-space.validator';
+import { notOnlyWhitespaceValidator } from '../../validators/not-only-whitespace.validator';
+import { stricterEmailValidator } from '../../validators/stricter-email.validator';
 
 @Component({
   selector: 'ox-environment-form',
