@@ -1,6 +1,7 @@
 package com.oxiane.oxcafe.service.platforms.impl;
 
 import com.oxiane.oxcafe.model.Environment;
+import com.oxiane.oxcafe.model.TraineeEnvironment;
 
 import java.util.List;
 import java.util.Map;
@@ -10,7 +11,11 @@ public interface PlatformImpl {
 
     Map<Long, Environment.Status> getStatus(List<Environment> environments);
 
-    String getVersions();
+    Environment.Status getStatus(Environment environment);
 
-    Environment finishEnvironment(Environment environment);
+    String getVersions(String environmentName);
+
+    Environment completeEnvironmentCreation(Environment environment);
+
+    List<TraineeEnvironment> getTraineesEnvironments(Environment environment);
 }

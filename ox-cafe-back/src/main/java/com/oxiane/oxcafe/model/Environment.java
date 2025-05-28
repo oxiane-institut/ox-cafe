@@ -4,10 +4,9 @@ import jakarta.persistence.*;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
-import java.util.Arrays;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
+import java.util.function.Function;
+import java.util.stream.Collectors;
 
 @Entity
 @Table(name = "environments")
@@ -30,7 +29,7 @@ public class Environment {
     private Status status;
     @ElementCollection
     @CollectionTable(name = "environment_trainees", joinColumns = @JoinColumn(name = "environment_id"))
-    private List<String> trainees;
+    private List<Trainee> trainees;
 
     @ElementCollection
     @CollectionTable(name = "platform_params", joinColumns = @JoinColumn(name = "environment_id"))
@@ -52,6 +51,16 @@ public class Environment {
 
     public void setId(Long id) {
         this.id = id;
+    }
+
+    public void addTraineesEnvironments(List<TraineeEnvironment> traineeEnvironments) {
+        Map<String, TraineeEnvironment> envMap = traineeEnvironments.stream()
+                .collect(Collectors.toMap(TraineeEnvironment::ownerName, Function.identity()));
+
+        trainees.forEach(trainee ->
+                Optional.ofNullable(envMap.get(trainee.getUsername()))
+                        .ifPresent(trainee::setTraineeEnvironment)
+        );
     }
 
     public String getRequesterEmail() {
@@ -142,11 +151,11 @@ public class Environment {
         this.type = type;
     }
 
-    public List<String> getTrainees() {
+    public List<Trainee> getTrainees() {
         return trainees;
     }
 
-    public void setTrainees(List<String> trainees) {
+    public void setTrainees(List<Trainee> trainees) {
         this.trainees = trainees;
     }
 
@@ -165,7 +174,7 @@ public class Environment {
                 ", requesterEmail='" + requesterEmail + '\'' +
                 ", trainerName='" + trainerName + '\'' +
                 ", trainerEmail='" + trainerEmail + '\'' +
-                ", password='" + trainerPassword + '\'' +
+                ", trainerPassword='" + trainerPassword + '\'' +
                 ", startDate=" + startDate +
                 ", startTime=" + startTime +
                 ", duration=" + duration +
@@ -173,9 +182,22 @@ public class Environment {
                 ", type='" + type + '\'' +
                 ", name='" + name + '\'' +
                 ", trainees=" + trainees +
+                ", platformParams" + platformParams +
                 '}';
     }
 
+
+    /**** AJOUT ***/
+    public Trainer getTrainer() {
+        String email = getTrainerEmail();
+        String userName = email.substring(0, email.indexOf('@'));
+
+        return new Trainer.Builder().username(userName)
+                .name(getTrainerName())
+                .email(email)
+                .password(getTrainerPassword())
+                .build();
+    }
 
     public enum Status {
         PENDING("pending"),

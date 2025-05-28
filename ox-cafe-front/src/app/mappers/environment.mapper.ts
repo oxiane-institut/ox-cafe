@@ -17,9 +17,10 @@ export function mapDtoToEnvironment(dto: EnvironmentDTO): Environment {
     durationUnit: dto.durationUnit,
     type: dto.type,
     name: dto.name,
-    trainees: dto.trainees,
+    trainees: [...dto.trainees],
     trainerName: dto.trainerName,
     status: dto.status,
+    platformParams: { ...dto.platformParams },
   };
 }
 
@@ -42,8 +43,9 @@ export function mapEnvironmentToDto(env: Environment): EnvironmentDTO {
     durationUnit: env.durationUnit,
     type: env.type,
     name: env.name,
-    trainees: env.trainees,
+    trainees: [...env.trainees],
     trainerName: env.trainerName,
     status: env.status,
+    platformParams: { ...env.platformParams },
   };
 }

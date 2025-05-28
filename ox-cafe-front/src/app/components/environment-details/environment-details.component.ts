@@ -1,16 +1,22 @@
-import { Component, input, Input } from '@angular/core';
+import { AfterViewInit, Component, input, Input, OnInit } from '@angular/core';
 import { Environment } from '../../models/environment.model';
-import { AsyncPipe, DatePipe } from '@angular/common';
+import { AsyncPipe, DatePipe, JsonPipe } from '@angular/common';
+import { EnvironmentService } from '../../services/environment.service';
+import { StateDisplayComponent } from '../state-display/state-display.component';
 
 @Component({
   selector: 'oxi-environment-details',
   standalone: true,
-  imports: [DatePipe],
+  imports: [DatePipe, JsonPipe, StateDisplayComponent],
   templateUrl: './environment-details.component.html',
   styleUrl: './environment-details.component.css',
 })
 export class EnvironmentDetailsComponent {
   environment = input<Environment>({} as Environment);
+
+  constructor(private environmentService: EnvironmentService) {}
+
+  private showDTO: boolean = false;
 
   durationLabel(duration: number, unit: 'days' | 'hours'): string {
     const unitLabel =
@@ -22,5 +28,21 @@ export class EnvironmentDetailsComponent {
           ? 'heures'
           : 'heure';
     return `${duration} ${unitLabel}`;
+  }
+
+  finishEnvironment(id: number) {
+    this.environmentService.finishEnvironment(id);
+  }
+
+  showHideDto(): void {
+    this.showDTO = !this.showDTO;
+  }
+
+  showDto(): boolean {
+    return this.showDTO;
+  }
+
+  goToVM(url: string): void {
+    window.open(url, '_blank');
   }
 }

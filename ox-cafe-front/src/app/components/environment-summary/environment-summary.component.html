@@ -17,7 +17,10 @@
       à {{ env.startDateTime | date: "shortTime" }}
     </p>
     <p class="mb-0"><strong>Stagiaires :</strong> {{ env.trainees.length }}</p>
-    <oxi-state-display [state]="env.status"></oxi-state-display>
+    <p class="state-line">
+      <strong>État : </strong>
+      <oxi-state-display [state]="env.status"></oxi-state-display>
+    </p>
     <button class="btn oxiane-blue-btn" (click)="onEnvironmentDetails(env.id)">
       Détails
     </button>

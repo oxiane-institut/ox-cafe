@@ -23,8 +23,6 @@
         <postgresql.version>42.7.2</postgresql.version>
         <mapstruct.version>1.5.5.Final</mapstruct.version>
         <mockito.version>5.11.0</mockito.version>
-
-
     </properties>
 
     <dependencies>

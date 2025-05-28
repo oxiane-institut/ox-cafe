@@ -1,16 +1,16 @@
 export enum WorkspaceStatus {
-  Pending = 'pending',
-  Starting = 'starting',
-  Running = 'running',
-  Stopping = 'stopping',
-  Stopped = 'stopped',
-  Failed = 'failed',
-  Canceling = 'canceling',
-  Canceled = 'canceled',
-  Deleting = 'deleting',
-  Deleted = 'deleted',
-  NotFound = 'unfound',
-  Error = 'error',
+  Pending = 'PENDING',
+  Starting = 'STARTING',
+  Running = 'RUNNING',
+  Stopping = 'STOPPING',
+  Stopped = 'STOPPED',
+  Failed = 'FAILED',
+  Canceling = 'CANCELING',
+  Canceled = 'CANCELED',
+  Deleting = 'DELETING',
+  Deleted = 'DELETED',
+  Unfound = 'UNFOUND',
+  Error = 'ERROR',
 }
 
 const WORKSPACE_STATUS_TRANSLATIONS: Record<WorkspaceStatus, string> = {
@@ -24,12 +24,15 @@ const WORKSPACE_STATUS_TRANSLATIONS: Record<WorkspaceStatus, string> = {
   [WorkspaceStatus.Canceled]: 'Annulé',
   [WorkspaceStatus.Deleting]: 'Suppression en cours',
   [WorkspaceStatus.Deleted]: 'Supprimé',
-  [WorkspaceStatus.NotFound]: 'Absent',
+  [WorkspaceStatus.Unfound]: 'Absent',
   [WorkspaceStatus.Error]: 'Erreur',
 };
 
 export function translateWorkspaceStatus(status?: string): string {
-  const normalized = status?.toLowerCase() as WorkspaceStatus;
+  const normalized = status?.toUpperCase() as WorkspaceStatus;
 
-  return WORKSPACE_STATUS_TRANSLATIONS[normalized] ?? WorkspaceStatus.Error;
+  return (
+    WORKSPACE_STATUS_TRANSLATIONS[normalized] ??
+    WORKSPACE_STATUS_TRANSLATIONS[WorkspaceStatus.Unfound]
+  );
 }

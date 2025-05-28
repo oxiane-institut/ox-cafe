@@ -1,6 +1,7 @@
 package com.oxiane.oxcafe.service.platforms;
 
 import com.oxiane.oxcafe.model.Environment;
+import com.oxiane.oxcafe.model.TraineeEnvironment;
 import com.oxiane.oxcafe.service.platforms.impl.PlatformImpl;
 import org.springframework.stereotype.Component;
 
@@ -23,7 +24,19 @@ public class Platform {
         return platformImpl.getStatus(environments);
     }
 
-    public String getVersions() {
-        return platformImpl.getVersions();
+    public Environment.Status getStatus(Environment environment) {
+        return platformImpl.getStatus(environment);
+    }
+
+    public String getVersions(String environmentName) {
+        return platformImpl.getVersions(environmentName);
+    }
+
+    public void completeEnvironmentCreation(Environment environment) {
+        platformImpl.completeEnvironmentCreation(environment);
+    }
+
+    public List<TraineeEnvironment> getTraineesEnvironmentsStatus(Environment environment) {
+        return platformImpl.getTraineesEnvironments(environment);
     }
 }

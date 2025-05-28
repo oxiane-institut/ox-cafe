@@ -1,45 +1,57 @@
 package com.oxiane.oxcafe.dto;
 
+import com.oxiane.oxcafe.model.Environment;
 import jakarta.validation.Valid;
-import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
-public class EnvironmentDTO extends EnvironmentPayload {
+public class EnvironmentDTO extends EnvironmentCommonDTO {
 
     @NotNull(message = "Id is required")
-    private Integer id;
+    private Long id;
 
-    private String status;
+    private Environment.Status status;
     @NotNull(message = "Trainees list is required")
     @Size(min = 1, message = "At least one trainee email must be provided")
     @Valid
-    private List<@Email(message = "Each trainee must have a valid email address") String> trainees;
+    private List<TraineeDTO> traineesDTO;
 
-    public Integer getId() {
+    private Map<String, String> platformParams = new HashMap<>();
+
+    public Map<String, String> getPlatformParams() {
+        return platformParams;
+    }
+
+    public void setPlatformParams(Map<String, String> platformParams) {
+        this.platformParams = platformParams;
+    }
+
+    public Long getId() {
         return id;
     }
 
-    public void setId(Integer id) {
+    public void setId(Long id) {
         this.id = id;
     }
 
-    public String getStatus() {
+    public Environment.Status getStatus() {
         return status;
     }
 
-    public void setStatus(String status) {
+    public void setStatus(Environment.Status status) {
         this.status = status;
     }
 
-    public List<String> getTrainees() {
-        return trainees;
+    public List<TraineeDTO> getTrainees() {
+        return traineesDTO;
     }
 
-    public void setTrainees(List<String> trainees) {
-        this.trainees = trainees;
+    public void setTrainees(List<TraineeDTO> traineesDTO) {
+        this.traineesDTO = traineesDTO;
     }
 
     @Override
@@ -56,7 +68,7 @@ public class EnvironmentDTO extends EnvironmentPayload {
                 ", durationUnit='" + getDurationUnit() + '\'' +
                 ", type='" + getType() + '\'' +
                 ", name='" + getName() + '\'' +
-                ", trainees=" + trainees +
+                ", traineesDTO=" + traineesDTO.stream().map(TraineeDTO::toString) +
                 ", status=" + status +
                 '}';
     }

@@ -4,9 +4,9 @@ import com.oxiane.oxcafe.dto.EnvironmentDTO;
 import com.oxiane.oxcafe.dto.EnvironmentPayload;
 import com.oxiane.oxcafe.mapper.EnvironmentMapper;
 import com.oxiane.oxcafe.model.Environment;
+import com.oxiane.oxcafe.model.TraineeEnvironment;
 import com.oxiane.oxcafe.repository.EnvironmentRepository;
 import com.oxiane.oxcafe.service.platforms.Platform;
-import com.oxiane.oxcafe.utils.PasswordGenerator;
 import jakarta.persistence.EntityNotFoundException;
 import org.springframework.stereotype.Service;
 
@@ -37,7 +37,6 @@ public class EnvironmentService {
 
     public EnvironmentDTO create(EnvironmentPayload environmentPayload) {
         Environment environment = environmentMapper.toEntity(environmentPayload);
-        environment.setRequesterPassword(PasswordGenerator.generatePassword());
         environment = save(environment);
 
         return environmentMapper.toDto(platform.createEnvironment(environment));
@@ -53,19 +52,32 @@ public class EnvironmentService {
                 .toList();
     }
 
-    public Optional<EnvironmentDTO> getById(Long id) {
+    // PFFFFF !!!
+    public Optional<EnvironmentDTO> getEnvironmentDTOById(Long id) {
         return environmentRepository.findById(id)
-                .map(environmentMapper::toDto);
+                .map(environment -> {
+                    environment.setStatus(platform.getStatus(environment));
+                    List<TraineeEnvironment> traineesEnvironments = platform.getTraineesEnvironmentsStatus(environment);
+                    environment.addTraineesEnvironments(traineesEnvironments);
+                    return environmentMapper.toDto(environment);
+                });
     }
 
     private Environment save(Environment environment) {
         return environmentRepository.save(environment);
     }
 
-    public Environment addPlateformParams(String environmentName, Map<String, String> platformParam) {
+    public Environment addPlatformParams(String environmentName, Map<String, String> platformParam) {
         Environment environment = environmentRepository.findByName(environmentName)
                 .orElseThrow(() -> new EntityNotFoundException("Environment " + environmentName + " not found"));
         environment.setPlatformParams(platformParam);
         return save(environment);
+    }
+
+    public void completeEnvironmentCreation(Long id) {
+        Environment environment = environmentRepository.findById(id)
+                .orElseThrow(() -> new EntityNotFoundException("Environment id=" + id + " not found"));
+
+        platform.completeEnvironmentCreation(environment);
     }
 }

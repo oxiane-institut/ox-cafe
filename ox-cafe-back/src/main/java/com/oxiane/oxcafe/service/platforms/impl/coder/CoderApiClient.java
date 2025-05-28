@@ -1,0 +1,205 @@
+package com.oxiane.oxcafe.service.platforms.impl.coder;
+
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.oxiane.oxcafe.dto.coder.CreateUserRequestWithOrgsDTO;
+import com.oxiane.oxcafe.dto.coder.CreateWorkspaceRequestDTO;
+import com.oxiane.oxcafe.dto.coder.elements.TemplateDTO;
+import com.oxiane.oxcafe.dto.coder.elements.UpdateRolesDTO;
+import com.oxiane.oxcafe.dto.coder.elements.UserDTO;
+import com.oxiane.oxcafe.dto.coder.responses.BuildInfoResponseDTO;
+import com.oxiane.oxcafe.dto.coder.responses.UpdateCheckResponseDTO;
+import com.oxiane.oxcafe.dto.coder.responses.WorkspaceDTO;
+import com.oxiane.oxcafe.dto.coder.responses.WorkspacesDTO;
+import com.oxiane.oxcafe.exception.ApiException;
+import com.oxiane.oxcafe.service.ErrorResponse;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.MediaType;
+import org.springframework.stereotype.Service;
+import org.springframework.web.client.RestClient;
+import org.springframework.web.client.RestClientResponseException;
+
+import java.io.IOException;
+import java.net.URI;
+import java.net.URISyntaxException;
+import java.util.*;
+
+@Service
+public class CoderApiClient {
+
+    private static final Logger logger = LoggerFactory.getLogger(CoderApiClient.class);
+    private final RestClient restClient;
+    @Value("${admincoder.currentusertoken}")
+    private String currentUserToken;
+    @Value("${admincoder.baseurl}")
+    private String baseUrl;
+    @Value("${admincoder.baseorganisation}")
+    private String baseOrganisation;
+
+    public CoderApiClient(RestClient.Builder builder) {
+        this.restClient = builder
+                .defaultHeader(HttpHeaders.ACCEPT, MediaType.APPLICATION_JSON_VALUE)
+                .defaultHeader(HttpHeaders.CONTENT_TYPE, MediaType.APPLICATION_JSON_VALUE)
+                .build();
+    }
+
+    private static void logApiError(RestClientResponseException e) {
+        try {
+            ObjectMapper mapper = new ObjectMapper();
+            ErrorResponse errorResponse = mapper.readValue(e.getResponseBodyAsString(), ErrorResponse.class);
+            logger.error("Erreur de l'API Coder : {}", errorResponse.getMessage());
+        } catch (IOException ioException) {
+            logger.error("Erreur brute reçue de l'API : {}", e.getResponseBodyAsString());
+        }
+    }
+
+    public WorkspaceDTO createWorkspace(CreateWorkspaceRequestDTO dto, String parentWorkspaceName, String currentTrainerHandle) {
+        return createWorkspace(dto, parentWorkspaceName, currentTrainerHandle, currentUserToken);
+    }
+
+    public WorkspaceDTO createWorkspace(CreateWorkspaceRequestDTO dto, String parentWorkspaceName, String currentTrainerHandle, String token) {
+        try {
+            URI uri = new URI(CoderUrlBuilder.resolveBaseUrl(baseUrl, parentWorkspaceName))
+                    .resolve("organizations/")
+                    .resolve(baseOrganisation + "/")
+                    .resolve("members/")
+                    .resolve(currentTrainerHandle + "/")
+                    .resolve("workspaces");
+            return restClient.post()
+                    .uri(uri)
+                    .header("Coder-Session-Token", token)
+                    .body(dto)
+                    .retrieve()
+                    .body(WorkspaceDTO.class);
+        } catch (RestClientResponseException e) {
+            throw new ApiException(e.getStatusCode().value(), e.getResponseBodyAsString());
+        } catch (URISyntaxException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    public Optional<WorkspacesDTO> getAllWorkspaces(String parentWorkspaceName) {
+        return getAllWorkspaces(parentWorkspaceName, currentUserToken);
+    }
+
+    public Optional<WorkspacesDTO> getAllWorkspaces(String parentWorkspaceName, String token) {
+        try {
+            URI uri = new URI(CoderUrlBuilder.resolveBaseUrl(baseUrl, parentWorkspaceName))
+                    .resolve("workspaces");
+            return Optional.ofNullable(restClient.get()
+                    .uri(uri)
+                    .header("Coder-Session-Token", token)
+                    .retrieve()
+                    .body(WorkspacesDTO.class));
+        } catch (RestClientResponseException e) {
+            logApiError(e);
+        } catch (URISyntaxException e) {
+            throw new RuntimeException(e);
+        }
+
+        return Optional.empty();
+    }
+
+
+    public Optional<BuildInfoResponseDTO> getBuildInfo(String workspaceName) {
+        try {
+            URI uri = new URI(CoderUrlBuilder.resolveBaseUrl(baseUrl, workspaceName))
+                    .resolve("buildinfo");
+            return Optional.ofNullable(restClient.get()
+                    .uri(uri)
+                    .retrieve()
+                    .body(BuildInfoResponseDTO.class));
+        } catch (RestClientResponseException e) {
+            logApiError(e);
+        } catch (URISyntaxException e) {
+            throw new RuntimeException(e);
+        }
+
+        return Optional.empty();
+    }
+
+    public Optional<UpdateCheckResponseDTO> getUpdateCheck(String workspaceName) {
+        try {
+            URI uri = new URI(CoderUrlBuilder.resolveBaseUrl(baseUrl, workspaceName))
+                    .resolve("updatecheck");
+            return Optional.ofNullable(restClient.get()
+                    .uri(uri)
+                    .retrieve()
+                    .body(UpdateCheckResponseDTO.class));
+        } catch (RestClientResponseException e) {
+            logApiError(e);
+        } catch (URISyntaxException e) {
+            throw new RuntimeException(e);
+        }
+
+        return Optional.empty();
+    }
+
+    public Optional<UserDTO> createNewUser(CreateUserRequestWithOrgsDTO dto, String workspaceName, String token) {
+        try {
+            URI uri = new URI(CoderUrlBuilder.resolveBaseUrl(baseUrl, workspaceName))
+                    .resolve("users");
+
+            return Optional.ofNullable(
+                    restClient.post()
+                            .uri(uri)
+                            .header("Coder-Session-Token", token)
+                            .body(dto)
+                            .retrieve()
+                            .body(UserDTO.class)
+            );
+
+        } catch (RestClientResponseException e) {
+            throw new ApiException(e.getStatusCode().value(), e.getResponseBodyAsString());
+        } catch (URISyntaxException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    public Optional<UserDTO> getUserByUserName(URI uri, String token) {
+        try {
+            return Optional.ofNullable(restClient.get()
+                    .uri(uri)
+                    .header("Coder-Session-Token", token)
+                    .retrieve()
+                    .body(UserDTO.class));
+        } catch (RestClientResponseException e) {
+            logApiError(e);
+        }
+        return Optional.empty();
+    }
+
+    public Optional<UserDTO> updateRolesByUserName(UpdateRolesDTO dto, URI uri, String token) {
+        try {
+            return Optional.ofNullable(restClient.put()
+                    .uri(uri)
+                    .header("Coder-Session-Token", token)
+                    .body(dto)
+                    .retrieve()
+                    .body(UserDTO.class));
+        } catch (RestClientResponseException e) {
+            logApiError(e);
+        }
+        return Optional.empty();
+    }
+
+    public List<TemplateDTO> getTemplates(URI uri, String token) {
+        try {
+            TemplateDTO[] templates = Objects.requireNonNull(
+                    restClient.get()
+                            .uri(uri)
+                            .header("Coder-Session-Token", token)
+                            .retrieve()
+                            .body(TemplateDTO[].class)
+            );
+            return Arrays.asList(templates);
+        } catch (RestClientResponseException e) {
+            logApiError(e);
+            return Collections.emptyList();
+        }
+    }
+
+
+}

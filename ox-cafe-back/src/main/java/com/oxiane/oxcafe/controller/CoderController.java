@@ -1,6 +1,7 @@
 package com.oxiane.oxcafe.controller;
 
-import com.oxiane.oxcafe.dto.coder.CreatedCoderEnvironmentEventDTO;
+import com.oxiane.oxcafe.dto.coder.CallbackCoderEnvironmentEventDTO;
+import com.oxiane.oxcafe.model.Environment;
 import com.oxiane.oxcafe.service.EnvironmentService;
 import com.oxiane.oxcafe.utils.DtoUtils;
 import io.swagger.v3.oas.annotations.Operation;
@@ -33,11 +34,11 @@ public class CoderController {
             @ApiResponse(responseCode = "204", description = "Environment successfully registered"),
             @ApiResponse(responseCode = "400", description = "Invalid request payload")
     })
-    public ResponseEntity<?> createdCallback(@PathVariable String environmentName, @Valid @RequestBody CreatedCoderEnvironmentEventDTO createdCoderEnvironmentEventDTO, BindingResult bindingResult) {
+    public ResponseEntity<?> createdCallback(@PathVariable String environmentName, @Valid @RequestBody CallbackCoderEnvironmentEventDTO callbackCoderEnvironmentEventDTO, BindingResult bindingResult) {
         if (bindingResult.hasErrors()) {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(bindingResult.getAllErrors());
         }
-        environmentService.addPlateformParams(environmentName, DtoUtils.toMap(createdCoderEnvironmentEventDTO));
+        Environment environment = environmentService.addPlatformParams(environmentName, DtoUtils.toMap(callbackCoderEnvironmentEventDTO));
         return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
     }
 }

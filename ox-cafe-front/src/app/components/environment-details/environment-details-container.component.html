@@ -1,6 +1,9 @@
 <div class="container mt-5">
   @if (state$ | async; as state) {
     @switch (state.status) {
+      @case (LoadStatus.Loading) {
+        <oxi-loading-display></oxi-loading-display>
+      }
       @case (LoadStatus.Error) {
         <h1 class="text-center oxiane-blue">DETAILS D'UN ENVIRONNEMENT</h1>
         <div class="alert alert-danger mt-2">{{ state.error }}</div>

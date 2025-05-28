@@ -6,3 +6,35 @@
   background-color: white !important;
   font-weight: bold;
 }
+
+.header-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 1rem; /* un peu d’espace horizontal */
+}
+
+.title {
+  flex-grow: 1;
+  text-align: center;
+  margin: 0;
+}
+
+.square-btn {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  font-size: 1.2rem;
+  line-height: 1;
+  text-align: center;
+  background-color: #2155aa;
+  border: none;
+  color: white;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: background-color 0.3s ease;
+}
+
+.square-btn:hover {
+  background-color: #1a4485; /* version plus foncée au survol */
+}

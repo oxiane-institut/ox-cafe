@@ -1,13 +1,17 @@
 <div class="container mt-5">
-  <h1 class="text-center oxiane-blue">
-    LISTE DES ENVIRONNEMENTS
+  <div
+    class="d-flex justify-content-center align-items-center gap-2"
+    (click)="showHideDto()"
+  >
+    <h1 class="m-0 oxiane-blue">LISTE DES ENVIRONNEMENTS</h1>
     <img
       src="recharger.png"
       alt="Recharger"
       style="width: 24px; height: 24px; cursor: pointer"
-      (click)="reloadData()"
+      (click)="reloadData(); $event.stopPropagation()"
     />
-  </h1>
+  </div>
+
   @if (state$ | async; as state) {
     @switch (state.status) {
       @case (LoadStatus.Loading) {
@@ -20,6 +24,9 @@
         <div class="alert text-center alert-warning mt-2">Pas de contenu</div>
       }
       @case (LoadStatus.Success) {
+        @if (showDto()) {
+          <pre>{{ state.data | json }}</pre>
+        }
         <div class="env-container">
           @for (env of state.data; track env.id) {
             <div class="env-item">

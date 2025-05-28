@@ -11,6 +11,9 @@ public class PasswordGenerator {
     private static final String DIGITS = "0123456789";
     private static final int PASSWORD_LENGTH = 10;
 
+    private PasswordGenerator() {
+    }
+
     public static String generatePassword() {
         SecureRandom random = new SecureRandom();
         List<Character> passwordChars = new ArrayList<>();

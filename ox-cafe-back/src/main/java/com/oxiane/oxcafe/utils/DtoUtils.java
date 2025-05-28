@@ -6,6 +6,9 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class DtoUtils {
+    private DtoUtils() {
+    }
+
     public static Map<String, String> toMap(Object obj) {
         Map<String, String> map = new HashMap<>();
         for (Field field : obj.getClass().getDeclaredFields()) {

@@ -1,3 +1,5 @@
+import { TraineeDTO } from './trainee-dto.model';
+
 export interface EnvironmentDTO {
   id: number;
   trainerName: string;
@@ -10,6 +12,7 @@ export interface EnvironmentDTO {
   durationUnit: 'days' | 'hours';
   type: string;
   name: string;
-  trainees: string[];
+  trainees: TraineeDTO[];
+  platformParams: Record<string, string>;
   status: string | undefined;
 }
