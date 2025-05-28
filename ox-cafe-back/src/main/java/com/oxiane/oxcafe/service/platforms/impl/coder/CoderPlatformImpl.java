@@ -94,7 +94,8 @@ public class CoderPlatformImpl implements PlatformImpl {
     }
 
     private List<WorkspaceDTO> getAllWorkspaces(String workspaceName, String token) {
-        return coderApiClient.getAllWorkspaces(workspaceName, token)
+        return token == null ? List.of()
+                : coderApiClient.getAllWorkspaces(workspaceName, token)
                 .map(WorkspacesDTO::getWorkspaceDTOS)
                 .orElse(Collections.emptyList());
     }
@@ -146,7 +147,15 @@ public class CoderPlatformImpl implements PlatformImpl {
     @Override
     public List<TraineeEnvironment> getTraineesEnvironments(Environment environment) {
 
-        Set<Environment.Status> excludedStatuses = EnumSet.of(Environment.Status.UNKNOWN, Environment.Status.UNFOUND);
+        Set<Environment.Status> excludedStatuses = EnumSet.of(
+                Environment.Status.UNKNOWN,
+                Environment.Status.UNFOUND,
+                Environment.Status.STARTING,
+                Environment.Status.FAILED,
+                Environment.Status.CANCELING,
+                Environment.Status.CANCELED,
+                Environment.Status.DELETED,
+                Environment.Status.DELETING);
 
         List<WorkspaceDTO> workspaceDTOs =
                 excludedStatuses.contains(environment.getStatus())

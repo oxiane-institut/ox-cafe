@@ -158,9 +158,10 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.11.0</version>
                 <configuration>
-                    <source>${java.version}</source> <!-- ou la version de ton JDK -->
-                    <target>${java.version}</target> <!-- ou la version de ton JDK -->
+                    <source>${java.version}</source>
+                    <target>${java.version}</target>
                     <annotationProcessorPaths>
                         <annotationProcessorPath>
                             <groupId>org.mapstruct</groupId>
@@ -168,6 +169,9 @@
                             <version>${mapstruct.version}</version>
                         </annotationProcessorPath>
                     </annotationProcessorPaths>
+                    <compilerArgs>
+                        <arg>-Amapstruct.defaultComponentModel=spring</arg>
+                    </compilerArgs>
                 </configuration>
             </plugin>
         </plugins>
