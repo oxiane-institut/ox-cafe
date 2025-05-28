@@ -18,6 +18,8 @@ Les autres jias sont accessibles à https://clever-age.atlassian.net/jira/softwa
         - sauver en base l'environnement
         - retourner l'environmentDTO associé à l'environment modifié
 
+        Voir "Create token API key", est ce que ça répond au besoin ?
+
 2/ Dans les détails de l'environnement - affichage des liens vers les logiciels dans la VM stagiaire
     Pour chaque stagiaire, aujourd'hui, le lien vers la VM stagiaire est accessible
     A la place de ce lien, mettre les liens vers les outils présents dans cette VM stagiaire
