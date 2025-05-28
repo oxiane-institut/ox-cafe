@@ -53,6 +53,7 @@ public interface EnvironmentMapper {
     @Mapping(source = "trainees", target = "trainees", qualifiedByName = "addTraineesPassword")
     @Mapping(source = "name", target = "name", qualifiedByName = "fixEnvironmentName")
     @Mapping(target = "requesterPassword", expression = "java(com.oxiane.oxcafe.utils.PasswordGenerator.generatePassword())")
+    @Mapping(target = "trainerPassword", expression = "java(com.oxiane.oxcafe.utils.PasswordGenerator.generatePassword())")
     @Mapping(target = "platformParams", ignore = true)
     @Mapping(target = "id", ignore = true)
     @Mapping(target = "status", ignore = true)
