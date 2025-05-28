@@ -1,0 +1,44 @@
+
+Les autres jias sont accessibles à https://clever-age.atlassian.net/jira/software/projects/OXI/boards/431
+
+1/ Récupération du token de l'environnement créé :
+
+    CONTEXTE 
+        un environnement, initié par un initiateur, a été créé par Codeur
+        cet environnement n'a pas de token associé
+        NB : l'initiateur est automatiquement "owner" à cet environnement (login "env.requester_email" / mot de passe "env.trainerPassword")Ò
+
+    FEATURE
+        A l'affichage des détails de l'environnement, si l'environnement n'a pas de token, et si l'environnement est en "Cours d'exécution"
+        le système doit réaliser en automatique ces actions :
+        - connexion à l'environnemnet créé avec le login et mdp de l'initiateur
+        - grâce à a réponse obtenue, faire en sorte de créer un nouveau token via api
+        - stoker ce token dans les platform_params de l'environnement
+        - en même temps créer l'url de l'environnement et la stocker dans l'environnement
+        - sauver en base l'environnement
+        - retourner l'environmentDTO associé à l'environment modifié
+
+2/ Dans les détails de l'environnement - affichage des liens vers les logiciels dans la VM stagiaire
+    Pour chaque stagiaire, aujourd'hui, le lien vers la VM stagiaire est accessible
+    A la place de ce lien, mettre les liens vers les outils présents dans cette VM stagiaire
+    Ces liens sont accessibles uniquement lorsque la VM Stagiaire est en "Cours d'exécution"
+
+    Ainsi, les stagiares n'accèderont pas directement à l'environnement stagiaire dans coder,
+    mais seulement les onglets vers les outils le composant.
+
+3/ Boutons d'actions dans l'environnement   
+    Afficher les boutons :
+    - un bouton pour finaliser l'environnement (contexte : environnement est en "Cours d'exécution", nb stagiaires > 0, token != null, au moins un environnement stagiaire absent)
+        => action du bouton : créer tous les environnements stagiaires qui sont absents
+    - un bouton pour stopper l'environnement (contexte : environnement est en "Cours d'exécution")
+        => stopper tous les environnements stagiaires
+        => stopper l'environnement
+    - un bouton pour starter l'environnement (contexte : environnement est "Arrêté" ou au moins un environnement stagiaire est "Arrêté")
+        => starter l'environnement si nécessaire
+        => starter les environnements stagiaires si nécessaire
+    - un bouton pour supprimer l'environnement
+        Afficher une popup de confirmation
+        => supprimer les environnements stagiaires
+        => supprimer l'environnement
+    
+
