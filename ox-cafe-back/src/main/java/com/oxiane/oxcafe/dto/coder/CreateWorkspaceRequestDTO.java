@@ -71,7 +71,6 @@ public class CreateWorkspaceRequestDTO {
             this.richParameterValues = richParams.entrySet().stream()
                     .map(entry -> new CreateWorkspaceRequestParameterDTO(entry.getKey(), entry.getValue()))
                     .toList();
-            ;
             return this;
         }
 

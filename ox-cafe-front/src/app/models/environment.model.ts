@@ -1,3 +1,5 @@
+import { Trainee } from './trainee.model';
+
 export interface Environment {
   id: number;
   trainerName: string;
@@ -9,6 +11,7 @@ export interface Environment {
   durationUnit: 'days' | 'hours';
   type: string;
   name: string;
-  trainees: string[];
+  trainees: Trainee[];
+  platformParams: Record<string, string>;
   status: string | undefined;
 }

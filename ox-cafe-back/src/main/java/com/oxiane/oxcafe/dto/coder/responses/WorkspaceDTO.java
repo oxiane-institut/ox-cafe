@@ -1,8 +1,8 @@
 package com.oxiane.oxcafe.dto.coder.responses;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
-import com.oxiane.oxcafe.dto.coder.responses.workspace.BuildDTO;
-import com.oxiane.oxcafe.dto.coder.responses.workspace.HealthDTO;
+import com.oxiane.oxcafe.dto.coder.elements.BuildDTO;
+import com.oxiane.oxcafe.dto.coder.elements.HealthDTO;
 
 import java.time.OffsetDateTime;
 

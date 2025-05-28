@@ -7,7 +7,7 @@ import jakarta.validation.constraints.Size;
 
 import java.util.List;
 
-public class EnvironmentPayload extends EnvironmentCommunDTO {
+public class EnvironmentPayload extends EnvironmentCommonDTO {
 
     @NotNull(message = "Trainees list is required")
     @Size(min = 1, message = "At least one trainee email must be provided")

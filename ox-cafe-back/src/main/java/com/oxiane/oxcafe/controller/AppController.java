@@ -30,15 +30,15 @@ public class AppController {
     @GetMapping("/version")
     @Operation(
             summary = "Get OXCafe and platform versions",
-            description = "Receives OXCafe information and plateform information"
+            description = "Receives OXCafe information and platform information"
     )
     @ApiResponses(value = {
             @ApiResponse(responseCode = "200", description = "Get releases to display")
     })
 
-    public ResponseEntity<String> getOxCafePlateformVersion() {
+    public ResponseEntity<String> getOxCafePlatformVersion() {
         String oxCafeVersion = "OxCafe v" + appVersion + " (" + activeProfil + ")";
-        String platformVersion = platform.getVersions();
+        String platformVersion = platform.getVersions("coder");
 
         return ResponseEntity.ok(oxCafeVersion + " - " + platformVersion);
     }

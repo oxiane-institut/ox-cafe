@@ -1,4 +1,4 @@
-import { AsyncPipe } from '@angular/common';
+import { AsyncPipe, JsonPipe } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { Observable } from 'rxjs';
@@ -12,13 +12,20 @@ import { LoadingDisplayComponent } from '../loading-display/loading-display.comp
 @Component({
   selector: 'oxi-environment-list',
   standalone: true,
-  imports: [AsyncPipe, EnvironmentSummaryComponent, LoadingDisplayComponent],
+  imports: [
+    JsonPipe,
+    AsyncPipe,
+    EnvironmentSummaryComponent,
+    LoadingDisplayComponent,
+  ],
   templateUrl: './environment-list.component.html',
   styleUrl: './environment-list.component.css',
 })
 export class EnvironmentListComponent implements OnInit {
   state$: Observable<LoadState<Environment[]>>;
   LoadStatus = LoadStatus;
+
+  private showDTO: boolean = false;
 
   constructor(
     private environmentService: EnvironmentService,
@@ -34,5 +41,13 @@ export class EnvironmentListComponent implements OnInit {
   reloadData(): void {
     this.environmentService.initState();
     this.environmentService.loadEnvironments();
+  }
+
+  showHideDto(): void {
+    this.showDTO = !this.showDTO;
+  }
+
+  showDto(): boolean {
+    return this.showDTO;
   }
 }

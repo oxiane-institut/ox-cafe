@@ -5,7 +5,7 @@ import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 
-public class EnvironmentCommunDTO {
+public class EnvironmentCommonDTO {
     @NotNull(message = "Requester email is required")
     @Email(message = "Requester email must be valid")
     private String requesterEmail;
@@ -47,11 +47,6 @@ public class EnvironmentCommunDTO {
             + Constants.MAX_SIZE_ENVIRONMENT_NAME + " characters long")
     private String name;
 
-//    @NotNull(message = "Trainees list is required")
-//    @Size(min = 1, message = "At least one trainee email must be provided")
-//    @Valid
-//    private List<@Email(message = "Each trainee must have a valid email address") String> trainees;
-
     public String getTrainerName() {
         return trainerName;
     }
@@ -59,14 +54,6 @@ public class EnvironmentCommunDTO {
     public void setTrainerName(String trainerName) {
         this.trainerName = trainerName;
     }
-
-//    public List<String> getTrainees() {
-//        return trainees;
-//    }
-//
-//    public void setTrainees(List<String> trainees) {
-//        this.trainees = trainees;
-//    }
 
     public String getRequesterEmail() {
         return requesterEmail;
@@ -139,21 +126,5 @@ public class EnvironmentCommunDTO {
     public void setName(String name) {
         this.name = name;
     }
-
-//    @Override
-//    public String toString() {
-//        return "EnvironmentPayload{" +
-//                "requesterEmail='" + requesterEmail + '\'' +
-//                ", trainerName='" + trainerName + '\'' +
-//                ", trainerEmail='" + trainerEmail + '\'' +
-//                ", trainerPassword='" + trainerPassword + '\'' +
-//                ", startdate='" + startdate + '\'' +
-//                ", starttime='" + starttime + '\'' +
-//                ", duration=" + duration +
-//                ", durationUnit='" + durationUnit + '\'' +
-//                ", type='" + type + '\'' +
-//                ", name='" + name + '\'' +
-//                ", trainees=" + trainees +
-//                '}';
-//    }
+    
 }

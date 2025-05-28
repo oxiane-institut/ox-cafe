@@ -1,10 +1,14 @@
 package com.oxiane.oxcafe.service.platforms.impl.fake;
 
 import com.oxiane.oxcafe.model.Environment;
+import com.oxiane.oxcafe.model.TraineeEnvironment;
 import com.oxiane.oxcafe.service.platforms.impl.PlatformImpl;
 import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Component;
 
+import java.net.MalformedURLException;
+import java.net.URI;
+import java.net.URISyntaxException;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
@@ -23,12 +27,26 @@ public class FakePlatformImpl implements PlatformImpl {
     }
 
     @Override
-    public String getVersions() {
-        return "fake v1";
+    public Environment.Status getStatus(Environment environment) {
+        return Environment.Status.UNFOUND;
     }
 
     @Override
-    public Environment finishEnvironment(Environment environment) {
+    public String getVersions(String environmentName) {
+        return "fake v1 for" + environmentName;
+    }
+
+    @Override
+    public Environment completeEnvironmentCreation(Environment environment) {
         return environment;
+    }
+
+    @Override
+    public List<TraineeEnvironment> getTraineesEnvironments(Environment environment) {
+        try {
+            return List.of(new TraineeEnvironment("NoName", Environment.Status.UNFOUND, "noOwner", new URI("anywhere").toURL()));
+        } catch (URISyntaxException | MalformedURLException e) {
+            throw new RuntimeException(e);
+        }
     }
 }

@@ -1,16 +1,19 @@
 package com.oxiane.oxcafe.model;
 
+import com.oxiane.oxcafe.utils.EmailUtils;
 import jakarta.persistence.Column;
 import jakarta.persistence.Embeddable;
+import jakarta.persistence.Transient;
 
 @Embeddable
-public class Trainee {
+public class Trainee implements User {
 
     @Column(name = "email", nullable = false)
     private String email;
-
     @Column(name = "password", nullable = false)
     private String password;
+    @Transient
+    private TraineeEnvironment traineeEnvironment;
 
     public Trainee() {
     }
@@ -20,7 +23,14 @@ public class Trainee {
         this.password = password;
     }
 
-    // Getters/setters
+    public String getUsername() {
+        return email.substring(0, email.indexOf('@'));
+    }
+
+    public String getName() {
+        return EmailUtils.formatEmailPrefixWithSpaces(getUsername());
+    }
+
     public String getEmail() {
         return email;
     }
@@ -35,5 +45,13 @@ public class Trainee {
 
     public void setPassword(String password) {
         this.password = password;
+    }
+
+    public TraineeEnvironment getTraineeEnvironment() {
+        return traineeEnvironment;
+    }
+
+    public void setTraineeEnvironment(TraineeEnvironment traineeEnvironment) {
+        this.traineeEnvironment = traineeEnvironment;
     }
 }

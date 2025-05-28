@@ -7,7 +7,7 @@ import com.oxiane.oxcafe.dto.coder.responses.WorkspaceDTO;
 import com.oxiane.oxcafe.dto.coder.responses.WorkspacesDTO;
 import com.oxiane.oxcafe.exception.ApiException;
 import com.oxiane.oxcafe.model.Environment;
-import com.oxiane.oxcafe.service.CoderApiClient;
+import com.oxiane.oxcafe.model.TraineeEnvironment;
 import com.oxiane.oxcafe.service.platforms.impl.PlatformImpl;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -15,31 +15,31 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Component;
 
+import java.net.MalformedURLException;
 import java.net.URI;
-import java.util.Collections;
-import java.util.List;
-import java.util.Map;
-import java.util.Optional;
+import java.net.URISyntaxException;
+import java.net.URL;
+import java.util.*;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
 @Profile("prod")
 @Component
 public class CoderPlatformImpl implements PlatformImpl {
+
     private static final Logger logger = LoggerFactory.getLogger(CoderPlatformImpl.class);
     private final CoderApiClient coderApiClient;
-
-    @Value("${admincoder.baseorganisation}")
-    private String baseOrganisation;
-    @Value("${admincoder.trainerhandle}")
-    private String trainerHandle;
-    @Value("${admincoder.baseurl}")
-    private URI baseUrl;
+    private final CoderWorkspaceCompletionActions coderWorkspaceCompletionActions;
+    @Value("${admincoder.baseurlvm}")
+    private String baseUrlVM;
+    @Value("${admincoder.currenttrainerhandle}")
+    private String currentTrainerHandle;
     @Value("${admincoder.templateid}")
     private String templateId;
 
-    public CoderPlatformImpl(CoderApiClient coderApiClient) {
+    public CoderPlatformImpl(CoderApiClient coderApiClient, CoderWorkspaceCompletionActions coderWorkspaceCompletionActions) {
         this.coderApiClient = coderApiClient;
+        this.coderWorkspaceCompletionActions = coderWorkspaceCompletionActions;
     }
 
     @Override
@@ -47,8 +47,7 @@ public class CoderPlatformImpl implements PlatformImpl {
         CreateWorkspaceRequestDTO createWorkspaceRequestDTO = getCreatedWorkspaceRequestDTO(environment);
 
         try {
-            URI uri = baseUrl.resolve("organizations/" + baseOrganisation + "/members/" + trainerHandle + "/workspaces");
-            WorkspaceDTO responseDTO = coderApiClient.createWorkspace(createWorkspaceRequestDTO, uri);
+            WorkspaceDTO responseDTO = coderApiClient.createWorkspace(createWorkspaceRequestDTO, "coder", currentTrainerHandle);
             logger.info("✅ Creation order has been sent and accepted : " + responseDTO.getName());
             return environment;
         } catch (ApiException e) {
@@ -74,13 +73,28 @@ public class CoderPlatformImpl implements PlatformImpl {
 
     @Override
     public Map<Long, Environment.Status> getStatus(List<Environment> environments) {
-        List<WorkspaceDTO> workspaceDTOS = getAllWorkspaces();
+        List<WorkspaceDTO> workspaceDTOS = getAllWorkspaces("coder");
         return mapEnvironmentStatus(environments, workspaceDTOS);
     }
 
-    private List<WorkspaceDTO> getAllWorkspaces() {
-        URI uri = baseUrl.resolve("workspaces");
-        return coderApiClient.getAllWorkspaces(uri)
+    @Override
+    public Environment.Status getStatus(Environment environment) {
+        return getStatus(List.of(environment))
+                .entrySet()
+                .stream()
+                .findFirst()
+                .map(Map.Entry::getValue)
+                .orElseThrow(() -> new NoSuchElementException("environment " + environment.getName() + " is unfounded"));
+    }
+
+    private List<WorkspaceDTO> getAllWorkspaces(String workspaceName) {
+        return coderApiClient.getAllWorkspaces(workspaceName)
+                .map(WorkspacesDTO::getWorkspaceDTOS)
+                .orElse(Collections.emptyList());
+    }
+
+    private List<WorkspaceDTO> getAllWorkspaces(String workspaceName, String token) {
+        return coderApiClient.getAllWorkspaces(workspaceName, token)
                 .map(WorkspacesDTO::getWorkspaceDTOS)
                 .orElse(Collections.emptyList());
     }
@@ -117,38 +131,57 @@ public class CoderPlatformImpl implements PlatformImpl {
         return Environment.Status.fromValueOrUnknown(statusValue);
     }
 
-    public String getVersions() {
-        String current = getCoderCurrentVersion().orElse("Coder (version inconnue)");
-        String latest = getCoderLastestVersion().orElse("");
-        return current + "-" + latest;
+    @Override
+    public String getVersions(String workspaceName) {
+        String current = getCoderCurrentVersion(workspaceName).orElse("Coder (version inconnue)");
+        String latest = getCoderLastestVersion(workspaceName).orElse("");
+        return current + latest;
     }
 
     @Override
-    public Environment finishEnvironment(Environment environment) {
-
-        /*
-            - Récupération des templates présents dans l’environnement créé (exemple : java-8) : depuis la base ou depuis coder
-    - Récupération des emails, nom et mdp pour le formateur depuis la base
-    - Créer le user formateur dans l’environnement créé
-    - Mettre les droits « owner » à cet user
-    - Parcours des mails des stagiaires - pour chaque mail
-        - Création de l’utilisateur stagiaire dans l’environnement créé
-        - Création du workspace stagiaire
-         */
-
-        return environment;
+    public Environment completeEnvironmentCreation(Environment environment) {
+        return coderWorkspaceCompletionActions.completeWorkspace(environment);
     }
 
-    private Optional<String> getCoderCurrentVersion() {
-        URI uri = baseUrl.resolve("buildinfo");
-        return coderApiClient.getBuildInfo(uri)
+    @Override
+    public List<TraineeEnvironment> getTraineesEnvironments(Environment environment) {
+
+        Set<Environment.Status> excludedStatuses = EnumSet.of(Environment.Status.UNKNOWN, Environment.Status.UNFOUND);
+
+        List<WorkspaceDTO> workspaceDTOs =
+                excludedStatuses.contains(environment.getStatus())
+                        ? List.of()
+                        : getAllWorkspaces(environment.getName(), environment.getPlatformParams().get("environmentToken"));
+
+        return workspaceDTOs.stream()
+                .map(ws -> new TraineeEnvironment(
+                        ws.getName(),
+                        resolveStatus(ws),
+                        ws.getOwnerName(),
+                        getTraineeEnvironmentUrl(environment.getName(), ws.getOwnerName(), ws.getName())
+                ))
+                .toList();
+    }
+
+    private URL getTraineeEnvironmentUrl(String environmentName, String ownerName, String templateName) {
+        try {
+            return new URI(CoderUrlBuilder.resolveBaseUrl(baseUrlVM, environmentName))
+                    .resolve("@" + ownerName + "/")
+                    .resolve(templateName)
+                    .toURL();
+        } catch (URISyntaxException | MalformedURLException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    private Optional<String> getCoderCurrentVersion(String workspaceName) {
+        return coderApiClient.getBuildInfo(workspaceName)
                 .map(BuildInfoResponseDTO::getVersion)
                 .map(version -> "Coder " + version);
     }
 
-    private Optional<String> getCoderLastestVersion() {
-        URI uri = baseUrl.resolve("updatecheck");
-        Optional<UpdateCheckResponseDTO> updateCheckResponseDTO = coderApiClient.getUpdateCheck(uri);
+    private Optional<String> getCoderLastestVersion(String workspaceName) {
+        Optional<UpdateCheckResponseDTO> updateCheckResponseDTO = coderApiClient.getUpdateCheck(workspaceName);
 
         return updateCheckResponseDTO.flatMap(dto -> {
             if (dto.isCurrent()) {

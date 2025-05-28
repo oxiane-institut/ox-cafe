@@ -6,11 +6,12 @@ import { LoadState } from '../../models/load-state.model';
 import { LoadStatus } from '../../models/load-status.enum';
 import { EnvironmentService } from '../../services/environment.service';
 import { EnvironmentDetailsComponent } from './environment-details.component';
+import { LoadingDisplayComponent } from "../loading-display/loading-display.component";
 
 @Component({
   selector: 'oxi-environment-details-container',
   standalone: true,
-  imports: [EnvironmentDetailsComponent, AsyncPipe],
+  imports: [EnvironmentDetailsComponent, AsyncPipe, LoadingDisplayComponent],
   templateUrl: './environment-details-container.component.html',
   styleUrl: './environment-details-container.component.css',
 })

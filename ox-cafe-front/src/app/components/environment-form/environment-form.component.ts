@@ -139,7 +139,7 @@ export class EnvironmentFormComponent implements OnInit {
   togglePasswordVisibility() {
     this.passwordVisible = !this.passwordVisible;
     const passwordField = document.getElementById(
-      'password',
+      'trainerPassword',
     ) as HTMLInputElement;
     passwordField.type = this.passwordVisible ? 'text' : 'password';
   }

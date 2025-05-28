@@ -1,4 +1,4 @@
-package com.oxiane.oxcafe.dto.coder.responses.workspace;
+package com.oxiane.oxcafe.dto.coder.elements;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 

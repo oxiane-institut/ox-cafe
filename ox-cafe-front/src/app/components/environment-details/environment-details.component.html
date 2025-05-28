@@ -1,11 +1,30 @@
 @if (environment(); as env) {
-  <h1 class="text-center oxiane-blue">ENVIRONNEMENT "{{ env.name }}"</h1>
+  <div class="header-container">
+    <h1 class="title oxiane-blue" (click)="showHideDto()">
+      ENVIRONNEMENT "{{ env.name }}"
+    </h1>
+    <button
+      class="btn square-btn"
+      title="Créer VM dans env."
+      (click)="finishEnvironment(env.id)"
+    >
+      X
+    </button>
+  </div>
+  @if (showDto()) {
+    <pre>{{ env | json }}</pre>
+  }
   <div class="card bg-light">
     <div class="card-body">
       <div class="row">
         <div class="col-md-6">
           <p>
-            <strong>Url vers Coder : <a href="">Coder</a></strong>
+            <strong
+              >Url vers Coder :
+              <a [href]="env.platformParams['environmentUrl']" target="_blank"
+                >Coder</a
+              ></strong
+            >
           </p>
           <p>
             <strong>Date de début :</strong>
@@ -32,7 +51,10 @@
             <strong>Mot de passe du formateur :</strong>
             {{ env.trainerPassword }}
           </p>
-          <p><strong>Etat :</strong></p>
+          <p class="state-line">
+            <strong>État : </strong>
+            <oxi-state-display [state]="env.status"></oxi-state-display>
+          </p>
         </div>
       </div>
     </div>
@@ -46,6 +68,7 @@
         <table class="table table-striped w-100">
           <thead class="oxiane-header">
             <tr>
+              <th class="oxiane-blue" scope="col">Nom</th>
               <th class="oxiane-blue" scope="col">Email</th>
               <th class="oxiane-blue" scope="col">Mot de passe</th>
               <th class="oxiane-blue" scope="col">Url VM</th>
@@ -55,11 +78,29 @@
           </thead>
           <tbody>
             @for (trainee of env.trainees; track trainee) {
-              <tr>
-                <td>{{ trainee }}</td>
-                <td>mdp</td>
-                <td>url</td>
-                <td>statut</td>
+              <tr class="align-middle">
+                <td>{{ trainee.name }}</td>
+                <td>{{ trainee.email }}</td>
+                <td>{{ trainee.password }}</td>
+                <td>
+                  @if (trainee.traineeEnvironment) {
+                    <button
+                      (click)="
+                        goToVM(trainee.traineeEnvironment.traineeEnvironmentURL)
+                      "
+                      class="btn btn-outline-secondary rounded-circle"
+                    >
+                      <i class="bi bi-hdd-network"></i>
+                    </button>
+                  }
+                </td>
+                <td>
+                  @if (trainee.traineeEnvironment) {
+                    <oxi-state-display
+                      [state]="trainee.traineeEnvironment.status"
+                    ></oxi-state-display>
+                  }
+                </td>
                 <td>action</td>
               </tr>
             }
