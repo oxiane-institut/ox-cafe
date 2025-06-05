@@ -11,6 +11,7 @@ export enum WorkspaceStatus {
   Deleted = 'DELETED',
   Unfound = 'UNFOUND',
   Error = 'ERROR',
+  Completing = 'COMPLETING',
 }
 
 const WORKSPACE_STATUS_TRANSLATIONS: Record<WorkspaceStatus, string> = {
@@ -26,6 +27,7 @@ const WORKSPACE_STATUS_TRANSLATIONS: Record<WorkspaceStatus, string> = {
   [WorkspaceStatus.Deleted]: 'Supprimé',
   [WorkspaceStatus.Unfound]: 'Absent',
   [WorkspaceStatus.Error]: 'Erreur',
+  [WorkspaceStatus.Completing]: 'En cours de finalisation',
 };
 
 export function translateWorkspaceStatus(status?: string): string {

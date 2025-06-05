@@ -6,10 +6,6 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 
 public class EnvironmentCommonDTO {
-    @NotNull(message = "Requester email is required")
-    @Email(message = "Requester email must be valid")
-    private String requesterEmail;
-
     @NotNull(message = "Trainer name is required")
     @Size(min = 1, message = "Trainer name cannot be empty")
     private String trainerName;
@@ -18,9 +14,6 @@ public class EnvironmentCommonDTO {
     @Email(message = "Trainer email must be valid")
     private String trainerEmail;
 
-    @NotNull(message = "Trainer password is required")
-    @Size(min = 1, message = "Trainer password cannot be empty")
-    private String trainerPassword;
 
     @NotNull(message = "Start date is required")
     @Size(min = 1, message = "Start date  cannot be empty")
@@ -55,28 +48,12 @@ public class EnvironmentCommonDTO {
         this.trainerName = trainerName;
     }
 
-    public String getRequesterEmail() {
-        return requesterEmail;
-    }
-
-    public void setRequesterEmail(String requesterEmail) {
-        this.requesterEmail = requesterEmail;
-    }
-
     public String getTrainerEmail() {
         return trainerEmail;
     }
 
     public void setTrainerEmail(String trainerEmail) {
         this.trainerEmail = trainerEmail;
-    }
-
-    public String getTrainerPassword() {
-        return trainerPassword;
-    }
-
-    public void setTrainerPassword(String trainerPassword) {
-        this.trainerPassword = trainerPassword;
     }
 
     public String getStartdate() {
@@ -126,5 +103,5 @@ public class EnvironmentCommonDTO {
     public void setName(String name) {
         this.name = name;
     }
-    
+
 }

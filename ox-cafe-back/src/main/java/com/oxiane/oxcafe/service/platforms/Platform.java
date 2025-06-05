@@ -32,11 +32,11 @@ public class Platform {
         return platformImpl.getVersions(environmentName);
     }
 
-    public void completeEnvironmentCreation(Environment environment) {
-        platformImpl.completeEnvironmentCreation(environment);
+    public Environment completeEnvironment(Environment environment) {
+        return platformImpl.completeEnvironment(environment);
     }
 
-    public List<TraineeEnvironment> getTraineesEnvironmentsStatus(Environment environment) {
+    public List<TraineeEnvironment> getTraineesEnvironments(Environment environment) {
         return platformImpl.getTraineesEnvironments(environment);
     }
 }

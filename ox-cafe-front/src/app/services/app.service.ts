@@ -11,6 +11,8 @@ export class AppService {
   constructor(private http: HttpClient) {}
 
   getVersion(): Observable<string> {
-    return this.http.get(`${this.apiUrl}/version`, { responseType: 'text' });
+    return this.http.get(`${this.apiUrl}/public/versions`, {
+      responseType: 'text',
+    });
   }
 }

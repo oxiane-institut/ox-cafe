@@ -24,10 +24,8 @@ public class EnvironmentPayload extends EnvironmentCommonDTO {
 
     public String toString() {
         return "EnvironmentPayload{" +
-                "requesterEmail='" + getRequesterEmail() + '\'' +
                 ", trainerName='" + getTrainerName() + '\'' +
                 ", trainerEmail='" + getTrainerEmail() + '\'' +
-                ", trainerPassword='" + getTrainerPassword() + '\'' +
                 ", startdate='" + getStartdate() + '\'' +
                 ", starttime='" + getStarttime() + '\'' +
                 ", duration=" + getDuration() +

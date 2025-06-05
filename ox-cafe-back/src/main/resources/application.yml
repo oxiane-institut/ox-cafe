@@ -2,7 +2,7 @@ app.version: @project.version@
 app.name: OX Cafe
 spring:
   profiles:
-    active: prod # dev prod
+    active: coder # coder fake
   datasource:
     url: jdbc:postgresql://localhost:5432/ox-cafe-db
     driver-class-name: org.postgresql.Driver
@@ -11,7 +11,7 @@ spring:
   jpa:
     hibernate:
       ddl-auto: update
-    show-sql: true
+    show-sql: false
     properties:
       hibernate:
         format_sql: true
@@ -27,12 +27,11 @@ spring:
 frontend:
   origin: http://x.x.x.x
 admincoder:
-  baseurl: https://{0}.fmt.oxiane-institut.com/api/v2/
-  baseurlvm: https://{0}.fmt.oxiane-institut.com/
-  #  https://coder.fmt.oxiane-institut.com/ https://jsonplaceholder.typicode.com
+  coderapibaseurl: https://{0}.fmt.oxiane-institut.com/api/v2/
+  coderbaseurl: https://{0}.fmt.oxiane-institut.com/
   baseorganisation: coder
-  currenttrainerhandle: "flanic"
-  currentusertoken: qa2X4inlq3-xz9FWU7JRbGyhuq7hX0Ea3 # flanic 05.05.2025 - 30 jours
+  # currenttrainerhandle: "flanic"
+  # currentusertoken: qa2X4inlq3-xz9FWU7JRbGyhuq7hX0Ea3 # flanic 05.05.2025 - 30 jours
   templateid: 36b0699b-b7ff-4a33-9c1c-e20612379e96 # cf CoderChildv3, Coder-Child-Generic-v3
 
 

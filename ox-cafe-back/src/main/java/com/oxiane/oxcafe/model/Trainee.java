@@ -24,7 +24,7 @@ public class Trainee implements User {
     }
 
     public String getUsername() {
-        return email.substring(0, email.indexOf('@'));
+        return EmailUtils.convertToUserName(email);
     }
 
     public String getName() {

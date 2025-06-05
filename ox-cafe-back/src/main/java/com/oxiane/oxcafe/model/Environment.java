@@ -1,10 +1,14 @@
 package com.oxiane.oxcafe.model;
 
+import com.oxiane.oxcafe.utils.EmailUtils;
 import jakarta.persistence.*;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
-import java.util.*;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
@@ -16,6 +20,7 @@ public class Environment {
     private Long id;
     private String requesterEmail;
     private String requesterPassword;
+    private String requesterUsername;
     private String trainerName;
     private String trainerEmail;
     private String trainerPassword;
@@ -25,24 +30,44 @@ public class Environment {
     private String durationUnit;
     private String name;
     private String type;
+    @Column(name = "is_completed", nullable = false)
+    private Boolean isCompleted;
     @Transient
     private Status status;
     @ElementCollection
     @CollectionTable(name = "environment_trainees", joinColumns = @JoinColumn(name = "environment_id"))
     private List<Trainee> trainees;
 
-    @ElementCollection
-    @CollectionTable(name = "platform_params", joinColumns = @JoinColumn(name = "environment_id"))
-    @MapKeyColumn(name = "param_key")
-    @Column(name = "param_value")
-    private Map<String, String> platformParams = new HashMap<>();
-
-    public Map<String, String> getPlatformParams() {
-        return platformParams;
+    public String getRequesterUsername() {
+        return requesterUsername;
     }
 
-    public void setPlatformParams(Map<String, String> platformParams) {
-        this.platformParams = platformParams;
+    public void setRequesterUsername(String requesterUsername) {
+        this.requesterUsername = requesterUsername;
+    }
+
+    public Boolean getCompleted() {
+        return isCompleted;
+    }
+
+    @PrePersist
+    @PreUpdate
+    public void ensureIsCompletedIsNotNull() {
+        if (isCompleted == null) {
+            isCompleted = false;
+        }
+    }
+
+    public boolean isCompleted() {
+        return isCompleted;
+    }
+
+    public void setCompleted(Boolean completed) {
+        isCompleted = completed;
+    }
+
+    public boolean needToBeCompleted() {
+        return status == Status.RUNNING && !isCompleted();
     }
 
     public Long getId() {
@@ -182,7 +207,6 @@ public class Environment {
                 ", type='" + type + '\'' +
                 ", name='" + name + '\'' +
                 ", trainees=" + trainees +
-                ", platformParams" + platformParams +
                 '}';
     }
 
@@ -190,7 +214,7 @@ public class Environment {
     /**** AJOUT ***/
     public Trainer getTrainer() {
         String email = getTrainerEmail();
-        String userName = email.substring(0, email.indexOf('@'));
+        String userName = EmailUtils.convertToUserName(email);
 
         return new Trainer.Builder().username(userName)
                 .name(getTrainerName())
@@ -211,7 +235,8 @@ public class Environment {
         DELETING("deleting"),
         DELETED("deleted"),
         UNKNOWN("unknown"),
-        UNFOUND("unfound");
+        UNFOUND("unfound"),
+        COMPLETING("completing");
 
         private final String value;
 

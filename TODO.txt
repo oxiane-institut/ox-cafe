@@ -3,6 +3,9 @@ Les autres jias sont accessibles à https://clever-age.atlassian.net/jira/softwa
 
 1/ Récupération du token de l'environnement créé :
 
+    Jira https://clever-age.atlassian.net/browse/OXI-100
+    Branch git : OXI-100
+
     CONTEXTE 
         un environnement, initié par un initiateur, a été créé par Codeur
         cet environnement n'a pas de token associé

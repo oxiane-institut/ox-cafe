@@ -1,0 +1,76 @@
+package com.oxiane.oxcafe.utils;
+
+import com.oxiane.oxcafe.dto.coder.elements.UserDTO;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.Test;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
+import org.springframework.security.core.context.SecurityContextHolder;
+
+import java.util.List;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+class SecurityUtilsTest {
+
+    @AfterEach
+    void clearContext() {
+        SecurityContextHolder.clearContext();
+    }
+
+    private void mockAuthentication(UserDTO user, String token, List<String> roles) {
+        var authorities = roles.stream().map(r -> new SimpleGrantedAuthority("ROLE_" + r.toUpperCase())).toList();
+        var auth = new UsernamePasswordAuthenticationToken(user, token, authorities);
+        SecurityContextHolder.getContext().setAuthentication(auth);
+    }
+
+    @Test
+    void shouldReturnCurrentUserEmailAndUsername() {
+        UserDTO user = new UserDTO();
+        user.setUsername("john.doe");
+        user.setEmail("john.doe@example.com");
+
+        mockAuthentication(user, "myToken", List.of("USER"));
+
+        assertEquals("john.doe@example.com", SecurityUtils.getCurrentUserEmail());
+        assertEquals("john.doe", SecurityUtils.getCurrentUsername());
+    }
+
+    @Test
+    void shouldThrowExceptionWhenNoAuthenticatedUser() {
+        SecurityContextHolder.clearContext();
+
+        IllegalStateException ex = assertThrows(IllegalStateException.class, SecurityUtils::getCurrentUsername);
+        assertEquals("Aucun utilisateur authentifié", ex.getMessage());
+    }
+
+    @Test
+    void shouldReturnCurrentUserToken() {
+        UserDTO user = new UserDTO();
+        user.setUsername("tokenuser");
+        user.setEmail("tokenuser@example.com");
+
+        mockAuthentication(user, "abc123token", List.of());
+
+        assertEquals("abc123token", SecurityUtils.getCurrentUserToken());
+    }
+
+    @Test
+    void shouldReturnTrueWhenUserHasRole() {
+        UserDTO user = new UserDTO();
+        user.setUsername("admin");
+        user.setEmail("admin@example.com");
+
+        mockAuthentication(user, "irrelevant", List.of("ADMIN", "USER"));
+
+        assertTrue(SecurityUtils.hasRole("ADMIN"));
+        assertTrue(SecurityUtils.hasRole("user")); // casse-insensible
+        assertFalse(SecurityUtils.hasRole("DEV"));
+    }
+
+    @Test
+    void shouldReturnNullTokenWhenAuthenticationIsNull() {
+        SecurityContextHolder.clearContext();
+        assertNull(SecurityUtils.getCurrentUserToken());
+    }
+}

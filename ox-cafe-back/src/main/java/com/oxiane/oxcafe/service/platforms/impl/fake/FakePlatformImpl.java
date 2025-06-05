@@ -13,7 +13,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
-@Profile("dev")
+@Profile("fake")
 @Component
 public class FakePlatformImpl implements PlatformImpl {
     @Override
@@ -37,7 +37,7 @@ public class FakePlatformImpl implements PlatformImpl {
     }
 
     @Override
-    public Environment completeEnvironmentCreation(Environment environment) {
+    public Environment completeEnvironment(Environment environment) {
         return environment;
     }
 

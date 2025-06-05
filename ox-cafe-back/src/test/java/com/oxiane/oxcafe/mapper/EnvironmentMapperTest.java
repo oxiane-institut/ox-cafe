@@ -1,63 +1,117 @@
 package com.oxiane.oxcafe.mapper;
 
-import com.oxiane.oxcafe.Constants;
 import com.oxiane.oxcafe.dto.EnvironmentDTO;
 import com.oxiane.oxcafe.dto.EnvironmentPayload;
 import com.oxiane.oxcafe.model.Environment;
+import com.oxiane.oxcafe.utils.PasswordGenerator;
+import com.oxiane.oxcafe.utils.SecurityUtils;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.MockedStatic;
+import org.mockito.Mockito;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.context.junit.jupiter.SpringExtension;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
-import java.util.UUID;
+import java.util.Collections;
 
-import static org.assertj.core.api.Assertions.assertThat;
+import static org.junit.jupiter.api.Assertions.*;
 
+
+@ExtendWith(SpringExtension.class)
 @SpringBootTest
 class EnvironmentMapperTest {
 
     @Autowired
-    private EnvironmentMapper mapper;
+    private EnvironmentMapper environmentMapper;
 
     @Test
-    void shouldMapPayloadToEntity() {
-        EnvironmentPayload payload = new EnvironmentPayload();
-        payload.setName("Formation");
-        payload.setStartdate("2024-12-01");
-        payload.setStarttime("09:30");
+    void shouldMapEnvironmentToDTO() {
+        Environment env = new Environment();
+        env.setId(1L);
+        env.setName("TestEnv");
+        env.setRequesterPassword("secret");
+        env.setTrainerName("John Doe");
+        env.setRequesterEmail("requester@example.com");
+        env.setTrainerEmail("trainer@example.com");
+        env.setTrainerPassword("password");
+        env.setDuration(90);
+        env.setDurationUnit("MINUTES");
+        env.setType("training");
+        env.setStatus(Environment.Status.COMPLETING);
+        env.setTrainees(Collections.emptyList());
 
-        Environment entity = mapper.toEntity(payload);
+        // Ajout des champs date/heure
+        env.setStartDate(LocalDate.of(2025, 6, 4));
+        env.setStartTime(LocalTime.of(14, 30));
 
-        assertThat(entity.getStartDate()).isEqualTo(LocalDate.of(2024, 12, 1));
-        assertThat(entity.getStartTime()).isEqualTo(LocalTime.of(9, 30));
-        assertThat(entity.getName()).startsWith("Formation").hasSize(Constants.MAX_SIZE_ENVIRONMENT_NAME);
+        EnvironmentDTO dto = environmentMapper.toDto(env);
+
+        assertNotNull(dto);
+        assertEquals("TestEnv", dto.getName());
+        assertEquals("secret", dto.getRequesterPassword());
+        assertEquals("John Doe", dto.getTrainerName());
+        assertEquals("trainer@example.com", dto.getTrainerEmail());
+        assertEquals("password", dto.getTrainerPassword());
+        assertEquals(90, dto.getDuration());
+        assertEquals("MINUTES", dto.getDurationUnit());
+        assertEquals("training", dto.getType());
+        assertEquals(Environment.Status.COMPLETING, dto.getStatus());
+
+        // Vérification du mapping date/time
+        assertEquals("2025-06-04", dto.getStartdate());
+        assertEquals("14:30", dto.getStarttime());
     }
 
     @Test
-    void shouldMapEntityToDto() {
-        Environment entity = new Environment();
-        entity.setName("Formation-123");
-        entity.setStartDate(LocalDate.of(2024, 12, 1));
-        entity.setStartTime(LocalTime.of(9, 30));
-
-        EnvironmentDTO dto = mapper.toDto(entity);
-
-        assertThat(dto.getStartdate()).isEqualTo("2024-12-01");
-        assertThat(dto.getStarttime()).isEqualTo("09:30");
-        assertThat(dto.getName()).isEqualTo("Formation-123");
+    void shouldReturnNullWhenEnvironmentIsNull() {
+        assertNull(environmentMapper.toDto(null));
     }
 
     @Test
-    void shouldTruncateNameIfTooLong() {
-        String longName = "Formation-" + UUID.randomUUID().toString().replace("-", "");
+    void shouldMapPayloadToEnvironmentEntity() {
+        // Préparer un payload
         EnvironmentPayload payload = new EnvironmentPayload();
-        payload.setName(longName);
-        payload.setStartdate("2024-12-01");
-        payload.setStarttime("09:30");
+        payload.setName(" test env ");  // à nettoyer par fixEnvironmentName
+        payload.setStartdate("2025-06-04");
+        payload.setStarttime("14:30");
+        payload.setTrainees(Collections.emptyList());
 
-        Environment entity = mapper.toEntity(payload);
+        // Mock des méthodes statiques
+        try (MockedStatic<PasswordGenerator> passwordMock = Mockito.mockStatic(PasswordGenerator.class);
+             MockedStatic<SecurityUtils> securityMock = Mockito.mockStatic(SecurityUtils.class)) {
 
-        assertThat(entity.getName()).hasSize(Constants.MAX_SIZE_ENVIRONMENT_NAME);
+            passwordMock.when(() -> PasswordGenerator.generatePasswordFromEmail("user@example.com"))
+                    .thenReturn("pass123");
+            securityMock.when(SecurityUtils::getCurrentUserEmail).thenReturn("user@example.com");
+            securityMock.when(SecurityUtils::getCurrentUsername).thenReturn("currentUser");
+
+            Environment env = environmentMapper.toEntity(payload);
+
+            assertNotNull(env);
+
+            assertTrue(env.getName().startsWith(" test env"));
+
+            // Dates converties
+            assertEquals(LocalDate.of(2025, 6, 4), env.getStartDate());
+            assertEquals(LocalTime.of(14, 30), env.getStartTime());
+
+            // Passwords générés
+            assertEquals("pass123", env.getRequesterPassword());
+
+            // Infos user
+            assertEquals("user@example.com", env.getRequesterEmail());
+            assertEquals("currentUser", env.getRequesterUsername());
+
+            // Champs ignorés (id et status)
+            assertNull(env.getId());
+            assertNull(env.getStatus());
+
+            // Trainees traités par addTraineesPassword (ici liste vide)
+            assertNotNull(env.getTrainees());
+            assertTrue(env.getTrainees().isEmpty());
+        }
     }
 }

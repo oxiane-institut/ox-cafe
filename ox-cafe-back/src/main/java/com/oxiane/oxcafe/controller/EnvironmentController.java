@@ -8,7 +8,8 @@ import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
-import org.springframework.beans.factory.annotation.Autowired;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.BindingResult;
@@ -22,8 +23,13 @@ import java.util.List;
 @Tag(name = "Environments", description = "Endpoints to manage environments")
 public class EnvironmentController {
 
-    @Autowired
-    private EnvironmentService environmentService;
+    private static final Logger logger = LoggerFactory.getLogger(EnvironmentController.class);
+
+    private final EnvironmentService environmentService;
+
+    public EnvironmentController(EnvironmentService environmentService) {
+        this.environmentService = environmentService;
+    }
 
     @PostMapping
     @Operation(
@@ -75,17 +81,4 @@ public class EnvironmentController {
                 .orElseGet(() -> ResponseEntity.noContent().build());
     }
 
-    @Operation(
-            summary = "Complete the creation of an environment",
-            description = "Marks the environment creation as completed given its ID"
-    )
-    @ApiResponses(value = {
-            @ApiResponse(responseCode = "204", description = "Environment creation completed successfully"),
-            @ApiResponse(responseCode = "404", description = "Environment not found")
-    })
-    @PostMapping("/{id}/complete")
-    public ResponseEntity<Void> completeEnvironment(@PathVariable Long id) {
-        environmentService.completeEnvironmentCreation(id);
-        return ResponseEntity.noContent().build();
-    }
 }
