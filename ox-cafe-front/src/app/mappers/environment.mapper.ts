@@ -10,6 +10,7 @@ export function mapDtoToEnvironment(dto: EnvironmentDTO): Environment {
   return {
     id: dto.id,
     requesterEmail: dto.requesterEmail,
+    requesterPassword: dto.requesterPassword,
     trainerEmail: dto.trainerEmail,
     trainerPassword: dto.trainerPassword,
     startDateTime: startDate,
@@ -35,6 +36,7 @@ export function mapEnvironmentToDto(env: Environment): EnvironmentDTO {
   return {
     id: env.id,
     requesterEmail: env.requesterEmail,
+    requesterPassword: env.requesterPassword,
     trainerEmail: env.trainerEmail,
     trainerPassword: env.trainerPassword,
     startdate: date,

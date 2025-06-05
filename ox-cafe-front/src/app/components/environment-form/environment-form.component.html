@@ -15,26 +15,6 @@
   <form [formGroup]="form" (ngSubmit)="submit()">
     <div class="row g-2 mb-3">
       <div class="col-2">
-        <label for="requesterEmail" class="form-label"
-          >Email du demandeur</label
-        >
-      </div>
-      <div class="col-10">
-        <input
-          id="requesterEmail"
-          class="form-control"
-          type="text"
-          formControlName="requesterEmail"
-          [ngClass]="{
-            'is-invalid':
-              form.get('requesterEmail')?.invalid &&
-              form.get('requesterEmail')?.touched,
-          }"
-        />
-      </div>
-    </div>
-    <div class="row g-2 mb-3">
-      <div class="col-2">
         <label for="trainerName" class="form-label"
           >Prénom / nom du formateur</label
         >
@@ -69,39 +49,6 @@
               form.get('trainerEmail')?.touched,
           }"
         />
-      </div>
-    </div>
-    <div class="row g-2 mb-3">
-      <div class="col-2">
-        <label for="password" class="form-label"
-          >Mot de passe du formateur</label
-        >
-      </div>
-      <div class="col-10">
-        <div class="input-group">
-          <input
-            id="trainerPassword"
-            class="form-control"
-            type="password"
-            formControlName="trainerPassword"
-            [ngClass]="{
-              'is-invalid':
-                form.get('trainerPassword')?.invalid &&
-                form.get('trainerPassword')?.touched,
-            }"
-          />
-          <button
-            class="btn btn-outline-secondary"
-            type="button"
-            (click)="togglePasswordVisibility()"
-            [attr.aria-pressed]="passwordVisible ? 'true' : 'false'"
-          >
-            <i
-              class="bi"
-              [ngClass]="passwordVisible ? 'bi-eye-slash' : 'bi-eye'"
-            ></i>
-          </button>
-        </div>
       </div>
     </div>
     <div class="row g-2 mb-3">

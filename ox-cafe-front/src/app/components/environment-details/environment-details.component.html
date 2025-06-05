@@ -3,13 +3,13 @@
     <h1 class="title oxiane-blue" (click)="showHideDto()">
       ENVIRONNEMENT "{{ env.name }}"
     </h1>
-    <button
+    <!-- <button
       class="btn square-btn"
       title="Créer VM dans env."
       (click)="finishEnvironment(env.id)"
     >
       X
-    </button>
+    </button> -->
   </div>
   @if (showDto()) {
     <pre>{{ env | json }}</pre>
@@ -17,15 +17,7 @@
   <div class="card bg-light">
     <div class="card-body">
       <div class="row">
-        <div class="col-md-6">
-          <p>
-            <strong
-              >Url vers Coder :
-              <a [href]="env.platformParams['environmentUrl']" target="_blank"
-                >Coder</a
-              ></strong
-            >
-          </p>
+        <div class="col-md-4">
           <p>
             <strong>Date de début :</strong>
             {{ env.startDateTime | date: "fullDate" : undefined : "fr-FR" }}
@@ -41,7 +33,7 @@
           </p>
         </div>
 
-        <div class="col-md-6">
+        <div class="col-md-4">
           <p>
             <strong>Nom du formateur :</strong>
             {{ env.trainerName }}
@@ -50,6 +42,25 @@
           <p>
             <strong>Mot de passe du formateur :</strong>
             {{ env.trainerPassword }}
+          </p>
+        </div>
+
+        <div class="col-md-4">
+          <p>
+            <strong
+              >Url plateforme :
+              <a [href]="env.platformParams['environmentUrl']" target="_blank"
+                >Plateforme</a
+              ></strong
+            >
+          </p>
+          <p class="state-line">
+            <strong>Email de l'initiateur : </strong>
+            {{ env.requesterEmail }}
+          </p>
+          <p class="state-line">
+            <strong>Mot de passe de l'initiateur : </strong>
+            {{ env.requesterPassword }}
           </p>
           <p class="state-line">
             <strong>État : </strong>

@@ -77,13 +77,8 @@ export class EnvironmentFormComponent implements OnInit {
     );
 
     this.form = this.fb.nonNullable.group({
-      requesterEmail: ['', [Validators.required, stricterEmailValidator()]],
       trainerName: ['', [Validators.required, notOnlyWhitespaceValidator()]],
       trainerEmail: ['', [Validators.required, stricterEmailValidator()]],
-      trainerPassword: [
-        '',
-        [Validators.required, notOnlyWhitespaceValidator()],
-      ],
       startdate: [
         this.defaultFormattedToday,
         [Validators.required, minDateValidator()],
@@ -134,14 +129,6 @@ export class EnvironmentFormComponent implements OnInit {
     const tomorrow = new Date();
     tomorrow.setDate(tomorrow.getDate() + 1);
     this.form.get('startdate')?.setValue(convertDateToString(tomorrow));
-  }
-
-  togglePasswordVisibility() {
-    this.passwordVisible = !this.passwordVisible;
-    const passwordField = document.getElementById(
-      'trainerPassword',
-    ) as HTMLInputElement;
-    passwordField.type = this.passwordVisible ? 'text' : 'password';
   }
 
   private formToPayload(): EnvironmentPayload {

@@ -4,6 +4,7 @@ import { DashboardComponent } from './components/dashboard/dashboard.component';
 import { EnvironmentFormComponent } from './components/environment-form/environment-form.component';
 import { EnvironmentListComponent } from './components/environment-list/environment-list.component';
 import { EnvironmentDetailsContainerComponent } from './components/environment-details/environment-details-container.component';
+import { AuthGuard } from './auth.guard';
 
 export const routes: Routes = [
   { path: '', redirectTo: 'login', pathMatch: 'full' },
@@ -15,14 +16,17 @@ export const routes: Routes = [
       {
         path: '',
         component: EnvironmentListComponent,
+        canActivate: [AuthGuard],
       },
       {
         path: 'new',
         component: EnvironmentFormComponent,
+        canActivate: [AuthGuard],
       },
       {
         path: ':id',
         component: EnvironmentDetailsContainerComponent,
+        canActivate: [AuthGuard],
       },
     ],
   },

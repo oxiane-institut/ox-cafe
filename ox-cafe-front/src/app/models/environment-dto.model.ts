@@ -4,6 +4,7 @@ export interface EnvironmentDTO {
   id: number;
   trainerName: string;
   requesterEmail: string;
+  requesterPassword: string;
   trainerEmail: string;
   trainerPassword: string;
   startdate: string;

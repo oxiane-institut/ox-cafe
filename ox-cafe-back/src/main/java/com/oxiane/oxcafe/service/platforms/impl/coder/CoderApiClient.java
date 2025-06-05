@@ -3,6 +3,7 @@ package com.oxiane.oxcafe.service.platforms.impl.coder;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.oxiane.oxcafe.dto.coder.CreateUserRequestWithOrgsDTO;
 import com.oxiane.oxcafe.dto.coder.CreateWorkspaceRequestDTO;
+import com.oxiane.oxcafe.dto.coder.elements.RolesDTO;
 import com.oxiane.oxcafe.dto.coder.elements.TemplateDTO;
 import com.oxiane.oxcafe.dto.coder.elements.UpdateRolesDTO;
 import com.oxiane.oxcafe.dto.coder.elements.UserDTO;
@@ -10,8 +11,11 @@ import com.oxiane.oxcafe.dto.coder.responses.BuildInfoResponseDTO;
 import com.oxiane.oxcafe.dto.coder.responses.UpdateCheckResponseDTO;
 import com.oxiane.oxcafe.dto.coder.responses.WorkspaceDTO;
 import com.oxiane.oxcafe.dto.coder.responses.WorkspacesDTO;
+import com.oxiane.oxcafe.dto.coder.security.AuthRequestDTO;
+import com.oxiane.oxcafe.dto.coder.security.CoderAuthResponseDTO;
 import com.oxiane.oxcafe.exception.ApiException;
 import com.oxiane.oxcafe.service.ErrorResponse;
+import com.oxiane.oxcafe.utils.UrlBuilder;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
@@ -31,10 +35,8 @@ public class CoderApiClient {
 
     private static final Logger logger = LoggerFactory.getLogger(CoderApiClient.class);
     private final RestClient restClient;
-    @Value("${admincoder.currentusertoken}")
-    private String currentUserToken;
-    @Value("${admincoder.baseurl}")
-    private String baseUrl;
+    @Value("${admincoder.coderapibaseurl}")
+    private String coderApiBaseUrl;
     @Value("${admincoder.baseorganisation}")
     private String baseOrganisation;
 
@@ -55,13 +57,9 @@ public class CoderApiClient {
         }
     }
 
-    public WorkspaceDTO createWorkspace(CreateWorkspaceRequestDTO dto, String parentWorkspaceName, String currentTrainerHandle) {
-        return createWorkspace(dto, parentWorkspaceName, currentTrainerHandle, currentUserToken);
-    }
-
     public WorkspaceDTO createWorkspace(CreateWorkspaceRequestDTO dto, String parentWorkspaceName, String currentTrainerHandle, String token) {
         try {
-            URI uri = new URI(CoderUrlBuilder.resolveBaseUrl(baseUrl, parentWorkspaceName))
+            URI uri = new URI(UrlBuilder.resolveBaseUrl(coderApiBaseUrl, parentWorkspaceName))
                     .resolve("organizations/")
                     .resolve(baseOrganisation + "/")
                     .resolve("members/")
@@ -80,13 +78,9 @@ public class CoderApiClient {
         }
     }
 
-    public Optional<WorkspacesDTO> getAllWorkspaces(String parentWorkspaceName) {
-        return getAllWorkspaces(parentWorkspaceName, currentUserToken);
-    }
-
     public Optional<WorkspacesDTO> getAllWorkspaces(String parentWorkspaceName, String token) {
         try {
-            URI uri = new URI(CoderUrlBuilder.resolveBaseUrl(baseUrl, parentWorkspaceName))
+            URI uri = new URI(UrlBuilder.resolveBaseUrl(coderApiBaseUrl, parentWorkspaceName))
                     .resolve("workspaces");
             return Optional.ofNullable(restClient.get()
                     .uri(uri)
@@ -105,7 +99,7 @@ public class CoderApiClient {
 
     public Optional<BuildInfoResponseDTO> getBuildInfo(String workspaceName) {
         try {
-            URI uri = new URI(CoderUrlBuilder.resolveBaseUrl(baseUrl, workspaceName))
+            URI uri = new URI(UrlBuilder.resolveBaseUrl(coderApiBaseUrl, workspaceName))
                     .resolve("buildinfo");
             return Optional.ofNullable(restClient.get()
                     .uri(uri)
@@ -122,7 +116,7 @@ public class CoderApiClient {
 
     public Optional<UpdateCheckResponseDTO> getUpdateCheck(String workspaceName) {
         try {
-            URI uri = new URI(CoderUrlBuilder.resolveBaseUrl(baseUrl, workspaceName))
+            URI uri = new URI(UrlBuilder.resolveBaseUrl(coderApiBaseUrl, workspaceName))
                     .resolve("updatecheck");
             return Optional.ofNullable(restClient.get()
                     .uri(uri)
@@ -139,7 +133,7 @@ public class CoderApiClient {
 
     public Optional<UserDTO> createNewUser(CreateUserRequestWithOrgsDTO dto, String workspaceName, String token) {
         try {
-            URI uri = new URI(CoderUrlBuilder.resolveBaseUrl(baseUrl, workspaceName))
+            URI uri = new URI(UrlBuilder.resolveBaseUrl(coderApiBaseUrl, workspaceName))
                     .resolve("users");
 
             return Optional.ofNullable(
@@ -171,8 +165,33 @@ public class CoderApiClient {
         return Optional.empty();
     }
 
-    public Optional<UserDTO> updateRolesByUserName(UpdateRolesDTO dto, URI uri, String token) {
+    public Optional<RolesDTO> getRolesByUserName(String username, String workspaceName, String token) {
         try {
+            URI uri = new URI(UrlBuilder.resolveBaseUrl(coderApiBaseUrl, workspaceName))
+                    .resolve("users/")
+                    .resolve(username + "/")
+                    .resolve("roles");
+
+            return Optional.ofNullable(restClient.get()
+                    .uri(uri)
+                    .header("Coder-Session-Token", token)
+                    .retrieve()
+                    .body(RolesDTO.class));
+        } catch (RestClientResponseException e) {
+            logApiError(e);
+        } catch (URISyntaxException e) {
+            throw new RuntimeException(e);
+        }
+        return Optional.empty();
+    }
+
+    public Optional<UserDTO> updateRolesByUserName(UpdateRolesDTO dto, String username, String workspaceName, String token) {
+        try {
+            URI uri = new URI(UrlBuilder.resolveBaseUrl(coderApiBaseUrl, workspaceName))
+                    .resolve("users/")
+                    .resolve(username + "/")
+                    .resolve("newRoles");
+
             return Optional.ofNullable(restClient.put()
                     .uri(uri)
                     .header("Coder-Session-Token", token)
@@ -181,6 +200,8 @@ public class CoderApiClient {
                     .body(UserDTO.class));
         } catch (RestClientResponseException e) {
             logApiError(e);
+        } catch (URISyntaxException e) {
+            throw new RuntimeException(e);
         }
         return Optional.empty();
     }
@@ -202,4 +223,39 @@ public class CoderApiClient {
     }
 
 
+    public CoderAuthResponseDTO authentification(AuthRequestDTO authRequestDTO, String workspaceName) {
+        try {
+            URI uri = new URI(UrlBuilder.resolveBaseUrl(coderApiBaseUrl, workspaceName))
+                    .resolve("users/")
+                    .resolve("login");
+
+            return restClient.post()
+                    .uri(uri)
+                    .body(authRequestDTO)
+                    .retrieve()
+                    .body(CoderAuthResponseDTO.class);
+        } catch (RestClientResponseException e) {
+            throw new ApiException(e.getStatusCode().value(), e.getResponseBodyAsString());
+        } catch (URISyntaxException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    public Optional<UserDTO> getCurrentUserByToken(String coderToken) {
+        try {
+            URI uri = new URI(UrlBuilder.resolveBaseUrl(coderApiBaseUrl, "coder")).resolve("users/me");
+            return Optional.ofNullable(
+                    restClient.get()
+                            .uri(uri)
+                            .header("Coder-Session-Token", coderToken)
+                            .retrieve()
+                            .body(UserDTO.class)
+            );
+        } catch (RestClientResponseException e) {
+            logApiError(e);
+        } catch (URISyntaxException e) {
+            throw new RuntimeException(e);
+        }
+        return Optional.empty();
+    }
 }

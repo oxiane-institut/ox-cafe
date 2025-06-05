@@ -12,8 +12,8 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-@RequestMapping("/api")
-@Tag(name = "OXCafe", description = "Endpoints to manage oxCafe information")
+@RequestMapping("/api/public")
+@Tag(name = "OX Cafe", description = "Endpoints to manage OX Cafe information")
 public class AppController {
 
     private final Platform platform;
@@ -27,10 +27,10 @@ public class AppController {
         this.platform = platform;
     }
 
-    @GetMapping("/version")
+    @GetMapping("/versions")
     @Operation(
-            summary = "Get OXCafe and platform versions",
-            description = "Receives OXCafe information and platform information"
+            summary = "Get OX Cafe and platform versions",
+            description = "Receives OX Cafe information and platform information"
     )
     @ApiResponses(value = {
             @ApiResponse(responseCode = "200", description = "Get releases to display")
@@ -41,5 +41,17 @@ public class AppController {
         String platformVersion = platform.getVersions("coder");
 
         return ResponseEntity.ok(oxCafeVersion + " - " + platformVersion);
+    }
+
+    @GetMapping("/ping")
+    @Operation(
+            summary = "Ping OX Cafe",
+            description = "Returns 'Im in !!' if OX Cafe is working"
+    )
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Im in !!")
+    })
+    public ResponseEntity<String> publicPing() {
+        return ResponseEntity.ok("Im in !!");
     }
 }

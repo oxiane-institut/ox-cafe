@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import {
   FormBuilder,
   FormGroup,
@@ -6,6 +6,8 @@ import {
   Validators,
 } from '@angular/forms';
 import { Router } from '@angular/router';
+import { AuthService } from '../../services/auth.service';
+import { BehaviorSubject } from 'rxjs/internal/BehaviorSubject';
 
 @Component({
   selector: 'oxi-login',
@@ -16,10 +18,12 @@ import { Router } from '@angular/router';
 })
 export class LoginComponent {
   loginForm: FormGroup;
+  errorMessage = signal('');
 
   constructor(
     private fb: FormBuilder,
     private router: Router,
+    private authService: AuthService,
   ) {
     this.loginForm = this.fb.group({
       username: ['', Validators.required],
@@ -30,8 +34,16 @@ export class LoginComponent {
   onLogin(): void {
     if (this.loginForm.valid) {
       const { username, password } = this.loginForm.value;
-      console.log('Connexion avec :', username, password);
-      this.router.navigate(['/environments']);
+
+      this.authService.login(username, password).subscribe({
+        next: () => {
+          this.router.navigate(['/environments']);
+        },
+        error: (err) => {
+          this.errorMessage.set('Crédential incorrect');
+          setTimeout(() => this.errorMessage.set(''), 5000);
+        },
+      });
     }
   }
 }

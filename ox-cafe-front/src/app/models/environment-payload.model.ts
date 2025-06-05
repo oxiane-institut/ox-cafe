@@ -1,6 +1,5 @@
 export interface EnvironmentPayload {
   trainerName: string;
-  requesterEmail: string;
   trainerEmail: string;
   trainerPassword: string;
   startdate: string;
