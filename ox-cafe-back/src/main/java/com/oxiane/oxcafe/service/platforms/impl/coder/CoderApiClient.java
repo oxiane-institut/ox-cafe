@@ -190,7 +190,7 @@ public class CoderApiClient {
             URI uri = new URI(UrlBuilder.resolveBaseUrl(coderApiBaseUrl, workspaceName))
                     .resolve("users/")
                     .resolve(username + "/")
-                    .resolve("newRoles");
+                    .resolve("roles");
 
             return Optional.ofNullable(restClient.put()
                     .uri(uri)

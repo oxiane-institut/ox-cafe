@@ -14,6 +14,6 @@ public class EmailUtils {
     }
 
     public static String convertToUserName(String email) {
-        return email.substring(0, email.indexOf('@')).replaceAll("[^a-zA-Z0-9-]", "-");
+        return email.substring(0, email.indexOf('@')).replaceAll("[^a-zA-Z0-9-]", "");
     }
 }
