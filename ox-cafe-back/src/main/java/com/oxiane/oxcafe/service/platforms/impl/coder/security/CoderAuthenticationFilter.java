@@ -35,20 +35,28 @@ public class CoderAuthenticationFilter extends OncePerRequestFilter {
 
         if (authHeader != null && authHeader.startsWith("Bearer ")) {
             String token = authHeader.substring(7);
+
             try {
                 Optional<UserDTO> coderUser = coderApiClient.getCurrentUserByToken(token);
 
                 if (coderUser.isPresent()) {
-                    List<SimpleGrantedAuthority> authorities = List.of(new SimpleGrantedAuthority("ROLE_USER"));
-                    Authentication authentication = new UsernamePasswordAuthenticationToken(coderUser.get(), token, authorities);
+                    List<SimpleGrantedAuthority> authorities = coderUser.get().getRoles().stream()
+                            .map(role -> new SimpleGrantedAuthority("ROLE_" + role.getName().toUpperCase()))
+                            .toList();
+
+                    Authentication authentication = new UsernamePasswordAuthenticationToken(
+                            coderUser.get(), token, authorities
+                    );
+
                     SecurityContextHolder.getContext().setAuthentication(authentication);
                 }
+                // si absent : on ne set rien → spring retournera 401 automatiquement
             } catch (Exception e) {
-                SecurityContextHolder.clearContext();
-                // Optionnel : logger l'erreur
+                // on laisse Spring gérer (entry point déclenchera 401)
             }
         }
 
+        // Une seule sortie
         filterChain.doFilter(request, response);
     }
 }

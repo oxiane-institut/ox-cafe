@@ -1,15 +1,14 @@
 @if (environment(); as env) {
-  <div class="header-container">
+  <div class="d-flex justify-content-center align-items-center gap-2">
     <h1 class="title oxiane-blue" (click)="showHideDto()">
       ENVIRONNEMENT "{{ env.name }}"
     </h1>
-    <!-- <button
-      class="btn square-btn"
-      title="Créer VM dans env."
-      (click)="finishEnvironment(env.id)"
-    >
-      X
-    </button> -->
+    <img
+      src="recharger.png"
+      alt="Recharger"
+      style="width: 24px; height: 24px; cursor: pointer"
+      (click)="reload(); $event.stopPropagation()"
+    />
   </div>
   @if (showDto()) {
     <pre>{{ env | json }}</pre>

@@ -1,4 +1,12 @@
-import { AfterViewInit, Component, input, Input, OnInit } from '@angular/core';
+import {
+  AfterViewInit,
+  Component,
+  EventEmitter,
+  input,
+  Input,
+  OnInit,
+  Output,
+} from '@angular/core';
 import { Environment } from '../../models/environment.model';
 import { AsyncPipe, DatePipe, JsonPipe } from '@angular/common';
 import { EnvironmentService } from '../../services/environment.service';
@@ -17,6 +25,8 @@ export class EnvironmentDetailsComponent {
   constructor(private environmentService: EnvironmentService) {}
 
   private showDTO: boolean = false;
+
+  @Output() refreshRequested = new EventEmitter<void>();
 
   durationLabel(duration: number, unit: 'days' | 'hours'): string {
     const unitLabel =
@@ -44,5 +54,9 @@ export class EnvironmentDetailsComponent {
 
   goToVM(url: string): void {
     window.open(url, '_blank');
+  }
+
+  reload() {
+    this.refreshRequested.emit();
   }
 }

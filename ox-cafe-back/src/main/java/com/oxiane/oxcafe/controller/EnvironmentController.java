@@ -12,6 +12,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 
@@ -20,6 +21,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/environments")
+@PreAuthorize("hasRole('OWNER')")
 @Tag(name = "Environments", description = "Endpoints to manage environments")
 public class EnvironmentController {
 
@@ -40,6 +42,7 @@ public class EnvironmentController {
             @ApiResponse(responseCode = "201", description = "Creation order has been send and accepted"),
             @ApiResponse(responseCode = "400", description = "Invalid request payload")
     })
+    @PreAuthorize("hasRole('OWNER')")
     public ResponseEntity<?> createEnvironment(@Valid @RequestBody EnvironmentPayload environmentPayload, BindingResult bindingResult) {
         if (bindingResult.hasErrors()) {
             return ResponseEntity.badRequest().body(bindingResult.getAllErrors());
@@ -56,6 +59,7 @@ public class EnvironmentController {
     @ApiResponses(value = {
             @ApiResponse(responseCode = "200", description = "Successfully retrieved the list of environments."),
     })
+    @PreAuthorize("hasRole('OWNER')")
     public ResponseEntity<List<EnvironmentDTO>> getEnvironments() {
         List<EnvironmentDTO> environments = environmentService.getEnvironments()
                 .stream()
@@ -75,6 +79,7 @@ public class EnvironmentController {
             @ApiResponse(responseCode = "200", description = "Successfully retrieved the environment."),
             @ApiResponse(responseCode = "204", description = "No environment found."),
     })
+    @PreAuthorize("hasRole('OWNER')")
     public ResponseEntity<EnvironmentDTO> getEnvironmentById(@PathVariable Long id) {
         return environmentService.getEnvironmentDTOById(id)
                 .map(ResponseEntity::ok)

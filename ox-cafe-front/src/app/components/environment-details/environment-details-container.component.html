@@ -14,6 +14,7 @@
       }
       @case (LoadStatus.Success) {
         <oxi-environment-details
+          (refreshRequested)="loadData()"
           [environment]="state.data"
         ></oxi-environment-details>
       }

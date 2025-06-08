@@ -1,15 +1,16 @@
-package com.oxiane.oxcafe.service.platforms.impl.coder.config;
+package com.oxiane.oxcafe.config;
 
 import com.oxiane.oxcafe.service.platforms.impl.coder.security.CoderAuthenticationFilter;
-import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 
 @Configuration
+@EnableMethodSecurity(prePostEnabled = true)
 public class SecurityConfig {
 
     private final CoderAuthenticationFilter coderTokenAuthenticationFilter;
@@ -34,16 +35,6 @@ public class SecurityConfig {
                         .authenticated()
                 )
                 .addFilterBefore(coderTokenAuthenticationFilter, UsernamePasswordAuthenticationFilter.class)
-                .exceptionHandling(ex -> ex
-                        .authenticationEntryPoint((request, response, authException) -> {
-                            // Token manquant ou invalide -> 401
-                            response.sendError(HttpServletResponse.SC_UNAUTHORIZED, "Unauthorized");
-                        })
-                        .accessDeniedHandler((request, response, accessDeniedException) -> {
-                            // Authentifié mais pas les droits -> 403
-                            response.sendError(HttpServletResponse.SC_FORBIDDEN, "Forbidden");
-                        })
-                )
                 .httpBasic(AbstractHttpConfigurer::disable);
 
         return http.build();

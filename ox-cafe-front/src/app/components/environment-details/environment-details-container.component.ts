@@ -6,7 +6,7 @@ import { LoadState } from '../../models/load-state.model';
 import { LoadStatus } from '../../models/load-status.enum';
 import { EnvironmentService } from '../../services/environment.service';
 import { EnvironmentDetailsComponent } from './environment-details.component';
-import { LoadingDisplayComponent } from "../loading-display/loading-display.component";
+import { LoadingDisplayComponent } from '../loading-display/loading-display.component';
 
 @Component({
   selector: 'oxi-environment-details-container',
@@ -26,6 +26,10 @@ export class EnvironmentDetailsContainerComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    this.loadData();
+  }
+
+  loadData(): void {
     this.environmentService.loadEnvironment(this.id());
   }
 }
