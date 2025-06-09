@@ -57,28 +57,31 @@
             <strong>État : </strong>
             <oxi-state-display [state]="env.status"></oxi-state-display>
           </p>
-
-          <div class="card shadow-sm rounded p-3">
-            <div class="d-flex justify-content-between align-items-center">
-              <h6 class="mb-0">Paramètres de la plateform</h6>
-              <span
-                class="text-primary"
-                role="button"
-                (click)="showHidePlatformParams()"
-              >
-                {{ isShowingPlatformParams() ? "▲" : "▽" }}
-              </span>
-            </div>
-            @if (isShowingPlatformParams()) {
-              <div>
-                <p class="mb-0">
-                  Url :
-                  <a [href]="env.url" target="_blank">Coder</a>
-                </p>
-                <p class="mb-0">Version : {{ env.platformRelease }}</p>
+          @if (!isUnfound()) {
+            <div class="card shadow-sm rounded p-3">
+              <div class="d-flex justify-content-between align-items-center">
+                <h6 class="mb-0">Paramètres de la plateforme</h6>
+                <span
+                  class="text-primary"
+                  role="button"
+                  (click)="showHidePlatformParams()"
+                >
+                  {{ isShowingPlatformParams() ? "▲" : "▽" }}
+                </span>
               </div>
-            }
-          </div>
+              @if (isShowingPlatformParams()) {
+                <div>
+                  <ul class="mb-0 ps-3">
+                    <li>
+                      Url :
+                      <a [href]="env.url" target="_blank">Coder</a>
+                    </li>
+                    <li>Version : {{ env.platformRelease }}</li>
+                  </ul>
+                </div>
+              }
+            </div>
+          }
         </div>
       </div>
     </div>

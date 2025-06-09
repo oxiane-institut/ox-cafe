@@ -11,6 +11,7 @@ import { Environment } from '../../models/environment.model';
 import { AsyncPipe, DatePipe, JsonPipe } from '@angular/common';
 import { EnvironmentService } from '../../services/environment.service';
 import { StateDisplayComponent } from '../state-display/state-display.component';
+import { WorkspaceStatus } from '../../models/workspace-status';
 
 @Component({
   selector: 'oxi-environment-details',
@@ -65,7 +66,12 @@ export class EnvironmentDetailsComponent {
     window.open(url, '_blank');
   }
 
-  reload() {
+  reload(): void {
     this.refreshRequested.emit();
+  }
+
+  isUnfound(): boolean {
+    console.log(this.environment().status);
+    return this.environment().status === WorkspaceStatus.Unfound;
   }
 }
