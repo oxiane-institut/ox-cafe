@@ -13,6 +13,5 @@ export interface Environment {
   type: string;
   name: string;
   trainees: Trainee[];
-  platformParams: Record<string, string>;
   status: string | undefined;
 }
