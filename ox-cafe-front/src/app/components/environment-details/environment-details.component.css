@@ -38,3 +38,21 @@
 .square-btn:hover {
   background-color: #1a4485; /* version plus foncée au survol */
 }
+
+.btn-square {
+  width: 55px;
+  height: 55px;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: none;
+  background-color: #2155aa;
+  color: white;
+  border-radius: 0.375rem; /* comme Bootstrap rounded */
+  transition: background-color 0.2s ease;
+}
+
+.btn-square:hover {
+  background-color: #1a448a;
+}

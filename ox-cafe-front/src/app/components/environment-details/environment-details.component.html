@@ -30,6 +30,26 @@
             <strong>Nombre de stagiaires :</strong>
             {{ env.trainees.length }}
           </p>
+
+          @if (!isUnfound()) {
+            <div
+              class="d-flex justify-content-between align-items-center"
+              style="gap: 0.5rem"
+            >
+              <!-- Zone gauche : Start + Stop -->
+              <div class="d-flex gap-2">
+                <!-- START -->
+                <button class="btn-square" aria-label="Lancer l’environnement">
+                  <i class="bi bi-play-fill fs-4"></i>
+                </button>
+
+                <!-- STOP -->
+                <button class="btn-square" aria-label="Arrêter l’environnement">
+                  <i class="bi bi-stop-fill fs-4"></i>
+                </button>
+              </div>
+            </div>
+          }
         </div>
 
         <div class="col-md-4">
@@ -42,21 +62,7 @@
             <strong>Mot de passe du formateur :</strong>
             {{ env.trainerPassword }}
           </p>
-        </div>
 
-        <div class="col-md-4">
-          <p class="state-line">
-            <strong>Email de l'initiateur : </strong>
-            {{ env.requesterEmail }}
-          </p>
-          <p class="state-line">
-            <strong>Mot de passe de l'initiateur : </strong>
-            {{ env.requesterPassword }}
-          </p>
-          <p class="state-line">
-            <strong>État : </strong>
-            <oxi-state-display [state]="env.status"></oxi-state-display>
-          </p>
           @if (!isUnfound()) {
             <div class="card shadow-sm rounded p-3">
               <div class="d-flex justify-content-between align-items-center">
@@ -80,6 +86,28 @@
                   </ul>
                 </div>
               }
+            </div>
+          }
+        </div>
+
+        <div class="col-md-4">
+          <p class="state-line">
+            <strong>État : </strong>
+            <oxi-state-display [state]="env.status"></oxi-state-display>
+          </p>
+          <p class="state-line">
+            <strong>Email de l'initiateur : </strong>
+            {{ env.requesterEmail }}
+          </p>
+          <p class="state-line">
+            <strong>Mot de passe de l'initiateur : </strong>
+            {{ env.requesterPassword }}
+          </p>
+          @if (!isUnfound()) {
+            <div class="d-flex justify-content-end">
+              <button class="btn-square" aria-label="Supprimer l’environnement">
+                <i class="bi bi-trash-fill fs-4"></i>
+              </button>
             </div>
           }
         </div>
