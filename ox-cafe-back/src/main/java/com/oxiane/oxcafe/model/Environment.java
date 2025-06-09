@@ -3,6 +3,7 @@ package com.oxiane.oxcafe.model;
 import com.oxiane.oxcafe.utils.EmailUtils;
 import jakarta.persistence.*;
 
+import java.net.URL;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.Arrays;
@@ -37,6 +38,15 @@ public class Environment {
     @ElementCollection
     @CollectionTable(name = "environment_trainees", joinColumns = @JoinColumn(name = "environment_id"))
     private List<Trainee> trainees;
+    private URL url;
+
+    public URL getUrl() {
+        return url;
+    }
+
+    public void setUrl(URL url) {
+        this.url = url;
+    }
 
     public String getRequesterUsername() {
         return requesterUsername;

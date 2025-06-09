@@ -6,6 +6,7 @@ import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 
+import java.net.URL;
 import java.util.List;
 
 public class EnvironmentDTO extends EnvironmentCommonDTO {
@@ -27,6 +28,15 @@ public class EnvironmentDTO extends EnvironmentCommonDTO {
     @Size(min = 1, message = "At least one trainee email must be provided")
     @Valid
     private List<TraineeDTO> traineesDTO;
+    private URL url;
+
+    public URL getUrl() {
+        return url;
+    }
+
+    public void setUrl(URL url) {
+        this.url = url;
+    }
 
     public String getTrainerPassword() {
         return trainerPassword;

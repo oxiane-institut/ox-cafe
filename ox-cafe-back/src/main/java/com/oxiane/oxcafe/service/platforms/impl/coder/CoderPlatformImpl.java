@@ -50,12 +50,15 @@ public class CoderPlatformImpl implements PlatformImpl {
         CreateWorkspaceRequestDTO createWorkspaceRequestDTO = getCreatedWorkspaceRequestDTO(environment);
 
         try {
-            WorkspaceDTO responseDTO = coderApiClient.createWorkspace(createWorkspaceRequestDTO, "coder", SecurityUtils.getCurrentUsername(), SecurityUtils.getCurrentUserToken());
+            environment.setUrl(new URI(UrlBuilder.resolveBaseUrl(coderBaseUrl, environment.getName())).toURL());
+            WorkspaceDTO workspaceDTO = coderApiClient.createWorkspace(createWorkspaceRequestDTO, "coder", SecurityUtils.getCurrentUsername(), SecurityUtils.getCurrentUserToken());
             return environment;
         } catch (ApiException e) {
             String msg = "API call failed [" + e.getStatusCode() + "] : " + e.getBody();
             logger.error(msg);
             throw new RuntimeException(msg);
+        } catch (MalformedURLException | URISyntaxException e) {
+            throw new RuntimeException(e);
         }
     }
 

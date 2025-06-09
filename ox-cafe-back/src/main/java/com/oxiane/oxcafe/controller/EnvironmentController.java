@@ -42,7 +42,6 @@ public class EnvironmentController {
             @ApiResponse(responseCode = "201", description = "Creation order has been send and accepted"),
             @ApiResponse(responseCode = "400", description = "Invalid request payload")
     })
-    @PreAuthorize("hasRole('OWNER')")
     public ResponseEntity<?> createEnvironment(@Valid @RequestBody EnvironmentPayload environmentPayload, BindingResult bindingResult) {
         if (bindingResult.hasErrors()) {
             return ResponseEntity.badRequest().body(bindingResult.getAllErrors());
@@ -59,7 +58,6 @@ public class EnvironmentController {
     @ApiResponses(value = {
             @ApiResponse(responseCode = "200", description = "Successfully retrieved the list of environments."),
     })
-    @PreAuthorize("hasRole('OWNER')")
     public ResponseEntity<List<EnvironmentDTO>> getEnvironments() {
         List<EnvironmentDTO> environments = environmentService.getEnvironments()
                 .stream()
@@ -79,7 +77,6 @@ public class EnvironmentController {
             @ApiResponse(responseCode = "200", description = "Successfully retrieved the environment."),
             @ApiResponse(responseCode = "204", description = "No environment found."),
     })
-    @PreAuthorize("hasRole('OWNER')")
     public ResponseEntity<EnvironmentDTO> getEnvironmentById(@PathVariable Long id) {
         return environmentService.getEnvironmentDTOById(id)
                 .map(ResponseEntity::ok)

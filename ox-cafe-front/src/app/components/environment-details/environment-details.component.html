@@ -45,12 +45,6 @@
         </div>
 
         <div class="col-md-4">
-          <p>
-            <strong
-              >Url plateforme :
-              <a [href]="" target="_blank">Plateforme</a></strong
-            >
-          </p>
           <p class="state-line">
             <strong>Email de l'initiateur : </strong>
             {{ env.requesterEmail }}
@@ -58,6 +52,10 @@
           <p class="state-line">
             <strong>Mot de passe de l'initiateur : </strong>
             {{ env.requesterPassword }}
+          </p>
+          <p>
+            <strong>Url plateforme : </strong>
+            <a [href]="env.url" target="_blank">Plateforme</a>
           </p>
           <p class="state-line">
             <strong>État : </strong>
