@@ -133,9 +133,14 @@ public class CoderPlatformImpl implements PlatformImpl {
 
     @Override
     public String getVersions(String workspaceName) {
-        String current = getCoderCurrentVersion(workspaceName).orElse("Coder (version inconnue)");
+        String current = getVersion(workspaceName);
         String latest = getCoderLastestVersion(workspaceName).orElse("");
         return current + latest;
+    }
+
+    @Override
+    public String getVersion(String WorkspaceName) {
+        return getCoderCurrentVersion(WorkspaceName).orElse("Coder (version inconnue)");
     }
 
     @Override

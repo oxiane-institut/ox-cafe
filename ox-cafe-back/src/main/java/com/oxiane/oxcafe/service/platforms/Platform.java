@@ -28,6 +28,10 @@ public class Platform {
         return platformImpl.getStatus(environment);
     }
 
+    public String getVersion(String environmentName) {
+        return platformImpl.getVersion(environmentName);
+    }
+
     public String getVersions(String environmentName) {
         return platformImpl.getVersions(environmentName);
     }

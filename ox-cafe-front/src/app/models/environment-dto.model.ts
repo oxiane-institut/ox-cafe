@@ -16,4 +16,5 @@ export interface EnvironmentDTO {
   trainees: TraineeDTO[];
   status: string | undefined;
   url: string;
+  platformRelease: string;
 }

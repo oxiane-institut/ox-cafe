@@ -47,11 +47,13 @@ public interface EnvironmentMapper {
     @Mapping(target = "id", ignore = true)
     @Mapping(target = "status", ignore = true)
     @Mapping(target = "url", ignore = true)
+    @Mapping(target = "platformRelease", ignore = true)
     Environment toEntity(EnvironmentPayload dto);
 
     @Mapping(source = "startDate", target = "startdate", qualifiedByName = "localDateToString")
     @Mapping(source = "startTime", target = "starttime", qualifiedByName = "localTimeToString")
     @Mapping(source = "requesterPassword", target = "requesterPassword")
     @Mapping(source = "url", target = "url")
+    @Mapping(source = "platformRelease", target = "platformRelease")
     EnvironmentDTO toDto(Environment entity);
 }

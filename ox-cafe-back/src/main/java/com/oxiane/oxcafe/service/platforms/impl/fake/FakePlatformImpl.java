@@ -37,6 +37,11 @@ public class FakePlatformImpl implements PlatformImpl {
     }
 
     @Override
+    public String getVersion(String environmentName) {
+        return "fake v2 for" + environmentName;
+    }
+
+    @Override
     public Environment completeEnvironment(Environment environment) {
         return environment;
     }

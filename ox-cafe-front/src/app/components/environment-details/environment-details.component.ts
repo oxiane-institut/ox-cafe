@@ -25,6 +25,7 @@ export class EnvironmentDetailsComponent {
   constructor(private environmentService: EnvironmentService) {}
 
   private showDTO: boolean = false;
+  private showPlatformParams: boolean = false;
 
   @Output() refreshRequested = new EventEmitter<void>();
 
@@ -48,8 +49,16 @@ export class EnvironmentDetailsComponent {
     this.showDTO = !this.showDTO;
   }
 
+  showHidePlatformParams(): void {
+    this.showPlatformParams = !this.showPlatformParams;
+  }
+
   showDto(): boolean {
     return this.showDTO;
+  }
+
+  isShowingPlatformParams(): boolean {
+    return this.showPlatformParams;
   }
 
   goToVM(url: string): void {

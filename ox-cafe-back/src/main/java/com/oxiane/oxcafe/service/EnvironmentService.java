@@ -54,6 +54,7 @@ public class EnvironmentService {
         return environmentRepository.findById(id)
                 .map(environment -> {
                     environment.setStatus(platform.getStatus(environment));
+                    environment.setPlatformRelease(platform.getVersion(environment.getName()));
                     if (environment.needToBeCompleted()) {
                         platform.completeEnvironment(environment);
                         environmentRepository.save(environment);

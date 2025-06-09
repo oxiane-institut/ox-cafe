@@ -15,6 +15,8 @@ public interface PlatformImpl {
 
     String getVersions(String environmentName);
 
+    String getVersion(String WorkspaceName);
+
     Environment completeEnvironment(Environment environment);
 
     List<TraineeEnvironment> getTraineesEnvironments(Environment environment);

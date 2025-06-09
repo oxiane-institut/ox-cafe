@@ -28,7 +28,26 @@ public class EnvironmentDTO extends EnvironmentCommonDTO {
     @Size(min = 1, message = "At least one trainee email must be provided")
     @Valid
     private List<TraineeDTO> traineesDTO;
+    @NotNull(message = "URL is required")
     private URL url;
+    @NotNull(message = "platformRelease is required")
+    private String platformRelease;
+
+    public String getRequesterUsername() {
+        return requesterUsername;
+    }
+
+    public void setRequesterUsername(String requesterUsername) {
+        this.requesterUsername = requesterUsername;
+    }
+
+    public String getPlatformRelease() {
+        return platformRelease;
+    }
+
+    public void setPlatformRelease(String platformRelease) {
+        this.platformRelease = platformRelease;
+    }
 
     public URL getUrl() {
         return url;

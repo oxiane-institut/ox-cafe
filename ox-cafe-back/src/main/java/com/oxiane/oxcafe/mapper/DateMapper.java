@@ -1,13 +1,13 @@
 package com.oxiane.oxcafe.mapper;
 
+import org.mapstruct.Mapper;
 import org.mapstruct.Named;
-import org.springframework.stereotype.Component;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 
-@Component
+@Mapper(componentModel = "spring")
 public class DateMapper {
 
     private static final DateTimeFormatter DATE_FORMATTER_WITH_DASHES = DateTimeFormatter.ofPattern("yyyy-MM-dd");

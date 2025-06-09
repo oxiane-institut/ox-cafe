@@ -53,14 +53,32 @@
             <strong>Mot de passe de l'initiateur : </strong>
             {{ env.requesterPassword }}
           </p>
-          <p>
-            <strong>Url plateforme : </strong>
-            <a [href]="env.url" target="_blank">Plateforme</a>
-          </p>
           <p class="state-line">
             <strong>État : </strong>
             <oxi-state-display [state]="env.status"></oxi-state-display>
           </p>
+
+          <div class="card shadow-sm rounded p-3">
+            <div class="d-flex justify-content-between align-items-center">
+              <h6 class="mb-0">Paramètres de la plateform</h6>
+              <span
+                class="text-primary"
+                role="button"
+                (click)="showHidePlatformParams()"
+              >
+                {{ isShowingPlatformParams() ? "▲" : "▽" }}
+              </span>
+            </div>
+            @if (isShowingPlatformParams()) {
+              <div>
+                <p class="mb-0">
+                  Url :
+                  <a [href]="env.url" target="_blank">Coder</a>
+                </p>
+                <p class="mb-0">Version : {{ env.platformRelease }}</p>
+              </div>
+            }
+          </div>
         </div>
       </div>
     </div>

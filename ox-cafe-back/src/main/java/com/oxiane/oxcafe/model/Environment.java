@@ -33,12 +33,22 @@ public class Environment {
     private String type;
     @Column(name = "is_completed", nullable = false)
     private Boolean isCompleted;
-    @Transient
-    private Status status;
     @ElementCollection
     @CollectionTable(name = "environment_trainees", joinColumns = @JoinColumn(name = "environment_id"))
     private List<Trainee> trainees;
     private URL url;
+    @Transient
+    private String platformRelease;
+    @Transient
+    private Status status;
+
+    public String getPlatformRelease() {
+        return platformRelease;
+    }
+
+    public void setPlatformRelease(String platformRelease) {
+        this.platformRelease = platformRelease;
+    }
 
     public URL getUrl() {
         return url;
