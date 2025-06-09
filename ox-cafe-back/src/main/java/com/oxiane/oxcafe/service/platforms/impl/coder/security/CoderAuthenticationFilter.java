@@ -1,13 +1,11 @@
 package com.oxiane.oxcafe.service.platforms.impl.coder.security;
 
-import com.oxiane.oxcafe.dto.coder.elements.UserDTO;
 import com.oxiane.oxcafe.service.platforms.impl.coder.CoderApiClient;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
-import org.springframework.security.core.Authentication;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Component;
@@ -15,7 +13,6 @@ import org.springframework.web.filter.OncePerRequestFilter;
 
 import java.io.IOException;
 import java.util.List;
-import java.util.Optional;
 
 @Component
 public class CoderAuthenticationFilter extends OncePerRequestFilter {
@@ -31,32 +28,30 @@ public class CoderAuthenticationFilter extends OncePerRequestFilter {
                                     HttpServletResponse response,
                                     FilterChain filterChain) throws ServletException, IOException {
 
-        String authHeader = request.getHeader("Authorization");
+        String token = extractBearerToken(request);
 
-        if (authHeader != null && authHeader.startsWith("Bearer ")) {
-            String token = authHeader.substring(7);
-
+        if (token != null) {
             try {
-                Optional<UserDTO> coderUser = coderApiClient.getCurrentUserByToken(token);
-
-                if (coderUser.isPresent()) {
-                    List<SimpleGrantedAuthority> authorities = coderUser.get().getRoles().stream()
+                coderApiClient.getCurrentUserByToken(token).ifPresent(user -> {
+                    List<SimpleGrantedAuthority> authorities = user.getRoles().stream()
                             .map(role -> new SimpleGrantedAuthority("ROLE_" + role.getName().toUpperCase()))
                             .toList();
-
-                    Authentication authentication = new UsernamePasswordAuthenticationToken(
-                            coderUser.get(), token, authorities
-                    );
-
+                    var authentication = new UsernamePasswordAuthenticationToken(user, token, authorities);
                     SecurityContextHolder.getContext().setAuthentication(authentication);
-                }
-                // si absent : on ne set rien → spring retournera 401 automatiquement
-            } catch (Exception e) {
-                // on laisse Spring gérer (entry point déclenchera 401)
+                });
+            } catch (Exception ignored) {
+                // Laisser Spring gérer l'exception (401)
             }
         }
 
-        // Une seule sortie
         filterChain.doFilter(request, response);
+    }
+
+    private String extractBearerToken(HttpServletRequest request) {
+        String authHeader = request.getHeader("Authorization");
+        if (authHeader != null && authHeader.toLowerCase().startsWith("bearer ")) {
+            return authHeader.substring(7).trim();
+        }
+        return null;
     }
 }

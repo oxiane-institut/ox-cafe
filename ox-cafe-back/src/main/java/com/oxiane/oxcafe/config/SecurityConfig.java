@@ -1,5 +1,7 @@
 package com.oxiane.oxcafe.config;
 
+import com.oxiane.oxcafe.config.security.CustomAccessDeniedHandler;
+import com.oxiane.oxcafe.config.security.CustomAuthenticationEntryPoint;
 import com.oxiane.oxcafe.service.platforms.impl.coder.security.CoderAuthenticationFilter;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -14,9 +16,16 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 public class SecurityConfig {
 
     private final CoderAuthenticationFilter coderTokenAuthenticationFilter;
+    private final CustomAuthenticationEntryPoint authenticationEntryPoint;
+    private final CustomAccessDeniedHandler accessDeniedHandler;
 
-    public SecurityConfig(CoderAuthenticationFilter coderTokenAuthenticationFilter) {
+
+    public SecurityConfig(CoderAuthenticationFilter coderTokenAuthenticationFilter,
+                          CustomAuthenticationEntryPoint authenticationEntryPoint1,
+                          CustomAccessDeniedHandler accessDeniedHandler) {
         this.coderTokenAuthenticationFilter = coderTokenAuthenticationFilter;
+        this.authenticationEntryPoint = authenticationEntryPoint1;
+        this.accessDeniedHandler = accessDeniedHandler;
     }
 
     @Bean
@@ -35,6 +44,10 @@ public class SecurityConfig {
                         .authenticated()
                 )
                 .addFilterBefore(coderTokenAuthenticationFilter, UsernamePasswordAuthenticationFilter.class)
+                .exceptionHandling(exception -> exception
+                        .authenticationEntryPoint(authenticationEntryPoint)
+                        .accessDeniedHandler(accessDeniedHandler)
+                )
                 .httpBasic(AbstractHttpConfigurer::disable);
 
         return http.build();
