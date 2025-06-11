@@ -50,7 +50,7 @@ public class CoderPlatformImpl implements PlatformImpl {
         CreateWorkspaceRequestDTO createWorkspaceRequestDTO = getCreatedWorkspaceRequestDTO(environment);
 
         try {
-            environment.setUrl(new URI(UrlBuilder.resolveBaseUrl(coderBaseUrl, environment.getName())).toURL());
+            environment.setPlatformUrl(new URI(UrlBuilder.resolveBaseUrl(coderBaseUrl, environment.getName())).toURL());
             WorkspaceDTO workspaceDTO = coderApiClient.createWorkspace(createWorkspaceRequestDTO, "coder", SecurityUtils.getCurrentUsername(), SecurityUtils.getCurrentUserToken());
             environment.setPlatformId(workspaceDTO.getId());
             return environment;

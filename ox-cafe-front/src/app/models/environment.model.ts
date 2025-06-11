@@ -14,6 +14,6 @@ export interface Environment {
   name: string;
   trainees: Trainee[];
   status: string | undefined;
-  url: string;
+  platformUrl: string;
   platformRelease: string;
 }

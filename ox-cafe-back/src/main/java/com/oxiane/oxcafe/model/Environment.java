@@ -21,7 +21,6 @@ public class Environment {
     private Long id;
     private String requesterEmail;
     private String requesterPassword;
-    private String requesterUsername;
     private String trainerName;
     private String trainerEmail;
     private String trainerPassword;
@@ -36,12 +35,20 @@ public class Environment {
     @ElementCollection
     @CollectionTable(name = "environment_trainees", joinColumns = @JoinColumn(name = "environment_id"))
     private List<Trainee> trainees;
-    private URL url;
+    private URL platformUrl;
     private String platformId;
     @Transient
     private String platformRelease;
     @Transient
     private Status status;
+
+    public URL getPlatformUrl() {
+        return platformUrl;
+    }
+
+    public void setPlatformUrl(URL platformUrl) {
+        this.platformUrl = platformUrl;
+    }
 
     public String getPlatformId() {
         return platformId;
@@ -57,22 +64,6 @@ public class Environment {
 
     public void setPlatformRelease(String platformRelease) {
         this.platformRelease = platformRelease;
-    }
-
-    public URL getUrl() {
-        return url;
-    }
-
-    public void setUrl(URL url) {
-        this.url = url;
-    }
-
-    public String getRequesterUsername() {
-        return requesterUsername;
-    }
-
-    public void setRequesterUsername(String requesterUsername) {
-        this.requesterUsername = requesterUsername;
     }
 
     public Boolean getCompleted() {

@@ -12,15 +12,23 @@ public class Trainee implements User {
     private String email;
     @Column(name = "password", nullable = false)
     private String password;
+    private String platformId;
     @Transient
     private TraineeEnvironment traineeEnvironment;
 
     public Trainee() {
     }
-
     public Trainee(String email, String password) {
         this.email = email;
         this.password = password;
+    }
+
+    public String getPlatformId() {
+        return platformId;
+    }
+
+    public void setPlatformId(String platformId) {
+        this.platformId = platformId;
     }
 
     public String getUsername() {

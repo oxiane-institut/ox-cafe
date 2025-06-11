@@ -43,10 +43,9 @@ public interface EnvironmentMapper {
     @Mapping(target = "requesterPassword", expression = "java(com.oxiane.oxcafe.utils.PasswordGenerator.generatePasswordFromEmail(com.oxiane.oxcafe.utils.SecurityUtils.getCurrentUserEmail()))")
     @Mapping(target = "trainerPassword", expression = "java(com.oxiane.oxcafe.utils.PasswordGenerator.generatePasswordFromEmail(dto.getTrainerEmail()))")
     @Mapping(target = "requesterEmail", expression = "java(com.oxiane.oxcafe.utils.SecurityUtils.getCurrentUserEmail())")
-    @Mapping(target = "requesterUsername", expression = "java(com.oxiane.oxcafe.utils.SecurityUtils.getCurrentUsername())")
     @Mapping(target = "id", ignore = true)
     @Mapping(target = "status", ignore = true)
-    @Mapping(target = "url", ignore = true)
+    @Mapping(target = "platformUrl", ignore = true)
     @Mapping(target = "platformRelease", ignore = true)
     @Mapping(target = "platformId", ignore = true)
     Environment toEntity(EnvironmentPayload dto);
@@ -54,7 +53,7 @@ public interface EnvironmentMapper {
     @Mapping(source = "startDate", target = "startdate", qualifiedByName = "localDateToString")
     @Mapping(source = "startTime", target = "starttime", qualifiedByName = "localTimeToString")
     @Mapping(source = "requesterPassword", target = "requesterPassword")
-    @Mapping(source = "url", target = "url")
+    @Mapping(source = "platformUrl", target = "platformUrl")
     @Mapping(source = "platformRelease", target = "platformRelease")
     EnvironmentDTO toDto(Environment entity);
 }

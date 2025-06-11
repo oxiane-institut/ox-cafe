@@ -10,9 +10,8 @@ import org.springframework.web.bind.annotation.RestController;
 @PreAuthorize("hasRole('OWNER')")
 public class SecuredController {
 
-    @GetMapping("/hello")
-    public String hello() {
-        System.out.println(">>> Hello endpoint reached");
+    @GetMapping("/helloOwner")
+    public String helloOwner() {
         return "Hello OWNER!";
     }
 }

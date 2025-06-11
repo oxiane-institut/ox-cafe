@@ -21,25 +21,15 @@ public class EnvironmentDTO extends EnvironmentCommonDTO {
     @NotNull(message = "Trainer password is required")
     @Size(min = 1, message = "Trainer password cannot be empty")
     private String trainerPassword;
-    @NotNull(message = "Requester username is required")
-    private String requesterUsername;
     private Environment.Status status;
     @NotNull(message = "Trainees list is required")
     @Size(min = 1, message = "At least one trainee email must be provided")
     @Valid
     private List<TraineeDTO> traineesDTO;
     @NotNull(message = "URL is required")
-    private URL url;
+    private URL platformUrl;
     @NotNull(message = "platformRelease is required")
     private String platformRelease;
-
-    public String getRequesterUsername() {
-        return requesterUsername;
-    }
-
-    public void setRequesterUsername(String requesterUsername) {
-        this.requesterUsername = requesterUsername;
-    }
 
     public String getPlatformRelease() {
         return platformRelease;
@@ -49,12 +39,12 @@ public class EnvironmentDTO extends EnvironmentCommonDTO {
         this.platformRelease = platformRelease;
     }
 
-    public URL getUrl() {
-        return url;
+    public URL getPlatformUrl() {
+        return platformUrl;
     }
 
-    public void setUrl(URL url) {
-        this.url = url;
+    public void setPlatformUrl(URL platformUrl) {
+        this.platformUrl = platformUrl;
     }
 
     public String getTrainerPassword() {

@@ -56,7 +56,7 @@ public class EnvironmentService {
                     environment.setStatus(platform.getStatus(environment));
                     environment.setPlatformRelease(platform.getVersion(environment.getName()));
                     if (environment.needToBeCompleted()) {
-                        platform.completeEnvironment(environment);
+                        environment = platform.completeEnvironment(environment);
                         environmentRepository.save(environment);
                     }
                     environment.addTraineesEnvironments(platform.getTraineesEnvironments(environment));

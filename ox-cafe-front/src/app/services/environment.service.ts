@@ -131,18 +131,4 @@ export class EnvironmentService {
       },
     });
   }
-
-  finishEnvironment(id: number): void {
-    this.http.post(`${this.apiUrl}/${id}/complete`, {}).subscribe({
-      next: () => {
-        console.log('Environnement marqué comme complet avec succès.');
-      },
-      error: (err) => {
-        console.error(
-          'Erreur lors de la finalisation de l’environnement :',
-          err,
-        );
-      },
-    });
-  }
 }
