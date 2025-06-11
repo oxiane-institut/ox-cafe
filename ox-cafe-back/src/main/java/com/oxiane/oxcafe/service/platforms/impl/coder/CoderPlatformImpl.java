@@ -50,7 +50,7 @@ public class CoderPlatformImpl implements PlatformImpl {
         CreateWorkspaceRequestDTO createWorkspaceRequestDTO = getCreatedWorkspaceRequestDTO(environment);
 
         try {
-            environment.setPlatformUrl(new URI(UrlBuilder.resolveBaseUrl(coderBaseUrl, environment.getName())).toURL());
+            environment.setUrl(new URI(UrlBuilder.resolveBaseUrl(coderBaseUrl, environment.getName())).toURL());
             WorkspaceDTO workspaceDTO = coderApiClient.createWorkspace(createWorkspaceRequestDTO, "coder", SecurityUtils.getCurrentUsername(), SecurityUtils.getCurrentUserToken());
             environment.setPlatformId(workspaceDTO.getId());
             return environment;
@@ -133,15 +133,15 @@ public class CoderPlatformImpl implements PlatformImpl {
     }
 
     @Override
-    public String getVersions(String workspaceName) {
-        String current = getVersion(workspaceName);
-        String latest = getCoderLastestVersion(workspaceName).orElse("");
+    public String getReleases(String workspaceName) {
+        String current = getRelease(workspaceName);
+        String latest = getCoderLastestRelease(workspaceName).orElse("");
         return current + latest;
     }
 
     @Override
-    public String getVersion(String WorkspaceName) {
-        return getCoderCurrentVersion(WorkspaceName).orElse("Coder (version inconnue)");
+    public String getRelease(String WorkspaceName) {
+        return getCoderCurrentRelease(WorkspaceName).orElse("Coder (version inconnue)");
     }
 
     @Override
@@ -169,10 +169,9 @@ public class CoderPlatformImpl implements PlatformImpl {
 
         return workspaceDTOs.stream()
                 .map(ws -> new TraineeEnvironment(
-                        ws.getName(),
                         resolveStatus(ws),
                         ws.getOwnerName(),
-                        getTraineeEnvironmentUrl(environment.getName(), ws.getOwnerName(), ws.getName())
+                        getTraineeUrl(environment.getName(), ws.getOwnerName(), ws.getName())
                 ))
                 .toList();
     }
@@ -194,7 +193,7 @@ public class CoderPlatformImpl implements PlatformImpl {
                 .getSession_token();
     }
 
-    private URL getTraineeEnvironmentUrl(String environmentName, String ownerName, String templateName) {
+    private URL getTraineeUrl(String environmentName, String ownerName, String templateName) {
         try {
             return new URI(UrlBuilder.resolveBaseUrl(coderBaseUrl, environmentName))
                     .resolve("@" + ownerName + "/")
@@ -205,13 +204,13 @@ public class CoderPlatformImpl implements PlatformImpl {
         }
     }
 
-    private Optional<String> getCoderCurrentVersion(String workspaceName) {
+    private Optional<String> getCoderCurrentRelease(String workspaceName) {
         return coderApiClient.getBuildInfo(workspaceName)
                 .map(BuildInfoResponseDTO::getVersion)
                 .map(version -> "Coder " + version);
     }
 
-    private Optional<String> getCoderLastestVersion(String workspaceName) {
+    private Optional<String> getCoderLastestRelease(String workspaceName) {
         Optional<UpdateCheckResponseDTO> updateCheckResponseDTO = coderApiClient.getUpdateCheck(workspaceName);
 
         return updateCheckResponseDTO.flatMap(dto -> {

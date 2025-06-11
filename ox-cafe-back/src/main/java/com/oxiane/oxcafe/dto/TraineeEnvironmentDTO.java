@@ -4,5 +4,5 @@ import com.oxiane.oxcafe.model.Environment;
 
 import java.net.URL;
 
-public record TraineeEnvironmentDTO(Environment.Status status, URL traineeEnvironmentURL) {
+public record TraineeEnvironmentDTO(Environment.Status status, String ownerName, URL url) {
 }

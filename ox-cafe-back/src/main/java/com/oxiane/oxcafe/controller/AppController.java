@@ -36,11 +36,11 @@ public class AppController {
             @ApiResponse(responseCode = "200", description = "Get releases to display")
     })
 
-    public ResponseEntity<String> getOxCafePlatformVersion() {
-        String oxCafeVersion = "OxCafe v" + appVersion + " (" + activeProfil + ")";
-        String platformVersion = platform.getVersions("coder");
+    public ResponseEntity<String> getOxCafePlatformReleases() {
+        String oxCafeRelease = "OxCafe v" + appVersion + " (" + activeProfil + ")";
+        String platformRelease = platform.getReleases("coder");
 
-        return ResponseEntity.ok(oxCafeVersion + " - " + platformVersion);
+        return ResponseEntity.ok(oxCafeRelease + " - " + platformRelease);
     }
 
     @GetMapping("/ping")

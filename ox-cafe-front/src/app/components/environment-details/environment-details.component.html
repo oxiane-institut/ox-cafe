@@ -88,9 +88,9 @@
                   <ul class="mb-0 ps-3">
                     <li>
                       Url :
-                      <a [href]="env.platformUrl" target="_blank">Coder</a>
+                      <a [href]="env.url" target="_blank">Coder</a>
                     </li>
-                    <li>Version : {{ env.platformRelease }}</li>
+                    <li>Version : {{ env.release }}</li>
                   </ul>
                 </div>
               }
@@ -131,7 +131,6 @@
         <table class="table table-striped w-100">
           <thead class="oxiane-header">
             <tr>
-              <th class="oxiane-blue" scope="col">Nom</th>
               <th class="oxiane-blue" scope="col">Email</th>
               <th class="oxiane-blue" scope="col">Mot de passe</th>
               <th class="oxiane-blue" scope="col">Url VM</th>
@@ -142,17 +141,12 @@
           <tbody>
             @for (trainee of env.trainees; track trainee) {
               <tr class="align-middle">
-                <td>{{ trainee.name }}</td>
                 <td>{{ trainee.email }}</td>
                 <td>{{ trainee.password }}</td>
                 <td>
                   @if (trainee.traineeEnvironment) {
                     <button
-                      (click)="
-                        goToTraineeVM(
-                          trainee.traineeEnvironment.traineeEnvironmentURL
-                        )
-                      "
+                      (click)="goToTraineeVM(trainee.traineeEnvironment.url)"
                       class="btn btn-outline-secondary rounded-circle"
                     >
                       <i class="bi bi-hdd-network"></i>

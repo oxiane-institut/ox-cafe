@@ -45,15 +45,15 @@ public interface EnvironmentMapper {
     @Mapping(target = "requesterEmail", expression = "java(com.oxiane.oxcafe.utils.SecurityUtils.getCurrentUserEmail())")
     @Mapping(target = "id", ignore = true)
     @Mapping(target = "status", ignore = true)
-    @Mapping(target = "platformUrl", ignore = true)
-    @Mapping(target = "platformRelease", ignore = true)
+    @Mapping(target = "url", ignore = true)
+    @Mapping(target = "release", ignore = true)
     @Mapping(target = "platformId", ignore = true)
     Environment toEntity(EnvironmentPayload dto);
 
     @Mapping(source = "startDate", target = "startdate", qualifiedByName = "localDateToString")
     @Mapping(source = "startTime", target = "starttime", qualifiedByName = "localTimeToString")
     @Mapping(source = "requesterPassword", target = "requesterPassword")
-    @Mapping(source = "platformUrl", target = "platformUrl")
-    @Mapping(source = "platformRelease", target = "platformRelease")
+    @Mapping(source = "url", target = "url")
+    @Mapping(source = "release", target = "release")
     EnvironmentDTO toDto(Environment entity);
 }

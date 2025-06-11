@@ -2,6 +2,6 @@ package com.oxiane.oxcafe.model;
 
 import java.net.URL;
 
-public record TraineeEnvironment(String name, Environment.Status status, String ownerName, URL traineeEnvironmentURL) {
+public record TraineeEnvironment(Environment.Status status, String ownerName, URL url) {
 
 }

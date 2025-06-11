@@ -35,19 +35,19 @@ public class Environment {
     @ElementCollection
     @CollectionTable(name = "environment_trainees", joinColumns = @JoinColumn(name = "environment_id"))
     private List<Trainee> trainees;
-    private URL platformUrl;
+    private URL url;
     private String platformId;
     @Transient
-    private String platformRelease;
+    private String release;
     @Transient
     private Status status;
 
-    public URL getPlatformUrl() {
-        return platformUrl;
+    public URL getUrl() {
+        return url;
     }
 
-    public void setPlatformUrl(URL platformUrl) {
-        this.platformUrl = platformUrl;
+    public void setUrl(URL url) {
+        this.url = url;
     }
 
     public String getPlatformId() {
@@ -58,12 +58,12 @@ public class Environment {
         this.platformId = platformId;
     }
 
-    public String getPlatformRelease() {
-        return platformRelease;
+    public String getRelease() {
+        return release;
     }
 
-    public void setPlatformRelease(String platformRelease) {
-        this.platformRelease = platformRelease;
+    public void setRelease(String release) {
+        this.release = release;
     }
 
     public Boolean getCompleted() {

@@ -21,8 +21,8 @@ export function mapDtoToEnvironment(dto: EnvironmentDTO): Environment {
     trainees: [...dto.trainees],
     trainerName: dto.trainerName,
     status: dto.status,
-    platformUrl: dto.platformUrl,
-    platformRelease: dto.platformRelease,
+    url: dto.url,
+    release: dto.release,
   };
 }
 
@@ -49,7 +49,7 @@ export function mapEnvironmentToDto(env: Environment): EnvironmentDTO {
     trainees: [...env.trainees],
     trainerName: env.trainerName,
     status: env.status,
-    platformUrl: env.platformUrl,
-    platformRelease: env.platformRelease,
+    url: env.url,
+    release: env.release,
   };
 }

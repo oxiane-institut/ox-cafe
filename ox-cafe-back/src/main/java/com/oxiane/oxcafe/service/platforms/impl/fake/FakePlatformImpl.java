@@ -32,12 +32,12 @@ public class FakePlatformImpl implements PlatformImpl {
     }
 
     @Override
-    public String getVersions(String environmentName) {
+    public String getReleases(String environmentName) {
         return "fake v1 for" + environmentName;
     }
 
     @Override
-    public String getVersion(String environmentName) {
+    public String getRelease(String environmentName) {
         return "fake v2 for" + environmentName;
     }
 
@@ -49,7 +49,7 @@ public class FakePlatformImpl implements PlatformImpl {
     @Override
     public List<TraineeEnvironment> getTraineesEnvironments(Environment environment) {
         try {
-            return List.of(new TraineeEnvironment("NoName", Environment.Status.UNFOUND, "noOwner", new URI("anywhere").toURL()));
+            return List.of(new TraineeEnvironment(Environment.Status.UNFOUND, "noOwner", new URI("anywhere").toURL()));
         } catch (URISyntaxException | MalformedURLException e) {
             throw new RuntimeException(e);
         }

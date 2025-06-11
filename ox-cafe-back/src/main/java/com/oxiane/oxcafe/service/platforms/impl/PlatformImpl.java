@@ -13,9 +13,9 @@ public interface PlatformImpl {
 
     Environment.Status getStatus(Environment environment);
 
-    String getVersions(String environmentName);
+    String getReleases(String environmentName);
 
-    String getVersion(String WorkspaceName);
+    String getRelease(String WorkspaceName);
 
     Environment completeEnvironment(Environment environment);
 

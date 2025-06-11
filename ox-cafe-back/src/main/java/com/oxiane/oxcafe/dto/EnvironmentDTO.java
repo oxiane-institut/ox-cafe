@@ -27,24 +27,24 @@ public class EnvironmentDTO extends EnvironmentCommonDTO {
     @Valid
     private List<TraineeDTO> traineesDTO;
     @NotNull(message = "URL is required")
-    private URL platformUrl;
-    @NotNull(message = "platformRelease is required")
-    private String platformRelease;
+    private URL url;
+    @NotNull(message = "release is required")
+    private String release;
 
-    public String getPlatformRelease() {
-        return platformRelease;
+    public String getRelease() {
+        return release;
     }
 
-    public void setPlatformRelease(String platformRelease) {
-        this.platformRelease = platformRelease;
+    public void setRelease(String release) {
+        this.release = release;
     }
 
-    public URL getPlatformUrl() {
-        return platformUrl;
+    public URL getUrl() {
+        return url;
     }
 
-    public void setPlatformUrl(URL platformUrl) {
-        this.platformUrl = platformUrl;
+    public void setUrl(URL url) {
+        this.url = url;
     }
 
     public String getTrainerPassword() {

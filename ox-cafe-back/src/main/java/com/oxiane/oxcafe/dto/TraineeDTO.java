@@ -1,6 +1,5 @@
 package com.oxiane.oxcafe.dto;
 
-import com.oxiane.oxcafe.utils.EmailUtils;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 
@@ -30,14 +29,6 @@ public class TraineeDTO {
 
     public void setTraineeEnvironment(TraineeEnvironmentDTO traineeEnvironment) {
         this.traineeEnvironment = traineeEnvironment;
-    }
-
-    public String getUsername() {
-        return email.substring(0, email.indexOf('@'));
-    }
-
-    public String getName() {
-        return EmailUtils.formatEmailPrefixWithSpaces(getUsername());
     }
 
     public String getEmail() {
