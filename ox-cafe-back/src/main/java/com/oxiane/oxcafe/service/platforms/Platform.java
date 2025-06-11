@@ -43,4 +43,12 @@ public class Platform {
     public List<TraineeEnvironment> getTraineesEnvironments(Environment environment) {
         return platformImpl.getTraineesEnvironments(environment);
     }
+
+    public Environment stopEnvironmentById(Environment environment) {
+        return platformImpl.stopEnvironmentById(environment);
+    }
+
+    public Environment startEnvironmentById(Environment environment) {
+        return platformImpl.startEnvironmentById(environment);
+    }
 }

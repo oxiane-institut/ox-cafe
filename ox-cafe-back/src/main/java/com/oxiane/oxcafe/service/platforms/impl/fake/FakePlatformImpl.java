@@ -54,4 +54,14 @@ public class FakePlatformImpl implements PlatformImpl {
             throw new RuntimeException(e);
         }
     }
+
+    @Override
+    public Environment stopEnvironmentById(Environment environment) {
+        return environment;
+    }
+
+    @Override
+    public Environment startEnvironmentById(Environment environment) {
+        return environment;
+    }
 }

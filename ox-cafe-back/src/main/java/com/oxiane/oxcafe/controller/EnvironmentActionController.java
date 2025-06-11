@@ -1,0 +1,58 @@
+package com.oxiane.oxcafe.controller;
+
+import com.oxiane.oxcafe.service.EnvironmentService;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+@RequestMapping("/api/environments")
+@PreAuthorize("hasRole('OWNER')")
+@Tag(name = "Environment actions", description = "Endpoints to manage actions on environments")
+public class EnvironmentActionController {
+
+    private static final Logger logger = LoggerFactory.getLogger(EnvironmentActionController.class);
+
+    private final EnvironmentService environmentService;
+
+    public EnvironmentActionController(EnvironmentService environmentService) {
+        this.environmentService = environmentService;
+    }
+
+    @PostMapping("/{id}/stop")
+    @Operation(summary = "Stop one environment",
+            description = "Stop the environment and trainee vms.")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Stop order has been send and accepted."),
+            @ApiResponse(responseCode = "204", description = "No environment found."),
+    })
+    public ResponseEntity<?> stopEnvironmentById(@PathVariable Long id) {
+
+        return environmentService.stopEnvironmentById(id)
+                .map(ResponseEntity::ok)
+                .orElseGet(() -> ResponseEntity.noContent().build());
+    }
+
+    @PostMapping("/{id}/start")
+    @Operation(summary = "Start one environment",
+            description = "Start the environment and trainee vms.")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Start order has been send and accepted."),
+            @ApiResponse(responseCode = "204", description = "No environment found."),
+    })
+    public ResponseEntity<?> startEnvironmentById(@PathVariable Long id) {
+
+        return environmentService.startEnvironmentById(id)
+                .map(ResponseEntity::ok)
+                .orElseGet(() -> ResponseEntity.noContent().build());
+    }
+}

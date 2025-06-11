@@ -20,4 +20,8 @@ public interface PlatformImpl {
     Environment completeEnvironment(Environment environment);
 
     List<TraineeEnvironment> getTraineesEnvironments(Environment environment);
+
+    Environment stopEnvironmentById(Environment environment);
+
+    Environment startEnvironmentById(Environment environment);
 }

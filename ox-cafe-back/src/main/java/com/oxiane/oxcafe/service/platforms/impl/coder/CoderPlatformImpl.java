@@ -52,6 +52,7 @@ public class CoderPlatformImpl implements PlatformImpl {
         try {
             environment.setUrl(new URI(UrlBuilder.resolveBaseUrl(coderBaseUrl, environment.getName())).toURL());
             WorkspaceDTO workspaceDTO = coderApiClient.createWorkspace(createWorkspaceRequestDTO, "coder", SecurityUtils.getCurrentUsername(), SecurityUtils.getCurrentUserToken());
+            environment.setPlatformId(workspaceDTO.getId());
             return environment;
         } catch (ApiException e) {
             String msg = "API call failed [" + e.getStatusCode() + "] : " + e.getBody();
@@ -176,6 +177,18 @@ public class CoderPlatformImpl implements PlatformImpl {
                 .toList();
     }
 
+    @Override
+    public Environment stopEnvironmentById(Environment environment) {
+        coderApiClient.actionToWorkspace(ActionsOnWorkspace.STOP.value, "coder", environment.getPlatformId(), SecurityUtils.getCurrentUserToken());
+        return environment;
+    }
+
+    @Override
+    public Environment startEnvironmentById(Environment environment) {
+        coderApiClient.actionToWorkspace(ActionsOnWorkspace.START.value, "coder", environment.getPlatformId(), SecurityUtils.getCurrentUserToken());
+        return environment;
+    }
+
     private String getInitiatorCoderToken(Environment environment) {
         return coderAuthService.authenticate(environment.getRequesterEmail(), environment.getRequesterPassword(), environment.getName())
                 .getSession_token();
@@ -210,5 +223,21 @@ public class CoderPlatformImpl implements PlatformImpl {
                 return Optional.empty();
             }
         });
+    }
+
+    public enum ActionsOnWorkspace {
+        STOP("stop"),
+        START("start");
+
+        private final String value;
+
+        ActionsOnWorkspace(String value) {
+            this.value = value;
+        }
+
+        @Override
+        public String toString() {
+            return value;
+        }
     }
 }

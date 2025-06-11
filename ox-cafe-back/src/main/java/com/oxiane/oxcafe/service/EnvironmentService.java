@@ -68,4 +68,14 @@ public class EnvironmentService {
         return environmentRepository.save(environment);
     }
 
+    public Optional<Environment> stopEnvironmentById(Long id) {
+        return environmentRepository.findById(id)
+                .map(platform::stopEnvironmentById);
+
+    }
+
+    public Optional<Environment> startEnvironmentById(Long id) {
+        return environmentRepository.findById(id)
+                .map(platform::startEnvironmentById);
+    }
 }

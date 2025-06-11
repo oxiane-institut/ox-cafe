@@ -7,10 +7,10 @@
       src="recharger.png"
       alt="Recharger"
       style="width: 24px; height: 24px; cursor: pointer"
-      (click)="reload(); $event.stopPropagation()"
+      (click)="reloadEnvironmentDetails(); $event.stopPropagation()"
     />
   </div>
-  @if (showDto()) {
+  @if (isShowingDto()) {
     <pre>{{ env | json }}</pre>
   }
   <div class="card bg-light">
@@ -31,7 +31,7 @@
             {{ env.trainees.length }}
           </p>
 
-          @if (!isUnfound()) {
+          @if (!isUnfoundEnvironment()) {
             <div
               class="d-flex justify-content-between align-items-center"
               style="gap: 0.5rem"
@@ -39,12 +39,20 @@
               <!-- Zone gauche : Start + Stop -->
               <div class="d-flex gap-2">
                 <!-- START -->
-                <button class="btn-square" aria-label="Lancer l’environnement">
+                <button
+                  class="btn-square"
+                  aria-label="Lancer l’environnement"
+                  (click)="startEnvironment(env.id)"
+                >
                   <i class="bi bi-play-fill fs-4"></i>
                 </button>
 
                 <!-- STOP -->
-                <button class="btn-square" aria-label="Arrêter l’environnement">
+                <button
+                  class="btn-square"
+                  aria-label="Arrêter l’environnement"
+                  (click)="stopEnvironment(env.id)"
+                >
                   <i class="bi bi-stop-fill fs-4"></i>
                 </button>
               </div>
@@ -63,7 +71,7 @@
             {{ env.trainerPassword }}
           </p>
 
-          @if (!isUnfound()) {
+          @if (!isUnfoundEnvironment()) {
             <div class="card shadow-sm rounded p-3">
               <div class="d-flex justify-content-between align-items-center">
                 <h6 class="mb-0">Paramètres de la plateforme</h6>
@@ -103,7 +111,7 @@
             <strong>Mot de passe de l'initiateur : </strong>
             {{ env.requesterPassword }}
           </p>
-          @if (!isUnfound()) {
+          @if (!isUnfoundEnvironment()) {
             <div class="d-flex justify-content-end">
               <button class="btn-square" aria-label="Supprimer l’environnement">
                 <i class="bi bi-trash-fill fs-4"></i>
@@ -141,7 +149,9 @@
                   @if (trainee.traineeEnvironment) {
                     <button
                       (click)="
-                        goToVM(trainee.traineeEnvironment.traineeEnvironmentURL)
+                        goToTraineeVM(
+                          trainee.traineeEnvironment.traineeEnvironmentURL
+                        )
                       "
                       class="btn btn-outline-secondary rounded-circle"
                     >

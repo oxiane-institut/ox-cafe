@@ -3,10 +3,7 @@ package com.oxiane.oxcafe.service.platforms.impl.coder;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.oxiane.oxcafe.dto.coder.CreateUserRequestWithOrgsDTO;
 import com.oxiane.oxcafe.dto.coder.CreateWorkspaceRequestDTO;
-import com.oxiane.oxcafe.dto.coder.elements.RolesDTO;
-import com.oxiane.oxcafe.dto.coder.elements.TemplateDTO;
-import com.oxiane.oxcafe.dto.coder.elements.UpdateRolesDTO;
-import com.oxiane.oxcafe.dto.coder.elements.UserDTO;
+import com.oxiane.oxcafe.dto.coder.elements.*;
 import com.oxiane.oxcafe.dto.coder.responses.BuildInfoResponseDTO;
 import com.oxiane.oxcafe.dto.coder.responses.UpdateCheckResponseDTO;
 import com.oxiane.oxcafe.dto.coder.responses.WorkspaceDTO;
@@ -257,5 +254,26 @@ public class CoderApiClient {
             throw new RuntimeException(e);
         }
         return Optional.empty();
+    }
+
+    public void actionToWorkspace(String actionValue, String workspaceName, String platformId, String token) {
+        try {
+            URI uri = new URI(UrlBuilder.resolveBaseUrl(coderApiBaseUrl, workspaceName))
+                    .resolve("workspaces/")
+                    .resolve(platformId + "/")
+                    .resolve("builds");
+
+            WorkspaceTransitionDTO workspaceTransitionDTO = new WorkspaceTransitionDTO(actionValue);
+
+            restClient.post()
+                    .uri(uri)
+                    .header("Coder-Session-Token", token)
+                    .body(workspaceTransitionDTO)
+                    .retrieve()
+                    .body(Object.class);
+
+        } catch (URISyntaxException e) {
+            throw new RuntimeException(e);
+        }
     }
 }

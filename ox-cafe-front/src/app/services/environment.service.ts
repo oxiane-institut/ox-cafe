@@ -110,6 +110,28 @@ export class EnvironmentService {
       .subscribe((state) => this.stateSubject.next(state));
   }
 
+  stopEnvironment(id: number) {
+    this.http.post(`${this.apiUrl}/${id}/stop`, {}).subscribe({
+      next: () => {
+        console.log('Environnement marqué comme "en cours d’arret"');
+      },
+      error: (err) => {
+        console.error('Erreur lors de l’arret de l’environnement :', err);
+      },
+    });
+  }
+
+  startEnvironment(id: number) {
+    this.http.post(`${this.apiUrl}/${id}/start`, {}).subscribe({
+      next: () => {
+        console.log('Environnement marqué comme "en cours d’arret"');
+      },
+      error: (err) => {
+        console.error('Erreur lors de l’arret de l’environnement :', err);
+      },
+    });
+  }
+
   finishEnvironment(id: number): void {
     this.http.post(`${this.apiUrl}/${id}/complete`, {}).subscribe({
       next: () => {

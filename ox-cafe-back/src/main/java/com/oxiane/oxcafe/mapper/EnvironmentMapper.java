@@ -48,6 +48,7 @@ public interface EnvironmentMapper {
     @Mapping(target = "status", ignore = true)
     @Mapping(target = "url", ignore = true)
     @Mapping(target = "platformRelease", ignore = true)
+    @Mapping(target = "platformId", ignore = true)
     Environment toEntity(EnvironmentPayload dto);
 
     @Mapping(source = "startDate", target = "startdate", qualifiedByName = "localDateToString")

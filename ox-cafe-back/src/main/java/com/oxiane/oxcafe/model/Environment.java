@@ -37,10 +37,19 @@ public class Environment {
     @CollectionTable(name = "environment_trainees", joinColumns = @JoinColumn(name = "environment_id"))
     private List<Trainee> trainees;
     private URL url;
+    private String platformId;
     @Transient
     private String platformRelease;
     @Transient
     private Status status;
+
+    public String getPlatformId() {
+        return platformId;
+    }
+
+    public void setPlatformId(String platformId) {
+        this.platformId = platformId;
+    }
 
     public String getPlatformRelease() {
         return platformRelease;

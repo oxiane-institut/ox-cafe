@@ -1,17 +1,18 @@
 import {
-  AfterViewInit,
   Component,
   EventEmitter,
   input,
-  Input,
-  OnInit,
+  OnDestroy,
   Output,
 } from '@angular/core';
 import { Environment } from '../../models/environment.model';
-import { AsyncPipe, DatePipe, JsonPipe } from '@angular/common';
-import { EnvironmentService } from '../../services/environment.service';
+import { DatePipe, JsonPipe } from '@angular/common';
 import { StateDisplayComponent } from '../state-display/state-display.component';
 import { WorkspaceStatus } from '../../models/workspace-status';
+import { ActionState } from '../../models/action-status.model';
+import { filter, Observable, Subject, takeUntil } from 'rxjs';
+import { EnvironmentActionService } from '../../services/environment-action.service';
+import { ActionStatus } from '../../models/action-state.enum';
 
 @Component({
   selector: 'oxi-environment-details',
@@ -20,15 +21,64 @@ import { WorkspaceStatus } from '../../models/workspace-status';
   templateUrl: './environment-details.component.html',
   styleUrl: './environment-details.component.css',
 })
-export class EnvironmentDetailsComponent {
+export class EnvironmentDetailsComponent implements OnDestroy {
+  @Output() refreshRequested: EventEmitter<void> = new EventEmitter<void>();
   environment = input<Environment>({} as Environment);
+  state$: Observable<ActionState>;
 
-  constructor(private environmentService: EnvironmentService) {}
+  private destroy$: Subject<void> = new Subject<void>();
 
   private showDTO: boolean = false;
   private showPlatformParams: boolean = false;
 
-  @Output() refreshRequested = new EventEmitter<void>();
+  constructor(private environmentActionService: EnvironmentActionService) {
+    this.state$ = this.environmentActionService.state$;
+
+    this.state$
+      .pipe(
+        filter((state) => state.status === ActionStatus.Success),
+        takeUntil(this.destroy$),
+      )
+      .subscribe(() => this.reloadEnvironmentDetails());
+  }
+  ngOnDestroy(): void {
+    this.destroy$.next();
+    this.destroy$.complete();
+  }
+
+  stopEnvironment(id: number): void {
+    this.environmentActionService.stopEnvironment(id);
+  }
+
+  startEnvironment(id: number): void {
+    this.environmentActionService.startEnvironment(id);
+  }
+
+  //
+
+  reloadEnvironmentDetails(): void {
+    this.refreshRequested.emit();
+  }
+
+  showHideDto(): void {
+    this.showDTO = !this.showDTO;
+  }
+
+  isShowingDto(): boolean {
+    return this.showDTO;
+  }
+
+  showHidePlatformParams(): void {
+    this.showPlatformParams = !this.showPlatformParams;
+  }
+
+  isShowingPlatformParams(): boolean {
+    return this.showPlatformParams;
+  }
+
+  goToTraineeVM(url: string): void {
+    window.open(url, '_blank');
+  }
 
   durationLabel(duration: number, unit: 'days' | 'hours'): string {
     const unitLabel =
@@ -42,36 +92,7 @@ export class EnvironmentDetailsComponent {
     return `${duration} ${unitLabel}`;
   }
 
-  finishEnvironment(id: number) {
-    this.environmentService.finishEnvironment(id);
-  }
-
-  showHideDto(): void {
-    this.showDTO = !this.showDTO;
-  }
-
-  showHidePlatformParams(): void {
-    this.showPlatformParams = !this.showPlatformParams;
-  }
-
-  showDto(): boolean {
-    return this.showDTO;
-  }
-
-  isShowingPlatformParams(): boolean {
-    return this.showPlatformParams;
-  }
-
-  goToVM(url: string): void {
-    window.open(url, '_blank');
-  }
-
-  reload(): void {
-    this.refreshRequested.emit();
-  }
-
-  isUnfound(): boolean {
-    console.log(this.environment().status);
+  isUnfoundEnvironment(): boolean {
     return this.environment().status === WorkspaceStatus.Unfound;
   }
 }

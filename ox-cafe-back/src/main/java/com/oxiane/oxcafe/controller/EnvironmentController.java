@@ -72,7 +72,7 @@ public class EnvironmentController {
 
     @GetMapping("/{id}")
     @Operation(summary = "Get one environments",
-            description = "Fetches a list of all environments from the system.")
+            description = "Fetches a environment from the system.")
     @ApiResponses(value = {
             @ApiResponse(responseCode = "200", description = "Successfully retrieved the environment."),
             @ApiResponse(responseCode = "204", description = "No environment found."),
