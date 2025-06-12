@@ -37,10 +37,23 @@ public class AppController {
     })
 
     public ResponseEntity<String> getOxCafePlatformReleases() {
-        String oxCafeRelease = "OxCafe v" + appVersion + " (" + activeProfil + ")";
+        String oxCafeRelease = "Ox-Cafe v" + appVersion + " (" + activeProfil + ")";
         String platformRelease = platform.getReleases("coder");
 
         return ResponseEntity.ok(oxCafeRelease + " - " + platformRelease);
+    }
+
+    @GetMapping("/version")
+    @Operation(
+            summary = "Get OX Cafe version",
+            description = "Receives OX Cafe information "
+    )
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Get releases to display")
+    })
+
+    public ResponseEntity<String> getOxCafeReleases() {
+        return ResponseEntity.ok("Ox-Cafe v" + appVersion);
     }
 
     @GetMapping("/ping")

@@ -12,7 +12,7 @@
         <h1 class="h5 mb-0 fst-italic oxiane-blue">
           Anticiper, comprendre, transmettre
         </h1>
-        <div class="ox-cafe-circle">OX-Cafe</div>
+        <div class="ox-cafe-circle" (click)="openDialog()">OX-Cafe</div>
       </div>
 
       <!-- Bande inférieure -->
@@ -37,4 +37,11 @@
       </div>
     </div>
   </div>
+
+  @if (dialogOpen) {
+    <oxi-about-dialog
+      [contributors]="contributors"
+      (close)="closeDialog()"
+    ></oxi-about-dialog>
+  }
 </header>

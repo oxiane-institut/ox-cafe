@@ -1,0 +1,39 @@
+<div class="lightbox-backdrop" (click)="onClose()">
+  <div class="lightbox" (click)="$event.stopPropagation()">
+    <div
+      class="lightbox-header d-flex justify-content-between align-items-center"
+    >
+      <div class="d-flex align-items-center gap-3">
+        <img src="logo.svg" alt="Logo" height="50" />
+        <h4 class="mb-0 oxiane-blue">OX-Cafe</h4>
+      </div>
+
+      <div>
+        {{ oxCafePlatformReleases }}
+      </div>
+    </div>
+    <div class="lightbox-body">
+      <div>
+        <h5 class="oxiane-blue">OX-Contributeurs</h5>
+        <ul>
+          @for (contributor of contributors; track contributor) {
+            <li>
+              <strong>{{ contributor.name }}</strong> — {{ contributor.role }}
+            </li>
+          }
+        </ul>
+      </div>
+      <div>
+        <small
+          ><small>
+            <a target="_blank" href="https://icons8.com/icon/2572/java"
+              >Logo Java Coffee Cup</a
+            >
+            icône par
+            <a target="_blank" href="https://icons8.com">Icons8</a></small
+          ></small
+        >
+      </div>
+    </div>
+  </div>
+</div>

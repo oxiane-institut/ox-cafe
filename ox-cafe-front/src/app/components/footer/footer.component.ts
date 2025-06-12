@@ -3,10 +3,10 @@ import { AppService } from '../../services/app.service';
 import { Subject, takeUntil } from 'rxjs';
 
 @Component({
-    selector: 'oxi-footer',
-    imports: [],
-    templateUrl: './footer.component.html',
-    styleUrl: './footer.component.css'
+  selector: 'oxi-footer',
+  imports: [],
+  templateUrl: './footer.component.html',
+  styleUrl: './footer.component.css',
 })
 export class FooterComponent implements OnInit {
   oxCafePlatformReleases: string = 'Chargement des versions';
@@ -14,7 +14,7 @@ export class FooterComponent implements OnInit {
   constructor(private appService: AppService) {}
 
   ngOnInit(): void {
-    this.appService.getVersion().subscribe({
+    this.appService.getVersions().subscribe({
       next: (v) => (this.oxCafePlatformReleases = v),
       error: (err) => {
         console.error(err);
