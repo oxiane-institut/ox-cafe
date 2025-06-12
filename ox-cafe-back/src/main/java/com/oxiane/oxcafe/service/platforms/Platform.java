@@ -46,6 +46,10 @@ public class Platform {
         return platformImpl.getTraineesEnvironments(environment);
     }
 
+    public List<Action> resolveActions(Environment environment) {
+        return ActionTypesMapper.mapToActions(platformImpl.resolveEnvironmentActionTypes(environment.getStatus()), environment.getId());
+    }
+
     public Environment stopEnvironmentById(Environment environment) {
         return platformImpl.stopEnvironmentById(environment);
     }
@@ -54,7 +58,4 @@ public class Platform {
         return platformImpl.startEnvironmentById(environment);
     }
 
-    public List<Action> resolveActions(Environment environment) {
-        return ActionTypesMapper.mapToActions(platformImpl.resolveEnvironmentActionTypes(environment.getStatus()), environment.getId());
-    }
 }

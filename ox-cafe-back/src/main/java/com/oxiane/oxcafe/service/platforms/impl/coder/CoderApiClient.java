@@ -256,7 +256,7 @@ public class CoderApiClient {
         return Optional.empty();
     }
 
-    public void actionToWorkspace(String actionValue, String workspaceName, String platformId, String token) {
+    public void postActionToWorkspace(String actionValue, String workspaceName, String platformId, String token) {
         try {
             URI uri = new URI(UrlBuilder.resolveBaseUrl(coderApiBaseUrl, workspaceName))
                     .resolve("workspaces/")
@@ -276,4 +276,5 @@ public class CoderApiClient {
             throw new RuntimeException(e);
         }
     }
+    
 }

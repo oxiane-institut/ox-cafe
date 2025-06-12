@@ -154,13 +154,8 @@ public class CoderPlatformImpl implements PlatformImpl {
 
         Set<Environment.Status> excludedStatuses = EnumSet.of(
                 Environment.Status.UNKNOWN,
-                Environment.Status.UNFOUND,
-                Environment.Status.STARTING,
-                Environment.Status.FAILED,
-                Environment.Status.CANCELING,
-                Environment.Status.CANCELED,
-                Environment.Status.DELETED,
-                Environment.Status.DELETING);
+                Environment.Status.UNFOUND
+        );
 
         List<WorkspaceDTO> workspaceDTOs =
                 excludedStatuses.contains(environment.getStatus())
@@ -178,20 +173,36 @@ public class CoderPlatformImpl implements PlatformImpl {
 
     @Override
     public EnumSet<Environment.ActionTypes> resolveEnvironmentActionTypes(Environment.Status status) {
-        // EnumSet<Environment.ActionTypes> availableActionTypes = CoderWorkspaceActionRegistry.getAvailableActionTypesByStatus(status);
         return CoderWorkspaceActionRegistry.getAvailableActionTypesByStatus(status);
     }
 
     @Override
     public Environment stopEnvironmentById(Environment environment) {
-        coderApiClient.actionToWorkspace(Environment.ActionTypes.STOP.getValue(), "coder", environment.getPlatformId(), SecurityUtils.getCurrentUserToken());
+        Environment.ActionTypes actionType = Environment.ActionTypes.STOP;
+        coderApiClient.postActionToWorkspace(actionType.getValue(), "coder", environment.getPlatformId(), SecurityUtils.getCurrentUserToken());
+        actionOnTraineeWorkspaces(environment, actionType);
+
         return environment;
     }
 
     @Override
     public Environment startEnvironmentById(Environment environment) {
-        coderApiClient.actionToWorkspace(Environment.ActionTypes.START.getValue(), "coder", environment.getPlatformId(), SecurityUtils.getCurrentUserToken());
+        Environment.ActionTypes actionType = Environment.ActionTypes.START;
+        coderApiClient.postActionToWorkspace(actionType.getValue(), "coder", environment.getPlatformId(), SecurityUtils.getCurrentUserToken());
+        actionOnTraineeWorkspaces(environment, actionType);
+
         return environment;
+    }
+
+    private void actionOnTraineeWorkspaces(Environment environment, Environment.ActionTypes actionType) {
+        String initiatorCoderToken = getInitiatorCoderToken(environment);
+        List<WorkspaceDTO> workspaces = getAllWorkspaces(environment.getName(), initiatorCoderToken);
+
+        workspaces.forEach(
+                workspace -> {
+                    coderApiClient.postActionToWorkspace(actionType.getValue(), environment.getName(), workspace.getId(), initiatorCoderToken);
+                }
+        );
     }
 
     private String getInitiatorCoderToken(Environment environment) {
@@ -229,6 +240,4 @@ public class CoderPlatformImpl implements PlatformImpl {
             }
         });
     }
-
-
 }

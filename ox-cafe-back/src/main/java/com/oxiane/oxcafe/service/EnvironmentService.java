@@ -62,8 +62,6 @@ public class EnvironmentService {
                     environment.setActions(platform.resolveActions(environment));
                     environment.addTraineesEnvironments(platform.getTraineesEnvironments(environment));
 
-                    EnvironmentDTO envDTO = environmentMapper.toDto(environment);
-
                     return environmentMapper.toDto(environment);
                 });
     }
