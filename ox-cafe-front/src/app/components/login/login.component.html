@@ -1,6 +1,16 @@
 <div class="login-wrapper">
   <div class="login-container">
-    <h2 class="title">OX Connect</h2>
+    <div
+      style="
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+      "
+    >
+      <h2 class="title">OX-Cafe</h2>
+      <img src="logo.svg" alt="Logo" height="60" />
+    </div>
     <form [formGroup]="loginForm" (ngSubmit)="onLogin()">
       <div class="form-group mb-3">
         <label for="username">Nom d'utilisateur</label>
