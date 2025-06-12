@@ -1,3 +1,4 @@
+import { ActionDTO } from './action-environment-dto.model';
 import { TraineeDTO } from './trainee-dto.model';
 
 export interface EnvironmentDTO {
@@ -17,4 +18,5 @@ export interface EnvironmentDTO {
   status: string | undefined;
   url: string;
   release: string;
+  actions: ActionDTO[];
 }

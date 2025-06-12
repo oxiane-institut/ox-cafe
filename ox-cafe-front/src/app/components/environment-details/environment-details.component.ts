@@ -6,7 +6,7 @@ import {
   Output,
 } from '@angular/core';
 import { Environment } from '../../models/environment.model';
-import { DatePipe, JsonPipe } from '@angular/common';
+import { DatePipe, JsonPipe, NgClass } from '@angular/common';
 import { StateDisplayComponent } from '../state-display/state-display.component';
 import { WorkspaceStatus } from '../../models/workspace-status';
 import { ActionState } from '../../models/action-status.model';
@@ -17,7 +17,7 @@ import { ActionStatus } from '../../models/action-state.enum';
 @Component({
   selector: 'oxi-environment-details',
   standalone: true,
-  imports: [DatePipe, JsonPipe, StateDisplayComponent],
+  imports: [DatePipe, JsonPipe, StateDisplayComponent, NgClass],
   templateUrl: './environment-details.component.html',
   styleUrl: './environment-details.component.css',
 })
@@ -27,9 +27,15 @@ export class EnvironmentDetailsComponent implements OnDestroy {
   state$: Observable<ActionState>;
 
   private destroy$: Subject<void> = new Subject<void>();
-
   private showDTO: boolean = false;
   private showPlatformParams: boolean = false;
+
+  private readonly iconMap: Record<string, string> = {
+    START: 'bi-play-fill',
+    STOP: 'bi-stop-fill',
+    DELETE: 'bi-trash-fill',
+    CANCEL: 'bi-x-circle-fill',
+  };
 
   constructor(private environmentActionService: EnvironmentActionService) {
     this.state$ = this.environmentActionService.state$;
@@ -52,6 +58,10 @@ export class EnvironmentDetailsComponent implements OnDestroy {
 
   startEnvironment(id: number): void {
     this.environmentActionService.startEnvironment(id);
+  }
+
+  executeAction(url: string): void {
+    this.environmentActionService.executeAction(url);
   }
 
   //
@@ -78,6 +88,10 @@ export class EnvironmentDetailsComponent implements OnDestroy {
 
   goToTraineeVM(url: string): void {
     window.open(url, '_blank');
+  }
+
+  getActionIcon(action: string): string {
+    return this.iconMap[action] ?? 'bi-question-circle-fill';
   }
 
   durationLabel(duration: number, unit: 'days' | 'hours'): string {

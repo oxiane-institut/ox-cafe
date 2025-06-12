@@ -1,3 +1,4 @@
+import { Action } from './action-environment.model';
 import { Trainee } from './trainee.model';
 
 export interface Environment {
@@ -16,4 +17,5 @@ export interface Environment {
   status: string | undefined;
   url: string;
   release: string;
+  actions: Action[];
 }

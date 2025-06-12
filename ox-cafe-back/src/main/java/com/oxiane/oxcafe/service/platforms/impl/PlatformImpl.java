@@ -3,6 +3,7 @@ package com.oxiane.oxcafe.service.platforms.impl;
 import com.oxiane.oxcafe.model.Environment;
 import com.oxiane.oxcafe.model.TraineeEnvironment;
 
+import java.util.EnumSet;
 import java.util.List;
 import java.util.Map;
 
@@ -20,6 +21,8 @@ public interface PlatformImpl {
     Environment completeEnvironment(Environment environment);
 
     List<TraineeEnvironment> getTraineesEnvironments(Environment environment);
+
+    EnumSet<Environment.ActionTypes> resolveEnvironmentActionTypes(Environment.Status status);
 
     Environment stopEnvironmentById(Environment environment);
 

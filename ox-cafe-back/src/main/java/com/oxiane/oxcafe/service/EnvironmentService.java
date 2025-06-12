@@ -59,7 +59,11 @@ public class EnvironmentService {
                         environment = platform.completeEnvironment(environment);
                         environmentRepository.save(environment);
                     }
+                    environment.setActions(platform.resolveActions(environment));
                     environment.addTraineesEnvironments(platform.getTraineesEnvironments(environment));
+
+                    EnvironmentDTO envDTO = environmentMapper.toDto(environment);
+
                     return environmentMapper.toDto(environment);
                 });
     }

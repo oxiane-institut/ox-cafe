@@ -55,5 +55,6 @@ public interface EnvironmentMapper {
     @Mapping(source = "requesterPassword", target = "requesterPassword")
     @Mapping(source = "url", target = "url")
     @Mapping(source = "release", target = "release")
+    @Mapping(source = "actions", target = "actions")
     EnvironmentDTO toDto(Environment entity);
 }

@@ -30,6 +30,16 @@ public class EnvironmentDTO extends EnvironmentCommonDTO {
     private URL url;
     @NotNull(message = "release is required")
     private String release;
+    @Valid
+    private List<ActionDTO> actionsDTO;
+
+    public List<ActionDTO> getActions() {
+        return actionsDTO;
+    }
+
+    public void setActions(List<ActionDTO> actionsDTO) {
+        this.actionsDTO = actionsDTO;
+    }
 
     public String getRelease() {
         return release;

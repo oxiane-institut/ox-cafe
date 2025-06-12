@@ -23,6 +23,7 @@ export function mapDtoToEnvironment(dto: EnvironmentDTO): Environment {
     status: dto.status,
     url: dto.url,
     release: dto.release,
+    actions: dto.actions,
   };
 }
 
@@ -51,5 +52,6 @@ export function mapEnvironmentToDto(env: Environment): EnvironmentDTO {
     status: env.status,
     url: env.url,
     release: env.release,
+    actions: env.actions,
   };
 }

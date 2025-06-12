@@ -9,6 +9,7 @@ import org.springframework.stereotype.Component;
 import java.net.MalformedURLException;
 import java.net.URI;
 import java.net.URISyntaxException;
+import java.util.EnumSet;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
@@ -54,6 +55,11 @@ public class FakePlatformImpl implements PlatformImpl {
             throw new RuntimeException(e);
         }
     }
+
+    public EnumSet<Environment.ActionTypes> resolveEnvironmentActionTypes(Environment.Status status) {
+        return EnumSet.noneOf(Environment.ActionTypes.class);
+    }
+
 
     @Override
     public Environment stopEnvironmentById(Environment environment) {

@@ -31,7 +31,7 @@ public class Environment {
     private String name;
     private String type;
     @Column(name = "is_completed", nullable = false)
-    private Boolean isCompleted;
+    private Boolean isCompleted = false;
     @ElementCollection
     @CollectionTable(name = "environment_trainees", joinColumns = @JoinColumn(name = "environment_id"))
     private List<Trainee> trainees;
@@ -41,6 +41,16 @@ public class Environment {
     private String release;
     @Transient
     private Status status;
+    @Transient
+    private List<Action> actions;
+
+    public List<Action> getActions() {
+        return actions;
+    }
+
+    public void setActions(List<Action> actions) {
+        this.actions = actions;
+    }
 
     public URL getUrl() {
         return url;
@@ -70,13 +80,13 @@ public class Environment {
         return isCompleted;
     }
 
-    @PrePersist
-    @PreUpdate
-    public void ensureIsCompletedIsNotNull() {
-        if (isCompleted == null) {
-            isCompleted = false;
-        }
-    }
+//    @PrePersist
+//    @PreUpdate
+//    public void ensureIsCompletedIsNotNull() {
+//        if (isCompleted == null) {
+//            isCompleted = false;
+//        }
+//    }
 
     public boolean isCompleted() {
         return isCompleted;
@@ -230,8 +240,6 @@ public class Environment {
                 '}';
     }
 
-
-    /**** AJOUT ***/
     public Trainer getTrainer() {
         String email = getTrainerEmail();
         String userName = EmailUtils.convertToUserName(email);
@@ -241,6 +249,29 @@ public class Environment {
                 .email(email)
                 .password(getTrainerPassword())
                 .build();
+    }
+
+    public enum ActionTypes {
+        STOP("stop"),
+        START("start"),
+        DELETE("delete"),
+        CANCEL("cancel");
+
+        private final String value;
+
+        ActionTypes(String value) {
+            this.value = value;
+        }
+
+        public String getValue() {
+            return value;
+        }
+
+        @Override
+        public String toString() {
+            return value;
+        }
+
     }
 
     public enum Status {

@@ -1,5 +1,7 @@
 package com.oxiane.oxcafe.service.platforms;
 
+import com.oxiane.oxcafe.mapper.ActionTypesMapper;
+import com.oxiane.oxcafe.model.Action;
 import com.oxiane.oxcafe.model.Environment;
 import com.oxiane.oxcafe.model.TraineeEnvironment;
 import com.oxiane.oxcafe.service.platforms.impl.PlatformImpl;
@@ -50,5 +52,9 @@ public class Platform {
 
     public Environment startEnvironmentById(Environment environment) {
         return platformImpl.startEnvironmentById(environment);
+    }
+
+    public List<Action> resolveActions(Environment environment) {
+        return ActionTypesMapper.mapToActions(platformImpl.resolveEnvironmentActionTypes(environment.getStatus()), environment.getId());
     }
 }

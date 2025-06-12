@@ -64,4 +64,23 @@ export class EnvironmentActionService {
       )
       .subscribe((state) => this.stateSubject.next(state));
   }
+
+  executeAction(url: string) {
+    this.updateState(ActionStatus.Empty);
+
+    this.http
+      .post(url, {})
+      .pipe(
+        map((): ActionState => {
+          return {
+            status: ActionStatus.Success,
+          };
+        }),
+        catchError((err): Observable<ActionState> => {
+          const errorMsg = extractErrorMessage(err);
+          return of({ status: ActionStatus.Error, error: errorMsg });
+        }),
+      )
+      .subscribe((state) => this.stateSubject.next(state));
+  }
 }

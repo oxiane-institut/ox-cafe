@@ -177,14 +177,20 @@ public class CoderPlatformImpl implements PlatformImpl {
     }
 
     @Override
+    public EnumSet<Environment.ActionTypes> resolveEnvironmentActionTypes(Environment.Status status) {
+        // EnumSet<Environment.ActionTypes> availableActionTypes = CoderWorkspaceActionRegistry.getAvailableActionTypesByStatus(status);
+        return CoderWorkspaceActionRegistry.getAvailableActionTypesByStatus(status);
+    }
+
+    @Override
     public Environment stopEnvironmentById(Environment environment) {
-        coderApiClient.actionToWorkspace(ActionsOnWorkspace.STOP.value, "coder", environment.getPlatformId(), SecurityUtils.getCurrentUserToken());
+        coderApiClient.actionToWorkspace(Environment.ActionTypes.STOP.getValue(), "coder", environment.getPlatformId(), SecurityUtils.getCurrentUserToken());
         return environment;
     }
 
     @Override
     public Environment startEnvironmentById(Environment environment) {
-        coderApiClient.actionToWorkspace(ActionsOnWorkspace.START.value, "coder", environment.getPlatformId(), SecurityUtils.getCurrentUserToken());
+        coderApiClient.actionToWorkspace(Environment.ActionTypes.START.getValue(), "coder", environment.getPlatformId(), SecurityUtils.getCurrentUserToken());
         return environment;
     }
 
@@ -224,19 +230,5 @@ public class CoderPlatformImpl implements PlatformImpl {
         });
     }
 
-    public enum ActionsOnWorkspace {
-        STOP("stop"),
-        START("start");
 
-        private final String value;
-
-        ActionsOnWorkspace(String value) {
-            this.value = value;
-        }
-
-        @Override
-        public String toString() {
-            return value;
-        }
-    }
 }
