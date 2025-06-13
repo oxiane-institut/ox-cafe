@@ -29,11 +29,11 @@ public final class CoderWorkspaceActionRegistry {
     private CoderWorkspaceActionRegistry() {
     }
 
-    public static EnumSet<Environment.ActionTypes> getAvailableActionTypesByStatus(Environment.Status status) {
+    static EnumSet<Environment.ActionTypes> getAvailableActionTypesByStatus(Environment.Status status) {
         return ACTIONS_BY_STATUS.getOrDefault(status, EnumSet.noneOf(Environment.ActionTypes.class));
     }
 
-    public static boolean isActionAllowed(Environment.Status status, Environment.ActionTypes action) {
+    static boolean isActionAllowed(Environment.Status status, Environment.ActionTypes action) {
         return getAvailableActionTypesByStatus(status).contains(action);
     }
 }

@@ -35,6 +35,7 @@ export class HeaderComponent {
     { name: 'Christophe Marchand', role: 'Emetteur du besoin' },
     { name: 'Frédéric Lanic', role: 'Chef de projet / Tech Lead / Full Stack' },
     { name: 'Gilbert Minh', role: 'CICD / Coder' },
+    { name: 'Jean-François Lefevre', role: 'Domaine back' },
   ];
 
   openDialog() {

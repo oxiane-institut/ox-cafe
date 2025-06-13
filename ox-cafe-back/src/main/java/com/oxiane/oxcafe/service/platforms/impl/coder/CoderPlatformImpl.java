@@ -9,7 +9,6 @@ import com.oxiane.oxcafe.exception.ApiException;
 import com.oxiane.oxcafe.model.Environment;
 import com.oxiane.oxcafe.model.TraineeEnvironment;
 import com.oxiane.oxcafe.service.platforms.impl.PlatformImpl;
-import com.oxiane.oxcafe.service.platforms.impl.coder.security.CoderAuthService;
 import com.oxiane.oxcafe.utils.SecurityUtils;
 import com.oxiane.oxcafe.utils.UrlBuilder;
 import org.slf4j.Logger;
@@ -140,8 +139,8 @@ public class CoderPlatformImpl implements PlatformImpl {
     }
 
     @Override
-    public String getRelease(String WorkspaceName) {
-        return getCoderCurrentRelease(WorkspaceName).orElse("Coder (version inconnue)");
+    public String getRelease(String workspaceName) {
+        return getCoderCurrentRelease(workspaceName).orElse("Coder (version inconnue)");
     }
 
     @Override
@@ -154,7 +153,10 @@ public class CoderPlatformImpl implements PlatformImpl {
 
         Set<Environment.Status> excludedStatuses = EnumSet.of(
                 Environment.Status.UNKNOWN,
-                Environment.Status.UNFOUND
+                Environment.Status.UNFOUND,
+                Environment.Status.CANCELING,
+                Environment.Status.DELETING,
+                Environment.Status.STARTING
         );
 
         List<WorkspaceDTO> workspaceDTOs =
@@ -191,6 +193,14 @@ public class CoderPlatformImpl implements PlatformImpl {
         coderApiClient.postActionToWorkspace(actionType.getValue(), "coder", environment.getPlatformId(), SecurityUtils.getCurrentUserToken());
         actionOnTraineeWorkspaces(environment, actionType);
 
+        return environment;
+    }
+
+    @Override
+    public Environment deleteEnvironmentById(Environment environment) {
+        Environment.ActionTypes actionType = Environment.ActionTypes.DELETE;
+//        coderApiClient.postActionToWorkspace(actionType.getValue(), "coder", environment.getPlatformId(), SecurityUtils.getCurrentUserToken());
+//        actionOnTraineeWorkspaces(environment, actionType);
         return environment;
     }
 

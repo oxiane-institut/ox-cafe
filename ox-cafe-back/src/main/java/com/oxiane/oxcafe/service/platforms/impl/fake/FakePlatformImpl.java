@@ -70,4 +70,9 @@ public class FakePlatformImpl implements PlatformImpl {
     public Environment startEnvironmentById(Environment environment) {
         return environment;
     }
+
+    @Override
+    public Environment deleteEnvironmentById(Environment environment) {
+        return environment;
+    }
 }

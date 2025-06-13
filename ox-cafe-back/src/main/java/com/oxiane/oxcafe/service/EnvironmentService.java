@@ -80,4 +80,9 @@ public class EnvironmentService {
         return environmentRepository.findById(id)
                 .map(platform::startEnvironmentById);
     }
+
+    public Optional<Environment> deleteEnvironmentById(Long id) {
+        return environmentRepository.findById(id)
+                .map(platform::deleteEnvironmentById);
+    }
 }

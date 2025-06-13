@@ -27,4 +27,6 @@ public interface PlatformImpl {
     Environment stopEnvironmentById(Environment environment);
 
     Environment startEnvironmentById(Environment environment);
+
+    Environment deleteEnvironmentById(Environment environment);
 }

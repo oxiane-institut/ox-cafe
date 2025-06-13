@@ -1,6 +1,5 @@
-package com.oxiane.oxcafe.service.platforms.impl.coder.security;
+package com.oxiane.oxcafe.service.platforms.impl.coder;
 
-import com.oxiane.oxcafe.service.platforms.impl.coder.CoderApiClient;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;

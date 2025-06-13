@@ -2,7 +2,7 @@ package com.oxiane.oxcafe.config;
 
 import com.oxiane.oxcafe.config.security.CustomAccessDeniedHandler;
 import com.oxiane.oxcafe.config.security.CustomAuthenticationEntryPoint;
-import com.oxiane.oxcafe.service.platforms.impl.coder.security.CoderAuthenticationFilter;
+import com.oxiane.oxcafe.service.platforms.impl.coder.CoderAuthenticationFilter;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;

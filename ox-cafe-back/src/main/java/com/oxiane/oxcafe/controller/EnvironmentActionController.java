@@ -29,7 +29,7 @@ public class EnvironmentActionController {
     }
 
     @PostMapping("/{id}/stop")
-    @Operation(summary = "Stop one environment",
+    @Operation(summary = "Stop one environment by id",
             description = "Stop the environment and trainee vms.")
     @ApiResponses(value = {
             @ApiResponse(responseCode = "200", description = "Stop order has been send and accepted."),
@@ -43,7 +43,7 @@ public class EnvironmentActionController {
     }
 
     @PostMapping("/{id}/start")
-    @Operation(summary = "Start one environment",
+    @Operation(summary = "Start one environment by id",
             description = "Start the environment and trainee vms.")
     @ApiResponses(value = {
             @ApiResponse(responseCode = "200", description = "Start order has been send and accepted."),
@@ -52,6 +52,20 @@ public class EnvironmentActionController {
     public ResponseEntity<?> startEnvironmentById(@PathVariable Long id) {
 
         return environmentService.startEnvironmentById(id)
+                .map(ResponseEntity::ok)
+                .orElseGet(() -> ResponseEntity.noContent().build());
+    }
+
+    @PostMapping("/{id}/delete")
+    @Operation(summary = "Delete one environment by id",
+            description = "Delete the environment and trainee vms.")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Delete order has been send and accepted."),
+            @ApiResponse(responseCode = "204", description = "No environment found."),
+    })
+    public ResponseEntity<?> deleteEnvironmentById(@PathVariable Long id) {
+
+        return environmentService.deleteEnvironmentById(id)
                 .map(ResponseEntity::ok)
                 .orElseGet(() -> ResponseEntity.noContent().build());
     }

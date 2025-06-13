@@ -254,8 +254,7 @@ public class Environment {
     public enum ActionTypes {
         STOP("stop"),
         START("start"),
-        DELETE("delete"),
-        CANCEL("cancel");
+        DELETE("delete");
 
         private final String value;
 

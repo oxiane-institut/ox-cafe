@@ -58,4 +58,7 @@ public class Platform {
         return platformImpl.startEnvironmentById(environment);
     }
 
+    public Environment deleteEnvironmentById(Environment environment) {
+        return platformImpl.deleteEnvironmentById(environment);
+    }
 }

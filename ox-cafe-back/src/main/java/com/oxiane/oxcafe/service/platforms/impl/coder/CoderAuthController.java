@@ -1,8 +1,7 @@
-package com.oxiane.oxcafe.service.platforms.impl.coder.controller;
+package com.oxiane.oxcafe.service.platforms.impl.coder;
 
 import com.oxiane.oxcafe.dto.coder.security.AuthRequestDTO;
 import com.oxiane.oxcafe.dto.coder.security.CoderAuthResponseDTO;
-import com.oxiane.oxcafe.service.platforms.impl.coder.security.CoderAuthService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
