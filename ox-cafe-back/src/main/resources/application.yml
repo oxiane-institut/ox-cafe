@@ -1,13 +1,15 @@
 app.version: @project.version@
 app.name: OX-Cafe
 spring:
+  config:
+    import: optional:classpath:application-secrets.yml
   profiles:
     active: coder # coder fake
   datasource:
-    url: jdbc:postgresql://localhost:5432/ox-cafe-db
+    url: ${DB_URL}
     driver-class-name: org.postgresql.Driver
-    username: ox-cafe-admin
-    password: ox-cafe-password
+    username: ${DB_ADMIN}
+    password: ${DB_ADMIN_PASS}
   jpa:
     hibernate:
       ddl-auto: update
@@ -27,9 +29,9 @@ spring:
 frontend:
   origin: http://x.x.x.x
 admincoder:
-  coderapibaseurl: https://{0}.fmt.oxiane-institut.com/api/v2/
-  coderbaseurl: https://{0}.fmt.oxiane-institut.com/
-  baseorganisation: coder
-  templateid: 36b0699b-b7ff-4a33-9c1c-e20612379e96 # cf CoderChildv3, Coder-Child-Generic-v3
+  coderapibaseurl: ${CODER_API_BASE_URL}
+  coderbaseurl: ${CODER_BASE_URL}
+  baseorganisation: ${CODER_BASE_ORGANISATION}
+  templateid: ${CODER_TEMPLATE_ID}
 
 
