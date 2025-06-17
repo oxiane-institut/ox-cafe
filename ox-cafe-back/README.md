@@ -92,7 +92,7 @@ Pour déployer l'image PostgreSQL dans docker : docker-compose up -d
 Pour vérifier le fonctionnement du contener : docker ps
 Pour arrêter le conteneur : docker-compose down
 
-### Connection entre pgAdmin et PostgreSQL :
+### Connection entre pgAdmin et PostgreSQL
 
 - host : voir docker-compose.yaml (postgres -> container_name)
 - port : voir docker-compose.yaml (postgres -> ports)
@@ -107,5 +107,15 @@ Pour accéder à pgAdmin : http://localhost:5050
 | ![image info](./resources/docker/capture2.png) | 
 | ![image info](./resources/docker/capture3.png) | 
 | ![image info](./resources/docker/capture4.png) | 
+
+### Licence Apache 2.0
+
+Ce projet est sous licence Apache 2.0. Vous pouvez l'utiliser, le modifier et le distribuer conformément aux termes de
+cette licence.
+
+La commande maven pour mettre à jour tous les fichiers du projet est :
+
+```bash
+mvn license:format
 
 
