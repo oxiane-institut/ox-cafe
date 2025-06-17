@@ -181,6 +181,7 @@
           class="form-control"
           type="text"
           formControlName="name"
+          readonly
           [ngClass]="{
             'is-invalid':
               form.get('name')?.invalid && form.get('name')?.touched,
