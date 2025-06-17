@@ -16,9 +16,9 @@ class EmailUtilsTest {
 
     @Test
     void shouldConvertToUserName() {
-        assertEquals("john-doe", EmailUtils.convertToUserName("john.doe@example.com"));
-        assertEquals("jane-doe123", EmailUtils.convertToUserName("jane.doe123@domain.org"));
-        assertEquals("user-name", EmailUtils.convertToUserName("user_name@domain.org"));
-        assertEquals("dash-", EmailUtils.convertToUserName("dash!@domain.org"));
+        assertEquals("johndoe", EmailUtils.convertToUserName("john.doe@example.com"));
+        assertEquals("janedoe123", EmailUtils.convertToUserName("jane.doe123@domain.org"));
+        assertEquals("username", EmailUtils.convertToUserName("user_name@domain.org"));
+        assertEquals("dash", EmailUtils.convertToUserName("dash!@domain.org"));
     }
 }
