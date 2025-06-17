@@ -61,9 +61,11 @@ public class CoderPlatformImpl implements PlatformImpl {
 
     @Override
     public Environment createEnvironment(Environment environment) {
-        CreateWorkspaceRequestDTO createWorkspaceRequestDTO = getCreatedWorkspaceRequestDTO(environment);
+
 
         try {
+            checkEnvironmentExists(environment);
+            CreateWorkspaceRequestDTO createWorkspaceRequestDTO = getCreatedWorkspaceRequestDTO(environment);
             environment.setUrl(new URI(UrlBuilder.resolveBaseUrl(coderBaseUrl, environment.getName())).toURL());
             WorkspaceDTO workspaceDTO = coderApiClient.createWorkspace(createWorkspaceRequestDTO, "coder", SecurityUtils.getCurrentUsername(), SecurityUtils.getCurrentUserToken());
             environment.setPlatformId(workspaceDTO.getId());
@@ -75,6 +77,17 @@ public class CoderPlatformImpl implements PlatformImpl {
         } catch (MalformedURLException | URISyntaxException e) {
             throw new RuntimeException(e);
         }
+    }
+
+    private void checkEnvironmentExists(Environment environment) {
+        getAllWorkspaces("coder", SecurityUtils.getCurrentUserToken()).stream()
+                .map(WorkspaceDTO::getName)
+                .filter(environment.getName()::equals)
+                .findAny()
+                .ifPresent(name -> {
+                    throw new ApiException(403, "Environment with name '" + name + "' already exists.");
+                });
+
     }
 
     private CreateWorkspaceRequestDTO getCreatedWorkspaceRequestDTO(Environment environment) {
