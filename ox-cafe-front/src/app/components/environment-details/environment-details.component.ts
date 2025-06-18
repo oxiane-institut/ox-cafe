@@ -13,11 +13,19 @@ import { ActionState } from '../../models/action-status.model';
 import { filter, Observable, Subject, takeUntil } from 'rxjs';
 import { EnvironmentActionService } from '../../services/environment-action.service';
 import { ActionStatus } from '../../models/action-state.enum';
+import { Action } from '../../models/action-environment.model';
+import { ConfirmActionDialogComponent } from '../confirm-action-dialog/confirm-action-dialog.component';
 
 @Component({
   selector: 'oxi-environment-details',
   standalone: true,
-  imports: [DatePipe, JsonPipe, StateDisplayComponent, NgClass],
+  imports: [
+    DatePipe,
+    JsonPipe,
+    StateDisplayComponent,
+    NgClass,
+    ConfirmActionDialogComponent,
+  ],
   templateUrl: './environment-details.component.html',
   styleUrl: './environment-details.component.css',
 })
@@ -25,17 +33,26 @@ export class EnvironmentDetailsComponent implements OnDestroy {
   @Output() refreshRequested: EventEmitter<void> = new EventEmitter<void>();
   environment = input<Environment>({} as Environment);
   state$: Observable<ActionState>;
+  sendAction!: Action;
+
+  showConfirmDialog = false;
+  confirmAction: () => void = () => {};
 
   private destroy$: Subject<void> = new Subject<void>();
   private showDTO: boolean = false;
   private showPlatformParams: boolean = false;
 
   private readonly iconMap: Record<string, string> = {
-    START: 'bi-play-fill',
-    STOP: 'bi-stop-fill',
-    DELETE: 'bi-trash-fill',
-    CANCEL: 'bi-x-circle-fill',
+    start: 'bi-play-fill',
+    stop: 'bi-stop-fill',
+    delete: 'bi-trash-fill',
   };
+
+  //
+  cancelAction() {
+    this.showConfirmDialog = false;
+    this.confirmAction = () => {};
+  }
 
   constructor(private environmentActionService: EnvironmentActionService) {
     this.state$ = this.environmentActionService.state$;
@@ -47,21 +64,21 @@ export class EnvironmentDetailsComponent implements OnDestroy {
       )
       .subscribe(() => this.reloadEnvironmentDetails());
   }
+
   ngOnDestroy(): void {
     this.destroy$.next();
     this.destroy$.complete();
   }
 
-  stopEnvironment(id: number): void {
-    this.environmentActionService.stopEnvironment(id);
-  }
-
-  startEnvironment(id: number): void {
-    this.environmentActionService.startEnvironment(id);
-  }
-
-  executeAction(url: string): void {
-    this.environmentActionService.executeAction(url);
+  executeAction(action: Action): void {
+    this.showConfirmDialog = action.shouldBeConfirmed;
+    if (this.showConfirmDialog) {
+      this.sendAction = action;
+      this.confirmAction = () =>
+        this.environmentActionService.executeAction(action.uri);
+    } else {
+      this.environmentActionService.executeAction(action.uri);
+    }
   }
 
   //

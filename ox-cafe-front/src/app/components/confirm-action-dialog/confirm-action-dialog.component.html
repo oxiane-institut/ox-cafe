@@ -1,0 +1,30 @@
+<div class="lightbox-backdrop" (click)="onCancel()">
+  <div class="lightbox" (click)="$event.stopPropagation()">
+    <div class="lightbox-header">
+      <div class="d-flex justify-content-between align-items-center">
+        <div class="d-flex align-items-center gap-3">
+          <img src="logo.svg" alt="Logo" height="50" />
+          <h5 class="mb-0 oxiane-blue">Confirmer la suppression</h5>
+        </div>
+      </div>
+    </div>
+    <div class="lightbox-body">
+      <p>
+        Voulez-vous vraiment supprimer cet environnement
+        <strong>{{ environmentName }}</strong> ?
+      </p>
+    </div>
+    <div
+      class="lightbox-footer"
+      style="
+        display: flex;
+        justify-content: flex-end;
+        gap: 0.5rem;
+        padding-top: 1rem;
+      "
+    >
+      <button class="btn btn-secondary" (click)="onCancel()">Annuler</button>
+      <button class="btn oxiane-blue-btn me-2" (click)="onConfirm()">OK</button>
+    </div>
+  </div>
+</div>

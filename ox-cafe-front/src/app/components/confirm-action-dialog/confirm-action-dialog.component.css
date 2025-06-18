@@ -1,0 +1,14 @@
+@import "../about-dialog/about-dialog.component.css";
+
+.oxiane-blue-btn {
+  background-color: #2155aa;
+  color: white;
+  border-color: #2155aa;
+}
+
+.oxiane-blue-btn:hover,
+.oxiane-blue-btn:focus {
+  background-color: #1a4485;
+  border-color: #1a4485;
+  color: white;
+}

@@ -26,6 +26,8 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import static com.oxiane.oxcafe.Constants.PARENT_WORKSPACE_NAME;
+
 @RestController
 @RequestMapping("/api/public")
 @Tag(name = "OX Cafe", description = "Endpoints to manage OX Cafe information")
@@ -53,7 +55,7 @@ public class AppController {
 
     public ResponseEntity<String> getOxCafePlatformReleases() {
         String oxCafeRelease = "Ox-Cafe v" + appVersion + " (" + activeProfil + ")";
-        String platformRelease = platform.getReleases("coder");
+        String platformRelease = platform.getReleases(PARENT_WORKSPACE_NAME);
 
         return ResponseEntity.ok(oxCafeRelease + " - " + platformRelease);
     }

@@ -26,9 +26,12 @@ public class ActionTypesMapper {
 
     private static final String BASE_PATH = "/api/environments";
 
+    private ActionTypesMapper() {
+    }
+
     public static List<Action> mapToActions(EnumSet<Environment.ActionTypes> actionTypes, long environmentId) {
         return actionTypes.stream()
-                .map(type -> new Action(type, URI.create(BASE_PATH + "/" + environmentId + "/" + type.getValue())))
+                .map(type -> new Action(type.getAction(), URI.create(BASE_PATH + "/" + environmentId + "/" + type.getAction()), type.shouldBeConfirmed()))
                 .toList();
     }
 }

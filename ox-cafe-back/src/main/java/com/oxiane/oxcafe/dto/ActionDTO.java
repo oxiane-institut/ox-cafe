@@ -15,9 +15,7 @@
  */
 package com.oxiane.oxcafe.dto;
 
-import com.oxiane.oxcafe.model.Environment;
-
 import java.net.URI;
 
-public record ActionDTO(Environment.ActionTypes action, URI uri) {
+public record ActionDTO(String action, URI uri, boolean shouldBeConfirmed) {
 }

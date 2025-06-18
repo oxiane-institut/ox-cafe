@@ -27,44 +27,6 @@ export class EnvironmentActionService {
     this.updateState(ActionStatus.Empty);
   }
 
-  stopEnvironment(id: number) {
-    this.updateState(ActionStatus.Empty);
-
-    this.http
-      .post(`${this.apiUrl}/${id}/stop`, {})
-      .pipe(
-        map((): ActionState => {
-          return {
-            status: ActionStatus.Success,
-          };
-        }),
-        catchError((err): Observable<ActionState> => {
-          const errorMsg = extractErrorMessage(err);
-          return of({ status: ActionStatus.Error, error: errorMsg });
-        }),
-      )
-      .subscribe((state) => this.stateSubject.next(state));
-  }
-
-  startEnvironment(id: number) {
-    this.updateState(ActionStatus.Empty);
-
-    this.http
-      .post(`${this.apiUrl}/${id}/start`, {})
-      .pipe(
-        map((): ActionState => {
-          return {
-            status: ActionStatus.Success,
-          };
-        }),
-        catchError((err): Observable<ActionState> => {
-          const errorMsg = extractErrorMessage(err);
-          return of({ status: ActionStatus.Error, error: errorMsg });
-        }),
-      )
-      .subscribe((state) => this.stateSubject.next(state));
-  }
-
   executeAction(url: string) {
     this.updateState(ActionStatus.Empty);
 

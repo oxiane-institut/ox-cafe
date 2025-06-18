@@ -95,24 +95,12 @@ public class Environment {
         return isCompleted;
     }
 
-//    @PrePersist
-//    @PreUpdate
-//    public void ensureIsCompletedIsNotNull() {
-//        if (isCompleted == null) {
-//            isCompleted = false;
-//        }
-//    }
-
-    public boolean isCompleted() {
-        return isCompleted;
-    }
-
     public void setCompleted(Boolean completed) {
         isCompleted = completed;
     }
 
     public boolean needToBeCompleted() {
-        return status == Status.RUNNING && !isCompleted();
+        return status == Status.RUNNING && !getCompleted();
     }
 
     public Long getId() {
@@ -267,23 +255,29 @@ public class Environment {
     }
 
     public enum ActionTypes {
-        STOP("stop"),
-        START("start"),
-        DELETE("delete");
+        STOP("stop", false),
+        START("start", false),
+        DELETE("delete", true);
 
-        private final String value;
+        private final String action;
+        private final boolean shouldBeConfirmed;
 
-        ActionTypes(String value) {
-            this.value = value;
+        ActionTypes(String action, boolean shouldBeConfirmed) {
+            this.action = action;
+            this.shouldBeConfirmed = shouldBeConfirmed;
         }
 
-        public String getValue() {
-            return value;
+        public String getAction() {
+            return action;
+        }
+
+        public boolean shouldBeConfirmed() {
+            return shouldBeConfirmed;
         }
 
         @Override
         public String toString() {
-            return value;
+            return action;
         }
 
     }

@@ -18,6 +18,7 @@ package com.oxiane.oxcafe;
 public final class Constants {
 
     public static final int MAX_SIZE_ENVIRONMENT_NAME = 26;
+    public static final String PARENT_WORKSPACE_NAME = "coder";
 
     private Constants() {
     }

@@ -17,5 +17,5 @@ package com.oxiane.oxcafe.model;
 
 import java.net.URI;
 
-public record Action(Environment.ActionTypes action, URI uri) {
+public record Action(String action, URI uri, boolean shouldBeConfirmed) {
 }

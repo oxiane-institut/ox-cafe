@@ -27,6 +27,8 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import static com.oxiane.oxcafe.Constants.PARENT_WORKSPACE_NAME;
+
 @RestController
 @RequestMapping("/api/auth")
 @Tag(name = "Authenticate", description = "Endpoint to authenticate")
@@ -48,6 +50,6 @@ public class CoderAuthController {
             @ApiResponse(responseCode = "401", description = "Bad credential")
     })
     public ResponseEntity<CoderAuthResponseDTO> login(@RequestBody AuthRequestDTO request) {
-        return ResponseEntity.ok(coderAuthService.authenticate(request.getEmail(), request.getPassword(), "coder"));
+        return ResponseEntity.ok(coderAuthService.authenticate(request.getEmail(), request.getPassword(), PARENT_WORKSPACE_NAME));
     }
 }

@@ -42,6 +42,8 @@ import java.net.URI;
 import java.net.URISyntaxException;
 import java.util.*;
 
+import static com.oxiane.oxcafe.Constants.PARENT_WORKSPACE_NAME;
+
 @Service
 public class CoderApiClient {
 
@@ -261,7 +263,7 @@ public class CoderApiClient {
 
     Optional<UserDTO> getCurrentUserByToken(String coderToken) {
         try {
-            URI uri = new URI(UrlBuilder.resolveBaseUrl(coderApiBaseUrl, "coder")).resolve("users/me");
+            URI uri = new URI(UrlBuilder.resolveBaseUrl(coderApiBaseUrl, PARENT_WORKSPACE_NAME)).resolve("users/me");
             return Optional.ofNullable(
                     restClient.get()
                             .uri(uri)

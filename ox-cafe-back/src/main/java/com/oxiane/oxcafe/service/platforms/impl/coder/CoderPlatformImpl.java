@@ -26,8 +26,6 @@ import com.oxiane.oxcafe.model.TraineeEnvironment;
 import com.oxiane.oxcafe.service.platforms.impl.PlatformImpl;
 import com.oxiane.oxcafe.utils.SecurityUtils;
 import com.oxiane.oxcafe.utils.UrlBuilder;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Component;
@@ -40,11 +38,12 @@ import java.util.*;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
+import static com.oxiane.oxcafe.Constants.PARENT_WORKSPACE_NAME;
+
 @Profile("coder")
 @Component
 public class CoderPlatformImpl implements PlatformImpl {
 
-    private static final Logger logger = LoggerFactory.getLogger(CoderPlatformImpl.class);
     private final CoderApiClient coderApiClient;
     private final CoderWorkspaceCompletionActions coderWorkspaceCompletionActions;
     private final CoderAuthService coderAuthService;
@@ -61,33 +60,26 @@ public class CoderPlatformImpl implements PlatformImpl {
 
     @Override
     public Environment createEnvironment(Environment environment) {
-
-
         try {
             checkEnvironmentExists(environment);
             CreateWorkspaceRequestDTO createWorkspaceRequestDTO = getCreatedWorkspaceRequestDTO(environment);
             environment.setUrl(new URI(UrlBuilder.resolveBaseUrl(coderBaseUrl, environment.getName())).toURL());
-            WorkspaceDTO workspaceDTO = coderApiClient.createWorkspace(createWorkspaceRequestDTO, "coder", SecurityUtils.getCurrentUsername(), SecurityUtils.getCurrentUserToken());
+            WorkspaceDTO workspaceDTO = coderApiClient.createWorkspace(createWorkspaceRequestDTO, PARENT_WORKSPACE_NAME, SecurityUtils.getCurrentUsername(), SecurityUtils.getCurrentUserToken());
             environment.setPlatformId(workspaceDTO.getId());
             return environment;
-        } catch (ApiException e) {
-            String msg = "API call failed [" + e.getStatusCode() + "] : " + e.getBody();
-            logger.error(msg);
-            throw new RuntimeException(msg);
         } catch (MalformedURLException | URISyntaxException e) {
             throw new RuntimeException(e);
         }
     }
 
     private void checkEnvironmentExists(Environment environment) {
-        getAllWorkspaces("coder", SecurityUtils.getCurrentUserToken()).stream()
+        getAllWorkspaces(PARENT_WORKSPACE_NAME, SecurityUtils.getCurrentUserToken()).stream()
                 .map(WorkspaceDTO::getName)
                 .filter(environment.getName()::equals)
                 .findAny()
                 .ifPresent(name -> {
                     throw new ApiException(403, "Environment with name '" + name + "' already exists.");
                 });
-
     }
 
     private CreateWorkspaceRequestDTO getCreatedWorkspaceRequestDTO(Environment environment) {
@@ -106,7 +98,7 @@ public class CoderPlatformImpl implements PlatformImpl {
 
     @Override
     public Map<Long, Environment.Status> getStatus(List<Environment> environments) {
-        List<WorkspaceDTO> workspaceDTOS = getAllWorkspaces("coder", SecurityUtils.getCurrentUserToken());
+        List<WorkspaceDTO> workspaceDTOS = getAllWorkspaces(PARENT_WORKSPACE_NAME, SecurityUtils.getCurrentUserToken());
         return mapEnvironmentStatus(environments, workspaceDTOS);
     }
 
@@ -208,28 +200,39 @@ public class CoderPlatformImpl implements PlatformImpl {
 
     @Override
     public Environment stopEnvironmentById(Environment environment) {
-        Environment.ActionTypes actionType = Environment.ActionTypes.STOP;
-        coderApiClient.postActionToWorkspace(actionType.getValue(), "coder", environment.getPlatformId(), SecurityUtils.getCurrentUserToken());
-        actionOnTraineeWorkspaces(environment, actionType);
-
-        return environment;
+        return handleEnvironmentAction(environment, Environment.ActionTypes.STOP);
     }
 
     @Override
     public Environment startEnvironmentById(Environment environment) {
-        Environment.ActionTypes actionType = Environment.ActionTypes.START;
-        coderApiClient.postActionToWorkspace(actionType.getValue(), "coder", environment.getPlatformId(), SecurityUtils.getCurrentUserToken());
-        actionOnTraineeWorkspaces(environment, actionType);
-
-        return environment;
+        return handleEnvironmentAction(environment, Environment.ActionTypes.START);
     }
 
     @Override
     public Environment deleteEnvironmentById(Environment environment) {
-        Environment.ActionTypes actionType = Environment.ActionTypes.DELETE;
-//        coderApiClient.postActionToWorkspace(actionType.getValue(), "coder", environment.getPlatformId(), SecurityUtils.getCurrentUserToken());
-//        actionOnTraineeWorkspaces(environment, actionType);
+        return handleEnvironmentAction(environment, Environment.ActionTypes.DELETE);
+    }
+
+    private Environment handleEnvironmentAction(Environment environment, Environment.ActionTypes actionType) {
+        Environment.Status currentStatus = getStatus(environment);
+        validateActionAllowed(actionType, currentStatus);
+
+        coderApiClient.postActionToWorkspace(
+                actionType.getAction(),
+                PARENT_WORKSPACE_NAME,
+                environment.getPlatformId(),
+                SecurityUtils.getCurrentUserToken()
+        );
+        actionOnTraineeWorkspaces(environment, actionType);
+
+
         return environment;
+    }
+
+    private void validateActionAllowed(Environment.ActionTypes actionType, Environment.Status currentStatus) {
+        if (!CoderWorkspaceActionRegistry.isActionAllowed(currentStatus, actionType)) {
+            throw new ApiException(403, "Action '" + actionType + "' is not allowed for environment with status '" + currentStatus + "'");
+        }
     }
 
     private void actionOnTraineeWorkspaces(Environment environment, Environment.ActionTypes actionType) {
@@ -237,9 +240,7 @@ public class CoderPlatformImpl implements PlatformImpl {
         List<WorkspaceDTO> workspaces = getAllWorkspaces(environment.getName(), initiatorCoderToken);
 
         workspaces.forEach(
-                workspace -> {
-                    coderApiClient.postActionToWorkspace(actionType.getValue(), environment.getName(), workspace.getId(), initiatorCoderToken);
-                }
+                workspace -> coderApiClient.postActionToWorkspace(actionType.getAction(), environment.getName(), workspace.getId(), initiatorCoderToken)
         );
     }
 
