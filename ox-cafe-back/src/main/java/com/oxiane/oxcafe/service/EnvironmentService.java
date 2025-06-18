@@ -55,12 +55,13 @@ public class EnvironmentService {
         return environmentMapper.toDto(environment);
     }
 
-    public List<EnvironmentDTO> getEnvironments() {
+    public List<EnvironmentDTO> getEnvironments(boolean includeAbsent) {
         List<Environment> environments = environmentRepository.findAll();
         Map<Long, Environment.Status> environmentStatusMap = platform.getStatus(environments);
 
         return environments.stream()
                 .map(env -> updateStatus(env, environmentStatusMap))
+                .filter(env -> includeAbsent || env.getStatus() != Environment.Status.UNFOUND)
                 .map(environmentMapper::toDto)
                 .toList();
     }

@@ -69,8 +69,8 @@ public class EnvironmentController {
     @ApiResponses(value = {
             @ApiResponse(responseCode = "200", description = "Successfully retrieved the list of environments."),
     })
-    public ResponseEntity<List<EnvironmentDTO>> getEnvironments() {
-        List<EnvironmentDTO> environments = environmentService.getEnvironments()
+    public ResponseEntity<List<EnvironmentDTO>> getEnvironments(@RequestParam(defaultValue = "false") boolean includeAbsent) {
+        List<EnvironmentDTO> environments = environmentService.getEnvironments(includeAbsent)
                 .stream()
                 .sorted(Comparator.comparing(EnvironmentDTO::getStartdate).reversed()
                         .thenComparing(EnvironmentDTO::getStarttime, Comparator.reverseOrder())

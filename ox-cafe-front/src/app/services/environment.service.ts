@@ -85,11 +85,11 @@ export class EnvironmentService {
       .subscribe((state) => this.stateSubject.next(state));
   }
 
-  loadEnvironments(): void {
+  loadEnvironments(includeAbsent: boolean): void {
     this.updateState(LoadStatus.Loading);
 
     this.http
-      .get<EnvironmentDTO[]>(this.apiUrl)
+      .get<EnvironmentDTO[]>(`/api/environments?includeAbsent=${includeAbsent}`)
       .pipe(
         map((dtos): LoadState<Environment[]> => {
           if (dtos == null || dtos.length === 0) {

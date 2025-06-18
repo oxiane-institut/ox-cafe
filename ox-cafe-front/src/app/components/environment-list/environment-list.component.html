@@ -12,6 +12,17 @@
     />
   </div>
 
+  <div class="checkbox-wrapper">
+    <label class="checkbox-label">
+      <input
+        type="checkbox"
+        [(ngModel)]="userPreferences.showAbsent"
+        (change)="reloadData()"
+      />
+      <span>Afficher les environnements absents dans la plateforme</span>
+    </label>
+  </div>
+
   @if (state$ | async; as state) {
     @switch (state.status) {
       @case (LoadStatus.Loading) {

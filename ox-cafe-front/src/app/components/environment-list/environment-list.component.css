@@ -12,3 +12,17 @@
   flex: 1 1 auto; /* min 250px, mais s’étire */
   max-width: 100%; /* empêche de dépasser la ligne */
 }
+
+.checkbox-wrapper {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 1rem;
+}
+
+.checkbox-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem; /* espace entre la case et le texte */
+  font-size: 1rem;
+  cursor: pointer;
+}
