@@ -52,7 +52,6 @@ public class AppController {
     @ApiResponses(value = {
             @ApiResponse(responseCode = "200", description = "Get releases to display")
     })
-
     public ResponseEntity<String> getOxCafePlatformReleases() {
         String oxCafeRelease = "Ox-Cafe v" + appVersion + " (" + activeProfil + ")";
         String platformRelease = platform.getReleases(PARENT_WORKSPACE_NAME);

@@ -19,6 +19,7 @@ public final class Constants {
 
     public static final int MAX_SIZE_ENVIRONMENT_NAME = 26;
     public static final String PARENT_WORKSPACE_NAME = "coder";
+    public static final String CODER_SESSION_TOKEN_KEY = "Coder-Session-Token";
 
     private Constants() {
     }

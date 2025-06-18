@@ -247,7 +247,8 @@ public class Environment {
         String email = getTrainerEmail();
         String userName = EmailUtils.convertToUserName(email);
 
-        return new Trainer.Builder().username(userName)
+        return new Trainer.Builder()
+                .username(userName)
                 .name(getTrainerName())
                 .email(email)
                 .password(getTrainerPassword())

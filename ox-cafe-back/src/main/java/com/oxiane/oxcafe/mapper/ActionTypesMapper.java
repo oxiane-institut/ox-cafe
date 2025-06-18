@@ -19,8 +19,8 @@ import com.oxiane.oxcafe.model.Action;
 import com.oxiane.oxcafe.model.Environment;
 
 import java.net.URI;
-import java.util.EnumSet;
 import java.util.List;
+import java.util.Set;
 
 public class ActionTypesMapper {
 
@@ -29,7 +29,7 @@ public class ActionTypesMapper {
     private ActionTypesMapper() {
     }
 
-    public static List<Action> mapToActions(EnumSet<Environment.ActionTypes> actionTypes, long environmentId) {
+    public static List<Action> mapToActions(Set<Environment.ActionTypes> actionTypes, long environmentId) {
         return actionTypes.stream()
                 .map(type -> new Action(type.getAction(), URI.create(BASE_PATH + "/" + environmentId + "/" + type.getAction()), type.shouldBeConfirmed()))
                 .toList();

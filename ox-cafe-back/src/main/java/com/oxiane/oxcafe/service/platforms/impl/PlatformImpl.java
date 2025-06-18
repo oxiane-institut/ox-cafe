@@ -31,7 +31,7 @@ public interface PlatformImpl {
 
     String getReleases(String environmentName);
 
-    String getRelease(String WorkspaceName);
+    String getRelease(String environmentName);
 
     Environment completeEnvironment(Environment environment);
 

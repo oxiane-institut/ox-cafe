@@ -39,7 +39,7 @@ public class CoderWorkspaceCompletionActions {
     @Value("${admincoder.baseorganisation}")
     private String baseOrganisation;
 
-    public CoderWorkspaceCompletionActions(CoderApiClient coderApiClient, CoderAuthService coderAuthService, CoderUserService coderUserService) {
+    public CoderWorkspaceCompletionActions(CoderApiClient coderApiClient, CoderUserService coderUserService) {
         this.coderApiClient = coderApiClient;
         this.coderUserService = coderUserService;
     }

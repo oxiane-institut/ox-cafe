@@ -42,6 +42,7 @@ import java.net.URI;
 import java.net.URISyntaxException;
 import java.util.*;
 
+import static com.oxiane.oxcafe.Constants.CODER_SESSION_TOKEN_KEY;
 import static com.oxiane.oxcafe.Constants.PARENT_WORKSPACE_NAME;
 
 @Service
@@ -81,7 +82,7 @@ public class CoderApiClient {
                     .resolve("workspaces");
             return restClient.post()
                     .uri(uri)
-                    .header("Coder-Session-Token", token)
+                    .header(CODER_SESSION_TOKEN_KEY, token)
                     .body(dto)
                     .retrieve()
                     .body(WorkspaceDTO.class);
@@ -98,7 +99,7 @@ public class CoderApiClient {
                     .resolve("workspaces");
             return Optional.ofNullable(restClient.get()
                     .uri(uri)
-                    .header("Coder-Session-Token", token)
+                    .header(CODER_SESSION_TOKEN_KEY, token)
                     .retrieve()
                     .body(WorkspacesDTO.class));
         } catch (RestClientResponseException e) {
@@ -153,7 +154,7 @@ public class CoderApiClient {
             return Optional.ofNullable(
                     restClient.post()
                             .uri(uri)
-                            .header("Coder-Session-Token", token)
+                            .header(CODER_SESSION_TOKEN_KEY, token)
                             .body(dto)
                             .retrieve()
                             .body(UserDTO.class)
@@ -174,7 +175,7 @@ public class CoderApiClient {
 
             return Optional.ofNullable(restClient.get()
                     .uri(uri)
-                    .header("Coder-Session-Token", token)
+                    .header(CODER_SESSION_TOKEN_KEY, token)
                     .retrieve()
                     .body(UserDTO.class));
         } catch (RestClientResponseException e) {
@@ -194,7 +195,7 @@ public class CoderApiClient {
 
             return Optional.ofNullable(restClient.get()
                     .uri(uri)
-                    .header("Coder-Session-Token", token)
+                    .header(CODER_SESSION_TOKEN_KEY, token)
                     .retrieve()
                     .body(RolesDTO.class));
         } catch (RestClientResponseException e) {
@@ -214,7 +215,7 @@ public class CoderApiClient {
 
             return Optional.ofNullable(restClient.put()
                     .uri(uri)
-                    .header("Coder-Session-Token", token)
+                    .header(CODER_SESSION_TOKEN_KEY, token)
                     .body(dto)
                     .retrieve()
                     .body(UserDTO.class));
@@ -231,7 +232,7 @@ public class CoderApiClient {
             TemplateDTO[] templates = Objects.requireNonNull(
                     restClient.get()
                             .uri(uri)
-                            .header("Coder-Session-Token", token)
+                            .header(CODER_SESSION_TOKEN_KEY, token)
                             .retrieve()
                             .body(TemplateDTO[].class)
             );

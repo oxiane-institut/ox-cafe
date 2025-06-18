@@ -53,8 +53,8 @@ public class FakePlatformImpl implements PlatformImpl {
     }
 
     @Override
-    public String getRelease(String environmentName) {
-        return "fake v2 for" + environmentName;
+    public String getRelease(String workspaceName) {
+        return "fake v2 for" + workspaceName;
     }
 
     @Override
