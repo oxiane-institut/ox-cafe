@@ -1,5 +1,5 @@
 // environment.mapper.ts
-import { EnvironmentDTO } from '../models/environment-dto.model';
+import { EnvironmentDTO } from '../models/dtos/environment-dto.model';
 import { Environment } from '../models/environment.model';
 
 export function mapDtoToEnvironment(dto: EnvironmentDTO): Environment {

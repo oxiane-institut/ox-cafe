@@ -268,7 +268,7 @@ public class CoderApiClient {
             return Optional.ofNullable(
                     restClient.get()
                             .uri(uri)
-                            .header("Coder-Session-Token", coderToken)
+                            .header(CODER_SESSION_TOKEN_KEY, coderToken)
                             .retrieve()
                             .body(UserDTO.class)
             );
@@ -291,7 +291,7 @@ public class CoderApiClient {
 
             restClient.post()
                     .uri(uri)
-                    .header("Coder-Session-Token", token)
+                    .header(CODER_SESSION_TOKEN_KEY, token)
                     .body(workspaceTransitionDTO)
                     .retrieve()
                     .body(Object.class);

@@ -7,7 +7,7 @@ export interface UserPreferences {
 const STORAGE_KEY = 'userPreferences';
 
 @Injectable({ providedIn: 'root' })
-export class UserPreferencesService {
+export class UserLocalPreferencesService {
   private preferences: UserPreferences = {
     showAbsent: false,
   };

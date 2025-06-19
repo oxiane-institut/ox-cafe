@@ -30,12 +30,15 @@ import static com.oxiane.oxcafe.Constants.PARENT_WORKSPACE_NAME;
 
 @RestController
 @RequestMapping("/api/public")
-@Tag(name = "OX Cafe", description = "Endpoints to manage OX Cafe information")
+@Tag(name = "OX-Cafe", description = "Endpoints to manage OX-Cafe information")
 public class AppController {
 
     private final Platform platform;
     @Value("${app.version}")
     private String appVersion;
+
+    @Value("${app.name}")
+    private String appName;
 
     @Value("${spring.profiles.active}")
     private String activeProfil;
@@ -46,14 +49,14 @@ public class AppController {
 
     @GetMapping("/versions")
     @Operation(
-            summary = "Get OX Cafe and platform versions",
-            description = "Receives OX Cafe information and platform information"
+            summary = "Get OX-Cafe and platform versions",
+            description = "Receives OX-Cafe information and platform information"
     )
     @ApiResponses(value = {
             @ApiResponse(responseCode = "200", description = "Get releases to display")
     })
-    public ResponseEntity<String> getOxCafePlatformReleases() {
-        String oxCafeRelease = "Ox-Cafe v" + appVersion + " (" + activeProfil + ")";
+    public ResponseEntity<String> getOXCafePlatformReleases() {
+        String oxCafeRelease = appName + " v" + appVersion + " (" + activeProfil + ")";
         String platformRelease = platform.getReleases(PARENT_WORKSPACE_NAME);
 
         return ResponseEntity.ok(oxCafeRelease + " - " + platformRelease);
@@ -61,21 +64,21 @@ public class AppController {
 
     @GetMapping("/version")
     @Operation(
-            summary = "Get OX Cafe version",
-            description = "Receives OX Cafe information "
+            summary = "Get OX-Cafe version",
+            description = "Receives OX-Cafe information "
     )
     @ApiResponses(value = {
             @ApiResponse(responseCode = "200", description = "Get releases to display")
     })
 
-    public ResponseEntity<String> getOxCafeReleases() {
+    public ResponseEntity<String> getOXCafeReleases() {
         return ResponseEntity.ok("Ox-Cafe v" + appVersion);
     }
 
     @GetMapping("/ping")
     @Operation(
-            summary = "Ping OX Cafe",
-            description = "Returns 'Im in !!' if OX Cafe is working"
+            summary = "Ping OX-Cafe",
+            description = "Returns 'Im in !!' if OX-Cafe is working"
     )
     @ApiResponses(value = {
             @ApiResponse(responseCode = "200", description = "Im in !!")

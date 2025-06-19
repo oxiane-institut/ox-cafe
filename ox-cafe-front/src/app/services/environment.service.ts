@@ -2,10 +2,10 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { BehaviorSubject, catchError, map, Observable, of } from 'rxjs';
 import { EnvironmentPayload } from '../models/environment-payload.model';
-import { EnvironmentDTO } from '../models/environment-dto.model';
+import { EnvironmentDTO } from '../models/dtos/environment-dto.model';
 import { extractErrorMessage } from '../utils/error-utils';
-import { LoadStatus } from '../models/load-status.enum';
-import { LoadState } from '../models/load-state.model';
+import { LoadStatus } from '../models/enums/load-status.enum';
+import { LoadState } from '../models/types/load-state.model';
 import { Environment } from '../models/environment.model';
 import {
   mapDtoToEnvironment,
@@ -18,10 +18,6 @@ export class EnvironmentService {
 
   constructor(private http: HttpClient) {}
 
-  private updateState(status: LoadStatus, data = null, error = ''): void {
-    this.stateSubject.next({ status, data, error });
-  }
-
   private stateSubject = new BehaviorSubject<LoadState<any>>({
     status: LoadStatus.Loading,
   });
@@ -30,12 +26,8 @@ export class EnvironmentService {
     return this.stateSubject.asObservable();
   }
 
-  initState() {
-    this.updateState(LoadStatus.Empty);
-  }
-
   createEnvironment(payload: EnvironmentPayload): void {
-    this.updateState(LoadStatus.Loading);
+    this.initState();
 
     this.http
       .post<EnvironmentDTO>(this.apiUrl, payload)
@@ -58,7 +50,7 @@ export class EnvironmentService {
   }
 
   loadEnvironment(id: number): void {
-    this.updateState(LoadStatus.Loading);
+    this.initState();
 
     this.http
       .get<EnvironmentDTO>(`${this.apiUrl}/${id}`)
@@ -86,7 +78,7 @@ export class EnvironmentService {
   }
 
   loadEnvironments(includeAbsent: boolean): void {
-    this.updateState(LoadStatus.Loading);
+    this.initState();
 
     this.http
       .get<EnvironmentDTO[]>(`/api/environments?includeAbsent=${includeAbsent}`)
@@ -110,25 +102,11 @@ export class EnvironmentService {
       .subscribe((state) => this.stateSubject.next(state));
   }
 
-  stopEnvironment(id: number) {
-    this.http.post(`${this.apiUrl}/${id}/stop`, {}).subscribe({
-      next: () => {
-        console.log('Environnement marqué comme "en cours d’arret"');
-      },
-      error: (err) => {
-        console.error('Erreur lors de l’arret de l’environnement :', err);
-      },
-    });
+  initState() {
+    this.updateState(LoadStatus.Loading);
   }
 
-  startEnvironment(id: number) {
-    this.http.post(`${this.apiUrl}/${id}/start`, {}).subscribe({
-      next: () => {
-        console.log('Environnement marqué comme "en cours d’arret"');
-      },
-      error: (err) => {
-        console.error('Erreur lors de l’arret de l’environnement :', err);
-      },
-    });
+  private updateState(status: LoadStatus, data = null, error = ''): void {
+    this.stateSubject.next({ status, data, error });
   }
 }

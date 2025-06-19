@@ -1,13 +1,13 @@
 import { TestBed } from '@angular/core/testing';
 
-import { UserPreferencesService } from './user-preferences.service';
+import { UserLocalPreferencesService } from './user-local-preferences.service';
 
 describe('UserPreferencesService', () => {
-  let service: UserPreferencesService;
+  let service: UserLocalPreferencesService;
 
   beforeEach(() => {
     TestBed.configureTestingModule({});
-    service = TestBed.inject(UserPreferencesService);
+    service = TestBed.inject(UserLocalPreferencesService);
   });
 
   it('should be created', () => {

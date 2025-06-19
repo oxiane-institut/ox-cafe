@@ -42,7 +42,7 @@ public class CoderAuthController {
 
     @PostMapping("/login")
     @Operation(
-            summary = "Post credential to authenticate to OX Cafe",
+            summary = "Post credential to authenticate to OX-Cafe",
             description = "Receives token"
     )
     @ApiResponses(value = {

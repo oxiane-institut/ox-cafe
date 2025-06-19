@@ -76,4 +76,8 @@ public class Platform {
     public Environment deleteEnvironmentById(Environment environment) {
         return platformImpl.deleteEnvironmentById(environment);
     }
+
+    public String getCurrentUserTrigram() {
+        return platformImpl.getCurrentUserTrigram();
+    }
 }

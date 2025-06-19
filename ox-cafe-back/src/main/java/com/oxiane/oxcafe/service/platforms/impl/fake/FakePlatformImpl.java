@@ -90,4 +90,9 @@ public class FakePlatformImpl implements PlatformImpl {
     public Environment deleteEnvironmentById(Environment environment) {
         return environment;
     }
+
+    @Override
+    public String getCurrentUserTrigram() {
+        return "FLA";
+    }
 }

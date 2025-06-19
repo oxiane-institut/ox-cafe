@@ -1,19 +1,13 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { BehaviorSubject, catchError, map, Observable, of } from 'rxjs';
-import { ActionStatus } from '../models/action-state.enum';
-import { ActionState } from '../models/action-status.model';
+import { ActionStatus } from '../models/enums/action-state.enum';
+import { ActionState } from '../models/types/action-state.model';
 import { extractErrorMessage } from '../utils/error-utils';
 
 @Injectable({ providedIn: 'root' })
 export class EnvironmentActionService {
-  private apiUrl = '/api/environments';
-
   constructor(private http: HttpClient) {}
-
-  private updateState(status: ActionStatus, error = ''): void {
-    this.stateSubject.next({ status, error });
-  }
 
   private stateSubject = new BehaviorSubject<ActionState>({
     status: ActionStatus.Empty,
@@ -23,12 +17,8 @@ export class EnvironmentActionService {
     return this.stateSubject.asObservable();
   }
 
-  initState() {
-    this.updateState(ActionStatus.Empty);
-  }
-
   executeAction(url: string) {
-    this.updateState(ActionStatus.Empty);
+    this.initState();
 
     this.http
       .post(url, {})
@@ -44,5 +34,13 @@ export class EnvironmentActionService {
         }),
       )
       .subscribe((state) => this.stateSubject.next(state));
+  }
+
+  initState() {
+    this.updateState(ActionStatus.Empty);
+  }
+
+  private updateState(status: ActionStatus, error = ''): void {
+    this.stateSubject.next({ status, error });
   }
 }

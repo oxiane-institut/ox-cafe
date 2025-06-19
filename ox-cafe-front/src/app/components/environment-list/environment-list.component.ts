@@ -2,16 +2,16 @@ import { AsyncPipe, JsonPipe } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { Observable } from 'rxjs';
 import { Environment } from '../../models/environment.model';
-import { LoadState } from '../../models/load-state.model';
-import { LoadStatus } from '../../models/load-status.enum';
+import { LoadState } from '../../models/types/load-state.model';
+import { LoadStatus } from '../../models/enums/load-status.enum';
 import { EnvironmentService } from '../../services/environment.service';
 import { EnvironmentSummaryComponent } from '../environment-summary/environment-summary.component';
 import { LoadingDisplayComponent } from '../loading-display/loading-display.component';
 import { FormsModule } from '@angular/forms';
 import {
   UserPreferences,
-  UserPreferencesService,
-} from '../../services/user-preferences.service';
+  UserLocalPreferencesService,
+} from '../../services/user-local-preferences.service';
 
 @Component({
   selector: 'oxi-environment-list',
@@ -34,7 +34,7 @@ export class EnvironmentListComponent implements OnInit {
 
   constructor(
     private environmentService: EnvironmentService,
-    private userPreferencesService: UserPreferencesService,
+    private userPreferencesService: UserLocalPreferencesService,
   ) {
     this.state$ = this.environmentService.state$;
   }

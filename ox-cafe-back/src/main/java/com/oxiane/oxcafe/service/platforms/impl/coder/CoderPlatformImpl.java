@@ -16,6 +16,7 @@
 package com.oxiane.oxcafe.service.platforms.impl.coder;
 
 import com.oxiane.oxcafe.dto.coder.CreateWorkspaceRequestDTO;
+import com.oxiane.oxcafe.dto.coder.elements.UserDTO;
 import com.oxiane.oxcafe.dto.coder.responses.BuildInfoResponseDTO;
 import com.oxiane.oxcafe.dto.coder.responses.UpdateCheckResponseDTO;
 import com.oxiane.oxcafe.dto.coder.responses.WorkspaceDTO;
@@ -25,6 +26,7 @@ import com.oxiane.oxcafe.model.Environment;
 import com.oxiane.oxcafe.model.TraineeEnvironment;
 import com.oxiane.oxcafe.service.platforms.impl.PlatformImpl;
 import com.oxiane.oxcafe.utils.SecurityUtils;
+import com.oxiane.oxcafe.utils.TrigramGenerator;
 import com.oxiane.oxcafe.utils.UrlBuilder;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Profile;
@@ -211,6 +213,14 @@ public class CoderPlatformImpl implements PlatformImpl {
     @Override
     public Environment deleteEnvironmentById(Environment environment) {
         return handleEnvironmentAction(environment, Environment.ActionTypes.DELETE);
+    }
+
+    @Override
+    public String getCurrentUserTrigram() {
+        Optional<UserDTO> userDTO = coderApiClient.getCurrentUserByToken(SecurityUtils.getCurrentUserToken());
+
+        return userDTO.map(uDTO -> TrigramGenerator.generateTrigram(uDTO.getName()))
+                .orElseGet(() -> "OX-Cafe");
     }
 
     private Environment handleEnvironmentAction(Environment environment, Environment.ActionTypes actionType) {

@@ -44,4 +44,6 @@ public interface PlatformImpl {
     Environment startEnvironmentById(Environment environment);
 
     Environment deleteEnvironmentById(Environment environment);
+
+    String getCurrentUserTrigram();
 }

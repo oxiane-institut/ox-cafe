@@ -32,7 +32,6 @@ import java.util.Optional;
 public class CoderUserService {
 
     private final CoderAuthService coderAuthService;
-
     private final CoderApiClient coderApiClient;
 
     public CoderUserService(CoderAuthService coderAuthService, CoderApiClient coderApiClient) {
