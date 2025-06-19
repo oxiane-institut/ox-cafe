@@ -53,22 +53,6 @@
   color: #2155aa;
 }
 
-/* Cercle "OX Cafe" */
-.ox-cafe-circle {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  background-color: #2155aa;
-  color: #ffffff;
-  font-weight: bold;
-  font-size: clamp(10px, 2.5vw, 18px);
-  border-radius: 50%;
-  width: 60px;
-  height: 60px;
-  margin-left: 20px;
-  white-space: nowrap;
-}
-
 /* Bande inférieure */
 .bottom-banner {
   background-color: #f8f9fa;

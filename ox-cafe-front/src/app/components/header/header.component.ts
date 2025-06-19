@@ -5,10 +5,11 @@ import { DialogComponent } from '../about-dialog/about-dialog.component';
 import { UserService } from '../../services/user-settings.service';
 import { LoadStatus } from '../../models/enums/load-status.enum';
 import { toSignal } from '@angular/core/rxjs-interop';
+import { TrigramDisplayComponent } from "../trigram-display/trigram-display.component";
 
 @Component({
   selector: 'oxi-header',
-  imports: [DialogComponent],
+  imports: [DialogComponent, TrigramDisplayComponent],
   templateUrl: './header.component.html',
   styleUrl: './header.component.css',
 })
