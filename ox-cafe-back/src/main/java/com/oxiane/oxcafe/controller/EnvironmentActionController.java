@@ -67,6 +67,20 @@ public class EnvironmentActionController {
                 .orElseGet(() -> ResponseEntity.noContent().build());
     }
 
+    @PostMapping("/{idEnvironment}/vm/{idTraineeVM}/start")
+    @Operation(summary = "Start one trainee vm by ids",
+            description = "Start trainee vm.")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Start order has been send and accepted."),
+            @ApiResponse(responseCode = "204", description = "No environment found."),
+    })
+    public ResponseEntity<?> startTraineeEnvironmentByIds(@PathVariable Long idEnvironment, @PathVariable String idTraineeVM) {
+
+        return environmentService.startTraineeVMById(idEnvironment, idTraineeVM)
+                .map(ResponseEntity::ok)
+                .orElseGet(() -> ResponseEntity.noContent().build());
+    }
+
     @PostMapping("/{id}/start")
     @Operation(summary = "Start one environment by id",
             description = "Start the environment and trainee vms.")
@@ -77,6 +91,20 @@ public class EnvironmentActionController {
     public ResponseEntity<?> startEnvironmentById(@PathVariable Long id) {
 
         return environmentService.startEnvironmentById(id)
+                .map(ResponseEntity::ok)
+                .orElseGet(() -> ResponseEntity.noContent().build());
+    }
+
+    @PostMapping("/{idEnvironment}/vm/{idTraineeVM}/delete")
+    @Operation(summary = "Delete one trainee vm by ids",
+            description = "Delete trainee vm.")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Delete order has been send and accepted."),
+            @ApiResponse(responseCode = "204", description = "No environment found."),
+    })
+    public ResponseEntity<?> deleteTraineeEnvironmentByIds(@PathVariable Long idEnvironment, @PathVariable String idTraineeVM) {
+
+        return environmentService.deleteTraineeVMById(idEnvironment, idTraineeVM)
                 .map(ResponseEntity::ok)
                 .orElseGet(() -> ResponseEntity.noContent().build());
     }

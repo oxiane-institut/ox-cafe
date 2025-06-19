@@ -18,6 +18,7 @@ package com.oxiane.oxcafe.service.platforms.impl.coder;
 import com.oxiane.oxcafe.dto.coder.CreateWorkspaceRequestDTO;
 import com.oxiane.oxcafe.dto.coder.elements.TemplateDTO;
 import com.oxiane.oxcafe.dto.coder.elements.UserDTO;
+import com.oxiane.oxcafe.dto.coder.responses.WorkspaceDTO;
 import com.oxiane.oxcafe.model.Environment;
 import com.oxiane.oxcafe.model.Trainee;
 import com.oxiane.oxcafe.utils.UrlBuilder;
@@ -71,7 +72,7 @@ public class CoderWorkspaceCompletionActions {
                     .richParameterValues(richParams)
                     .build();
 
-            coderApiClient.createWorkspace(createWorkspaceRequestDTO, workspaceName, user.getUsername(), token);
+            WorkspaceDTO workspaceDTO = coderApiClient.createWorkspace(createWorkspaceRequestDTO, workspaceName, user.getUsername(), token);
         });
     }
 

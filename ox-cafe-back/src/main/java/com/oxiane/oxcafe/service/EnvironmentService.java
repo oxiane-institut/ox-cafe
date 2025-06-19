@@ -89,7 +89,6 @@ public class EnvironmentService {
     public Optional<Environment> stopEnvironmentById(Long id) {
         return environmentRepository.findById(id)
                 .map(platform::stopEnvironmentById);
-
     }
 
     public Optional<Environment> startEnvironmentById(Long id) {
@@ -105,5 +104,15 @@ public class EnvironmentService {
     public Optional<Environment> stopTraineeVMById(Long idEnvironment, String idTraineeVM) {
         return environmentRepository.findById(idEnvironment)
                 .map(env -> platform.stopTraineeVMById(env, idTraineeVM));
+    }
+
+    public Optional<Environment> startTraineeVMById(Long idEnvironment, String idTraineeVM) {
+        return environmentRepository.findById(idEnvironment)
+                .map(env -> platform.startTraineeVMById(env, idTraineeVM));
+    }
+
+    public Optional<Environment> deleteTraineeVMById(Long idEnvironment, String idTraineeVM) {
+        return environmentRepository.findById(idEnvironment)
+                .map(env -> platform.deleteTraineeVMById(env, idTraineeVM));
     }
 }

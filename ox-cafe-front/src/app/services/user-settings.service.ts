@@ -29,7 +29,6 @@ export class UserService {
       .get<UserSettingsDTO>(`${this.apiUrl}/settings`)
       .pipe(
         map((dto): LoadState<UserSettings> => {
-          console.log('dto:', dto);
           return {
             status: LoadStatus.Success,
             data: mapDtoToUser(dto),

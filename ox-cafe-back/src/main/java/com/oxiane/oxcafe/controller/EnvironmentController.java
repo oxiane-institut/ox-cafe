@@ -31,7 +31,6 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.Comparator;
 import java.util.List;
-import java.util.Optional;
 
 @RestController
 @RequestMapping("/api/environments")
@@ -90,8 +89,6 @@ public class EnvironmentController {
             @ApiResponse(responseCode = "204", description = "No environment found."),
     })
     public ResponseEntity<EnvironmentDTO> getEnvironmentById(@PathVariable Long id) {
-        Optional<EnvironmentDTO> env = environmentService.getEnvironmentDTOById(id);
-
         return environmentService.getEnvironmentDTOById(id)
                 .map(ResponseEntity::ok)
                 .orElseGet(() -> ResponseEntity.noContent().build());

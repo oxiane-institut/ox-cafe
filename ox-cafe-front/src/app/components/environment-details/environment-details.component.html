@@ -40,7 +40,7 @@
                 <button
                   class="btn-square"
                   [title]="action.action"
-                  (click)="executeAction(action)"
+                  (click)="executeAction(action, env.name)"
                 >
                   <i
                     class="bi fs-4"
@@ -146,23 +146,25 @@
                   }
                 </td>
                 <td>
-                  <div class="d-flex gap-2">
-                    @for (
-                      action of trainee.traineeEnvironment.actions;
-                      track action
-                    ) {
-                      <button
-                        class="btn-circle"
-                        [title]="action.action"
-                        (click)="executeAction(action)"
-                      >
-                        <i
-                          class="bi fs-4"
-                          [ngClass]="getActionIcon(action.action)"
-                        ></i>
-                      </button>
-                    }
-                  </div>
+                  @if (trainee.traineeEnvironment) {
+                    <div class="d-flex gap-2">
+                      @for (
+                        action of trainee.traineeEnvironment.actions;
+                        track action
+                      ) {
+                        <button
+                          class="btn-circle"
+                          [title]="action.action"
+                          (click)="executeAction(action, 'stagiaire')"
+                        >
+                          <i
+                            class="bi fs-4"
+                            [ngClass]="getActionIcon(action.action)"
+                          ></i>
+                        </button>
+                      }
+                    </div>
+                  }
                 </td>
               </tr>
             }
@@ -174,7 +176,7 @@
     @if (showConfirmDialog) {
       <oxi-confirm-action-dialog
         [action]="sendAction"
-        [environmentName]="env.name"
+        [environmentName]="confirmMessage"
         (cancel)="cancelAction()"
         (confirm)="confirmAction()"
       ></oxi-confirm-action-dialog>

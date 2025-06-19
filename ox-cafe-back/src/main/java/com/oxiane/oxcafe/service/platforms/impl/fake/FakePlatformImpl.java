@@ -100,4 +100,14 @@ public class FakePlatformImpl implements PlatformImpl {
     public Environment stopTraineeVMById(Environment environment, String traineeEnvironmentId) {
         return environment;
     }
+
+    @Override
+    public Environment startTraineeVMById(Environment environment, String idTraineeVM) {
+        return environment;
+    }
+
+    @Override
+    public Environment deleteTraineeVMById(Environment environment, String idTraineeVM) {
+        return environment;
+    }
 }

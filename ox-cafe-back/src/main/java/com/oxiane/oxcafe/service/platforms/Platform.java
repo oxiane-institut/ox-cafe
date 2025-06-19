@@ -58,8 +58,7 @@ public class Platform {
     }
 
     public List<TraineeEnvironment> getTraineesEnvironments(Environment environment) {
-        List<TraineeEnvironment> traineesEnvironments = platformImpl.getTraineesEnvironments(environment);
-        return traineesEnvironments;
+        return platformImpl.getTraineesEnvironments(environment);
     }
 
     public List<Action> resolveActions(Environment environment) {
@@ -84,5 +83,13 @@ public class Platform {
 
     public Environment stopTraineeVMById(Environment environment, String idTraineeVM) {
         return platformImpl.stopTraineeVMById(environment, idTraineeVM);
+    }
+
+    public Environment startTraineeVMById(Environment environment, String idTraineeVM) {
+        return platformImpl.startTraineeVMById(environment, idTraineeVM);
+    }
+
+    public Environment deleteTraineeVMById(Environment environment, String idTraineeVM) {
+        return platformImpl.deleteTraineeVMById(environment, idTraineeVM);
     }
 }

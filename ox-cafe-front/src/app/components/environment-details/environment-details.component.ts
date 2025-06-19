@@ -37,6 +37,7 @@ export class EnvironmentDetailsComponent implements OnDestroy {
 
   showConfirmDialog = false;
   confirmAction: () => void = () => {};
+  confirmMessage: string = '';
 
   private destroy$: Subject<void> = new Subject<void>();
   private showDTO: boolean = false;
@@ -70,18 +71,17 @@ export class EnvironmentDetailsComponent implements OnDestroy {
     this.destroy$.complete();
   }
 
-  executeAction(action: Action): void {
+  executeAction(action: Action, message: string): void {
     this.showConfirmDialog = action.shouldBeConfirmed;
     if (this.showConfirmDialog) {
       this.sendAction = action;
+      this.confirmMessage = message;
       this.confirmAction = () =>
         this.environmentActionService.executeAction(action.uri);
     } else {
       this.environmentActionService.executeAction(action.uri);
     }
   }
-
-  //
 
   reloadEnvironmentDetails(): void {
     this.refreshRequested.emit();

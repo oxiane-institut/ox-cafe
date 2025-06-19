@@ -204,17 +204,17 @@ public class CoderPlatformImpl implements PlatformImpl {
 
     @Override
     public Environment stopEnvironmentById(Environment environment) {
-        return handleEnvironmentAction(environment, Environment.ActionTypes.STOP);
+        return performEnvironmentAction(environment, Environment.ActionTypes.STOP);
     }
 
     @Override
     public Environment startEnvironmentById(Environment environment) {
-        return handleEnvironmentAction(environment, Environment.ActionTypes.START);
+        return performEnvironmentAction(environment, Environment.ActionTypes.START);
     }
 
     @Override
     public Environment deleteEnvironmentById(Environment environment) {
-        return handleEnvironmentAction(environment, Environment.ActionTypes.DELETE);
+        return performEnvironmentAction(environment, Environment.ActionTypes.DELETE);
     }
 
     @Override
@@ -227,13 +227,26 @@ public class CoderPlatformImpl implements PlatformImpl {
 
     @Override
     public Environment stopTraineeVMById(Environment environment, String traineeEnvironmentId) {
+        return performTraineeVMAction(environment, traineeEnvironmentId, Environment.ActionTypes.STOP);
+    }
+
+    @Override
+    public Environment startTraineeVMById(Environment environment, String traineeEnvironmentId) {
+        return performTraineeVMAction(environment, traineeEnvironmentId, Environment.ActionTypes.START);
+    }
+
+    @Override
+    public Environment deleteTraineeVMById(Environment environment, String traineeEnvironmentId) {
+        return performTraineeVMAction(environment, traineeEnvironmentId, Environment.ActionTypes.DELETE);
+    }
+
+    private Environment performTraineeVMAction(Environment environment, String traineeEnvironmentId, Environment.ActionTypes actionType) {
         String initiatorCoderToken = getInitiatorCoderToken(environment);
-        Environment.ActionTypes actionType = Environment.ActionTypes.STOP;
         coderApiClient.postActionToWorkspace(actionType.getAction(), environment.getName(), traineeEnvironmentId, initiatorCoderToken);
         return environment;
     }
 
-    private Environment handleEnvironmentAction(Environment environment, Environment.ActionTypes actionType) {
+    private Environment performEnvironmentAction(Environment environment, Environment.ActionTypes actionType) {
         Environment.Status currentStatus = getStatus(environment);
         validateActionAllowed(actionType, currentStatus);
 
@@ -244,7 +257,6 @@ public class CoderPlatformImpl implements PlatformImpl {
                 SecurityUtils.getCurrentUserToken()
         );
         actionOnTraineeWorkspaces(environment, actionType);
-
 
         return environment;
     }
