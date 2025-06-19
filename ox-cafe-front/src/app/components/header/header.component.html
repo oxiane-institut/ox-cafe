@@ -12,7 +12,10 @@
         <h1 class="h5 mb-0 fst-italic oxiane-blue">
           Anticiper, comprendre, transmettre
         </h1>
-        <oxi-trigram-display [trigram]="trigram()"></oxi-trigram-display>
+        <oxi-trigram-display
+          [trigram]="trigram()"
+          (click)="openDialog()"
+        ></oxi-trigram-display>
       </div>
 
       <!-- Bande inférieure -->
