@@ -32,11 +32,25 @@ import org.springframework.web.bind.annotation.RestController;
 @PreAuthorize("hasRole('OWNER')")
 @Tag(name = "Environment actions", description = "Endpoints to manage actions on environments")
 public class EnvironmentActionController {
-    
+
     private final EnvironmentService environmentService;
 
     public EnvironmentActionController(EnvironmentService environmentService) {
         this.environmentService = environmentService;
+    }
+
+    @PostMapping("/{idEnvironment}/vm/{idTraineeVM}/stop")
+    @Operation(summary = "Stop one trainee vm by ids",
+            description = "Stop trainee vms.")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Stop order has been send and accepted."),
+            @ApiResponse(responseCode = "204", description = "No environment found."),
+    })
+    public ResponseEntity<?> stopTraineeEnvironmentByIds(@PathVariable Long idEnvironment, @PathVariable String idTraineeVM) {
+
+        return environmentService.stopTraineeVMById(idEnvironment, idTraineeVM)
+                .map(ResponseEntity::ok)
+                .orElseGet(() -> ResponseEntity.noContent().build());
     }
 
     @PostMapping("/{id}/stop")

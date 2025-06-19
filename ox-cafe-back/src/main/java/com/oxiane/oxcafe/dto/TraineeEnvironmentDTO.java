@@ -18,6 +18,7 @@ package com.oxiane.oxcafe.dto;
 import com.oxiane.oxcafe.model.Environment;
 
 import java.net.URL;
+import java.util.List;
 
-public record TraineeEnvironmentDTO(Environment.Status status, String ownerName, URL url) {
+public record TraineeEnvironmentDTO(Environment.Status status, String ownerName, URL url, List<ActionDTO> actions) {
 }

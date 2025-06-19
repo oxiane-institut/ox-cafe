@@ -1,4 +1,4 @@
-import { ActionStatus } from './action-state.enum';
+import { ActionStatus } from './enums/action-state.enum';
 
 export type ActionState =
   | { status: ActionStatus.Empty }

@@ -65,7 +65,7 @@ public class FakePlatformImpl implements PlatformImpl {
     @Override
     public List<TraineeEnvironment> getTraineesEnvironments(Environment environment) {
         try {
-            return List.of(new TraineeEnvironment(Environment.Status.UNFOUND, "noOwner", new URI("anywhere").toURL()));
+            return List.of(new TraineeEnvironment(Environment.Status.UNFOUND, "noOwner", new URI("anywhere").toURL(), List.of()));
         } catch (URISyntaxException | MalformedURLException e) {
             throw new RuntimeException(e);
         }
@@ -94,5 +94,10 @@ public class FakePlatformImpl implements PlatformImpl {
     @Override
     public String getCurrentUserTrigram() {
         return "FLA";
+    }
+
+    @Override
+    public Environment stopTraineeVMById(Environment environment, String traineeEnvironmentId) {
+        return environment;
     }
 }

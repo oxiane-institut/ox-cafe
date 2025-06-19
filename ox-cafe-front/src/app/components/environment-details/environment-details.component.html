@@ -145,7 +145,25 @@
                     ></oxi-state-display>
                   }
                 </td>
-                <td>action</td>
+                <td>
+                  <div class="d-flex gap-2">
+                    @for (
+                      action of trainee.traineeEnvironment.actions;
+                      track action
+                    ) {
+                      <button
+                        class="btn-circle"
+                        [title]="action.action"
+                        (click)="executeAction(action)"
+                      >
+                        <i
+                          class="bi fs-4"
+                          [ngClass]="getActionIcon(action.action)"
+                        ></i>
+                      </button>
+                    }
+                  </div>
+                </td>
               </tr>
             }
           </tbody>

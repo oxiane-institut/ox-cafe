@@ -1,4 +1,4 @@
-import { LoadStatus } from './load-status.enum';
+import { LoadStatus } from './enums/load-status.enum';
 
 export type LoadState<T> =
   | { status: LoadStatus.Loading }

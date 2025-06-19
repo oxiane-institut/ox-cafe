@@ -1,3 +1,4 @@
+import { Action } from './action-environment.model';
 import { TraineeEnvironment } from './trainee-environment.model';
 
 export interface Trainee {

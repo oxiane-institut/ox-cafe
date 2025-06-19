@@ -18,8 +18,10 @@ package com.oxiane.oxcafe.mapper;
 import com.oxiane.oxcafe.dto.TraineeEnvironmentDTO;
 import com.oxiane.oxcafe.model.TraineeEnvironment;
 import org.mapstruct.Mapper;
+import org.mapstruct.Mapping;
 
 @Mapper(componentModel = "spring")
 public interface TraineeEnvironmentMapper {
+    @Mapping(source = "actions", target = "actions")
     TraineeEnvironmentDTO toDto(TraineeEnvironment traineeEnvironment);
 }

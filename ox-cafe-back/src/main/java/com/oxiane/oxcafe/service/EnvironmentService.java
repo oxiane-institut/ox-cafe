@@ -101,4 +101,9 @@ public class EnvironmentService {
         return environmentRepository.findById(id)
                 .map(platform::deleteEnvironmentById);
     }
+
+    public Optional<Environment> stopTraineeVMById(Long idEnvironment, String idTraineeVM) {
+        return environmentRepository.findById(idEnvironment)
+                .map(env -> platform.stopTraineeVMById(env, idTraineeVM));
+    }
 }

@@ -73,7 +73,9 @@ export class EnvironmentFormComponent implements OnInit {
   ngOnInit(): void {
     this.environmentService.initState();
     this.isSubmitDisabled$ = this.state$.pipe(
-      map((state: LoadState<Environment>) => state.status !== LoadStatus.Empty),
+      map(
+        (state: LoadState<Environment>) => state.status !== LoadStatus.Loading,
+      ),
     );
 
     this.form = this.fb.nonNullable.group({

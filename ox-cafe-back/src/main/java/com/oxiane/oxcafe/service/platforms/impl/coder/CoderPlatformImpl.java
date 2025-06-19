@@ -22,6 +22,7 @@ import com.oxiane.oxcafe.dto.coder.responses.UpdateCheckResponseDTO;
 import com.oxiane.oxcafe.dto.coder.responses.WorkspaceDTO;
 import com.oxiane.oxcafe.dto.coder.responses.WorkspacesDTO;
 import com.oxiane.oxcafe.exception.ApiException;
+import com.oxiane.oxcafe.mapper.ActionTypesMapper;
 import com.oxiane.oxcafe.model.Environment;
 import com.oxiane.oxcafe.model.TraineeEnvironment;
 import com.oxiane.oxcafe.service.platforms.impl.PlatformImpl;
@@ -190,7 +191,8 @@ public class CoderPlatformImpl implements PlatformImpl {
                 .map(ws -> new TraineeEnvironment(
                         resolveStatus(ws),
                         ws.getOwnerName(),
-                        getTraineeUrl(environment.getName(), ws.getOwnerName(), ws.getName())
+                        getTraineeUrl(environment.getName(), ws.getOwnerName(), ws.getName()),
+                        ActionTypesMapper.mapToActions(resolveEnvironmentActionTypes(resolveStatus(ws)), environment.getId(), ws.getId())
                 ))
                 .toList();
     }
@@ -221,6 +223,14 @@ public class CoderPlatformImpl implements PlatformImpl {
 
         return userDTO.map(uDTO -> TrigramGenerator.generateTrigram(uDTO.getName()))
                 .orElseGet(() -> "OX-Cafe");
+    }
+
+    @Override
+    public Environment stopTraineeVMById(Environment environment, String traineeEnvironmentId) {
+        String initiatorCoderToken = getInitiatorCoderToken(environment);
+        Environment.ActionTypes actionType = Environment.ActionTypes.STOP;
+        coderApiClient.postActionToWorkspace(actionType.getAction(), environment.getName(), traineeEnvironmentId, initiatorCoderToken);
+        return environment;
     }
 
     private Environment handleEnvironmentAction(Environment environment, Environment.ActionTypes actionType) {

@@ -46,4 +46,6 @@ public interface PlatformImpl {
     Environment deleteEnvironmentById(Environment environment);
 
     String getCurrentUserTrigram();
+
+    Environment stopTraineeVMById(Environment environment, String traineeEnvironmentId);
 }

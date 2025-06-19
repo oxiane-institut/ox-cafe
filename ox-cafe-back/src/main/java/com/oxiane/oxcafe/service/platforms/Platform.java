@@ -58,7 +58,8 @@ public class Platform {
     }
 
     public List<TraineeEnvironment> getTraineesEnvironments(Environment environment) {
-        return platformImpl.getTraineesEnvironments(environment);
+        List<TraineeEnvironment> traineesEnvironments = platformImpl.getTraineesEnvironments(environment);
+        return traineesEnvironments;
     }
 
     public List<Action> resolveActions(Environment environment) {
@@ -79,5 +80,9 @@ public class Platform {
 
     public String getCurrentUserTrigram() {
         return platformImpl.getCurrentUserTrigram();
+    }
+
+    public Environment stopTraineeVMById(Environment environment, String idTraineeVM) {
+        return platformImpl.stopTraineeVMById(environment, idTraineeVM);
     }
 }

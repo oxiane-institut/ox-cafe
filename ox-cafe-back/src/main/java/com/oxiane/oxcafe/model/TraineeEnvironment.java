@@ -16,7 +16,8 @@
 package com.oxiane.oxcafe.model;
 
 import java.net.URL;
+import java.util.List;
 
-public record TraineeEnvironment(Environment.Status status, String ownerName, URL url) {
+public record TraineeEnvironment(Environment.Status status, String ownerName, URL url, List<Action> actions) {
 
 }

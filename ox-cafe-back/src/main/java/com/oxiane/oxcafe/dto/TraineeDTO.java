@@ -27,7 +27,7 @@ public class TraineeDTO {
     @NotBlank(message = "Trainee password is required")
     private String password;
 
-    private TraineeEnvironmentDTO traineeEnvironment;
+    private TraineeEnvironmentDTO traineeEnvironmentDTO;
 
     public TraineeDTO() {
     }
@@ -35,15 +35,15 @@ public class TraineeDTO {
     public TraineeDTO(String email, String password, TraineeEnvironmentDTO traineeEnvironment) {
         this.email = email;
         this.password = password;
-        this.traineeEnvironment = traineeEnvironment;
+        this.traineeEnvironmentDTO = traineeEnvironment;
     }
 
     public TraineeEnvironmentDTO getTraineeEnvironment() {
-        return traineeEnvironment;
+        return traineeEnvironmentDTO;
     }
 
     public void setTraineeEnvironment(TraineeEnvironmentDTO traineeEnvironment) {
-        this.traineeEnvironment = traineeEnvironment;
+        this.traineeEnvironmentDTO = traineeEnvironment;
     }
 
     public String getEmail() {

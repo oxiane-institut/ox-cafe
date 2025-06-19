@@ -34,4 +34,12 @@ public class ActionTypesMapper {
                 .map(type -> new Action(type.getAction(), URI.create(BASE_PATH + "/" + environmentId + "/" + type.getAction()), type.shouldBeConfirmed()))
                 .toList();
     }
+
+    public static List<Action> mapToActions(Set<Environment.ActionTypes> actionTypes, long environmentId, String traineeId) {
+        // ici l'url n'est pas exact, je vais choisir un bon end point
+        // idenv/vm/?/actionx
+        return actionTypes.stream()
+                .map(type -> new Action(type.getAction(), URI.create(BASE_PATH + "/" + environmentId + "/vm/" + traineeId + "/" + type.getAction()), type.shouldBeConfirmed()))
+                .toList();
+    }
 }
