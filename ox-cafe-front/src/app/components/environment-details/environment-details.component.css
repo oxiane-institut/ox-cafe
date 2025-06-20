@@ -39,8 +39,6 @@
 }
 
 .btn-circle {
-  width: 40px;
-  height: 40px;
   padding: 0;
   display: flex;
   justify-content: center;
@@ -53,6 +51,16 @@
   font-weight: bold;
   font-size: 1rem;
   cursor: pointer;
+}
+
+.btn-little-circle {
+  width: 40px;
+  height: 40px;
+}
+
+.btn-big-circle {
+  width: 60px;
+  height: 60px;
 }
 
 .btn-circle:hover {
