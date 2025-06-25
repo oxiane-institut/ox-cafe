@@ -1,0 +1,21 @@
+.env-state-running {
+  color: #28a745; /* vert Bootstrap */
+}
+.env-state-stopped {
+  color: #6c757d; /* gris Bootstrap */
+}
+.env-state-starting {
+  color: #17a2b8; /* bleu cyan */
+}
+.env-state-stopping {
+  color: #ffc107; /* jaune Bootstrap */
+}
+.env-state-failed {
+  color: #dc3545; /* rouge Bootstrap */
+}
+.env-state-deleted {
+  color: #343a40; /* gris foncé */
+}
+.env-state-unknown {
+  color: #adb5bd; /* gris clair Bootstrap */
+}

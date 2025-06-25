@@ -1,1 +1,7 @@
-<span>{{ statusLabel }}</span>
+<i class="bi" [ngClass]="getStateIcon()"></i>
+@if (text) {
+  <strong>
+    {{ text }}
+  </strong>
+}
+<span> {{ statusLabel }}</span>

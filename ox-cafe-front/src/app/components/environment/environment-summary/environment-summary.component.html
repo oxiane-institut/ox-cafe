@@ -19,7 +19,7 @@
     <p class="mb-0"><strong>Stagiaires :</strong> {{ env.trainees.length }}</p>
     <p class="state-line">
       <strong>État : </strong>
-      <oxi-state-display [state]="env.status"></oxi-state-display>
+      <oxi-state-display [status]="env.status"></oxi-state-display>
     </p>
     <button class="btn oxiane-blue-btn" (click)="onEnvironmentDetails(env.id)">
       Détails

@@ -30,7 +30,7 @@ const WORKSPACE_STATUS_TRANSLATIONS: Record<WorkspaceStatus, string> = {
   [WorkspaceStatus.Completing]: 'En cours de finalisation',
 };
 
-export function translateWorkspaceStatus(status?: string): string {
+export function translateWorkspaceStatus(status: string): string {
   const normalized = status?.toUpperCase() as WorkspaceStatus;
 
   return (
