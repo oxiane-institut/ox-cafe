@@ -1,9 +1,9 @@
 import { DatePipe, NgClass } from '@angular/common';
 import { Component, input } from '@angular/core';
 import { Router } from '@angular/router';
-import { Environment } from '../../models/environment.model';
+import { Environment } from '../../../models/environment.model';
+import { equalsIgnoreCase } from '../../../utils/strings-utils';
 import { StateDisplayComponent } from '../state-display/state-display.component';
-import { equalsIgnoreCase } from '../../utils/strings-utils';
 
 @Component({
   selector: 'oxi-environment-summary',

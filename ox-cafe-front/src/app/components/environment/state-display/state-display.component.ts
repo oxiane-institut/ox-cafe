@@ -1,5 +1,5 @@
 import { AfterContentInit, Component, Input, OnInit } from '@angular/core';
-import { translateWorkspaceStatus } from '../../models/workspace-status';
+import { translateWorkspaceStatus } from '../../../models/workspace-status';
 
 @Component({
   selector: 'oxi-state-display',

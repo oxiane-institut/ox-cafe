@@ -5,7 +5,7 @@ import { Environment } from '../../models/environment.model';
 import { LoadState } from '../../models/types/load-state.model';
 import { LoadStatus } from '../../models/enums/load-status.enum';
 import { EnvironmentService } from '../../services/environment.service';
-import { EnvironmentSummaryComponent } from '../environment-summary/environment-summary.component';
+import { EnvironmentSummaryComponent } from '../environment/environment-summary/environment-summary.component';
 import { LoadingDisplayComponent } from '../loading-display/loading-display.component';
 import { FormsModule } from '@angular/forms';
 import {

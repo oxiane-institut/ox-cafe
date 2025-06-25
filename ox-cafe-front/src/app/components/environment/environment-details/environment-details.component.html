@@ -102,8 +102,10 @@
               <strong>Email :</strong> {{ env.trainerEmail }}
             </div>
             <div class="section-detail">
-              <strong>Mot de passe :</strong>
-              {{ env.trainerPassword }}
+              <strong>Mot de passe : </strong>
+              <oxi-password-copy
+                [password]="env.trainerPassword"
+              ></oxi-password-copy>
             </div>
           </oxi-details-section>
 
@@ -114,7 +116,9 @@
             </div>
             <div class="section-detail">
               <strong>Mot de passe : </strong>
-              {{ env.requesterPassword }}
+              <oxi-password-copy
+                [password]="env.requesterPassword"
+              ></oxi-password-copy>
             </div>
           </oxi-details-section>
         </div>
@@ -141,7 +145,11 @@
             @for (trainee of env.trainees; track trainee) {
               <tr class="align-middle">
                 <td>{{ trainee.email }}</td>
-                <td>{{ trainee.password }}</td>
+                <td>
+                  <oxi-password-copy
+                    [password]="trainee.password"
+                  ></oxi-password-copy>
+                </td>
                 <td>
                   @if (trainee.traineeEnvironment) {
                     <button
