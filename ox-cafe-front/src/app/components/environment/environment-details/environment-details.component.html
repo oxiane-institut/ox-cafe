@@ -1,0 +1,199 @@
+@if (environment(); as env) {
+  <div class="d-flex justify-content-center align-items-center gap-2">
+    <h1 class="m-0 oxiane-blue" (click)="showHideDto()">
+      ENVIRONNEMENT "{{ env.name }}"
+    </h1>
+    <img
+      src="recharger.png"
+      alt="Recharger"
+      style="width: 24px; height: 24px; cursor: pointer"
+      (click)="reloadEnvironmentDetails(); $event.stopPropagation()"
+    />
+  </div>
+  @if (isShowingDto()) {
+    <pre>{{ env | json }}</pre>
+  }
+
+  <div class="card mt-5 environment-details">
+    <div class="card-body">
+      <div class="row">
+        <div class="col-md-6">
+          <oxi-details-section title="Détails">
+            <div>
+              <strong>Début :</strong>
+              {{ env.startDateTime | date: "fullDate" : undefined : "fr-FR" }}
+              à {{ env.startDateTime | date: "shortTime" }}
+            </div>
+            <div class="section-detail">
+              <strong>Durée :</strong>
+              {{ durationLabel(env.duration, env.durationUnit) }}
+            </div>
+            <div class="section-detail">
+              <strong>Nombre de stagiaires :</strong>
+              {{ env.trainees.length }}
+            </div>
+            <div class="section-detail">
+              <strong>Type : </strong>
+              {{ env.type }}
+            </div>
+            <div class="d-flex justify-content-between align-items-center">
+              <!-- Bloc gauche : état -->
+              <div class="flex-grow-1">
+                <div class="state-line">
+                  <strong>État : </strong>
+                  <oxi-state-display [state]="env.status"></oxi-state-display>
+                </div>
+              </div>
+
+              <!-- Bloc droit : actions -->
+              <div class="flex-shrink-1 text-end" style="max-width: 50%">
+                <div class="d-flex justify-content-end gap-2 flex-wrap">
+                  @for (action of env.actions; track action) {
+                    <button
+                      class="btn-square"
+                      [title]="action.action"
+                      (click)="executeAction(action, env.name)"
+                    >
+                      <i
+                        class="bi fs-4"
+                        [ngClass]="getActionIcon(action.action)"
+                      ></i>
+                    </button>
+                  }
+                </div>
+              </div>
+            </div>
+
+            @if (!isUnfoundEnvironment()) {
+              <div class="card shadow-sm rounded p-3 section-detail">
+                <div class="d-flex justify-content-between align-items-center">
+                  <h6 class="mb-0">Plateforme</h6>
+                  <span
+                    class="text-primary"
+                    role="button"
+                    (click)="showHidePlatformParams()"
+                  >
+                    {{ isShowingPlatformParams() ? "▲" : "▽" }}
+                  </span>
+                </div>
+                @if (isShowingPlatformParams()) {
+                  <div>
+                    <ul class="mb-0 ps-3">
+                      <li>
+                        Url :
+                        <a [href]="env.url" target="_blank">Coder</a>
+                      </li>
+                      <li>Version : {{ env.release }}</li>
+                    </ul>
+                  </div>
+                }
+              </div>
+            }
+          </oxi-details-section>
+        </div>
+
+        <div class="col-md-6">
+          <oxi-details-section title="Formateur">
+            <div>
+              <strong>Nom :</strong>
+              {{ env.trainerName }}
+            </div>
+            <div class="section-detail">
+              <strong>Email :</strong> {{ env.trainerEmail }}
+            </div>
+            <div class="section-detail">
+              <strong>Mot de passe :</strong>
+              {{ env.trainerPassword }}
+            </div>
+          </oxi-details-section>
+
+          <oxi-details-section title="Initiateur">
+            <div>
+              <strong>Email : </strong>
+              {{ env.requesterEmail }}
+            </div>
+            <div class="section-detail">
+              <strong>Mot de passe : </strong>
+              {{ env.requesterPassword }}
+            </div>
+          </oxi-details-section>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h2 class="text-center oxiane-blue mt-5">ENVIRONNEMENTS STAGIAIRES</h2>
+
+  <div class="card mt-4">
+    <div class="card-body">
+      <div class="table-responsive">
+        <table class="table-striped w-100 table-fixed-row">
+          <thead class="oxiane-header">
+            <tr>
+              <th class="oxiane-blue" scope="col">Email</th>
+              <th class="oxiane-blue" scope="col">Mot de passe</th>
+              <th class="oxiane-blue" scope="col">Url VM</th>
+              <th class="oxiane-blue" scope="col">Statut VM</th>
+              <th class="oxiane-blue" scope="col">Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (trainee of env.trainees; track trainee) {
+              <tr class="align-middle">
+                <td>{{ trainee.email }}</td>
+                <td>{{ trainee.password }}</td>
+                <td>
+                  @if (trainee.traineeEnvironment) {
+                    <button
+                      (click)="goToTraineeVM(trainee.traineeEnvironment.url)"
+                      class="btn btn-outline-secondary rounded-circle"
+                    >
+                      <i class="bi bi-hdd-network"></i>
+                    </button>
+                  }
+                </td>
+                <td>
+                  @if (trainee.traineeEnvironment) {
+                    <oxi-state-display
+                      [state]="trainee.traineeEnvironment.status"
+                    ></oxi-state-display>
+                  }
+                </td>
+                <td>
+                  @if (trainee.traineeEnvironment) {
+                    <div class="d-flex gap-2">
+                      @for (
+                        action of trainee.traineeEnvironment.actions;
+                        track action
+                      ) {
+                        <button
+                          class="btn-circle btn-little-circle"
+                          [title]="action.action"
+                          (click)="executeAction(action, 'stagiaire')"
+                        >
+                          <i
+                            class="bi fs-4"
+                            [ngClass]="getActionIcon(action.action)"
+                          ></i>
+                        </button>
+                      }
+                    </div>
+                  }
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    @if (showConfirmDialog) {
+      <oxi-confirm-action-dialog
+        [action]="sendAction"
+        [environmentName]="confirmMessage"
+        (cancel)="cancelAction()"
+        (confirm)="confirmAction()"
+      ></oxi-confirm-action-dialog>
+    }
+  </div>
+}

@@ -1,5 +1,8 @@
 app.version: @project.version@
 app.name: OX-Cafe
+
+
+
 spring:
   config:
     import: optional:classpath:application-secrets.yml

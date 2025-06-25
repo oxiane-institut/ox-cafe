@@ -5,16 +5,17 @@ import {
   OnDestroy,
   Output,
 } from '@angular/core';
-import { Environment } from '../../models/environment.model';
+import { Environment } from '../../../models/environment.model';
 import { DatePipe, JsonPipe, NgClass } from '@angular/common';
-import { StateDisplayComponent } from '../state-display/state-display.component';
-import { WorkspaceStatus } from '../../models/workspace-status';
-import { ActionState } from '../../models/types/action-state.model';
+import { StateDisplayComponent } from '../../state-display/state-display.component';
+import { WorkspaceStatus } from '../../../models/workspace-status';
+import { ActionState } from '../../../models/types/action-state.model';
 import { filter, Observable, Subject, takeUntil } from 'rxjs';
-import { EnvironmentActionService } from '../../services/environment-action.service';
-import { ActionStatus } from '../../models/enums/action-state.enum';
-import { Action } from '../../models/action-environment.model';
-import { ConfirmActionDialogComponent } from '../confirm-action-dialog/confirm-action-dialog.component';
+import { EnvironmentActionService } from '../../../services/environment-action.service';
+import { ActionStatus } from '../../../models/enums/action-state.enum';
+import { Action } from '../../../models/action-environment.model';
+import { ConfirmActionDialogComponent } from '../../confirm-action-dialog/confirm-action-dialog.component';
+import { DetailsSectionComponent } from "../details-section/details-section.component";
 
 @Component({
   selector: 'oxi-environment-details',
@@ -25,7 +26,8 @@ import { ConfirmActionDialogComponent } from '../confirm-action-dialog/confirm-a
     StateDisplayComponent,
     NgClass,
     ConfirmActionDialogComponent,
-  ],
+    DetailsSectionComponent
+],
   templateUrl: './environment-details.component.html',
   styleUrl: './environment-details.component.css',
 })

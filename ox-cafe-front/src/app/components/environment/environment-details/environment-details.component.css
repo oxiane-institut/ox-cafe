@@ -66,3 +66,22 @@
 .btn-circle:hover {
   background-color: #1a448a;
 }
+
+.section-detail {
+  margin-top: 10px;
+}
+
+.environment-details {
+  background-color: #bec8e2;
+}
+
+/* couleur des lignes alternées */
+.table-striped > tbody > tr:nth-of-type(odd) {
+  --bs-table-accent-bg: rgb(190, 200, 226);
+  background-color: var(--bs-table-accent-bg);
+}
+
+.table-fixed-row tbody tr {
+  height: 3rem; /* hauteur relative en rem */
+  vertical-align: middle;
+}

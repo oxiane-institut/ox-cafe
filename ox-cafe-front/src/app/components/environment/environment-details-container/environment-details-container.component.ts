@@ -1,12 +1,12 @@
 import { AsyncPipe } from '@angular/common';
 import { Component, input, OnInit } from '@angular/core';
 import { Observable } from 'rxjs';
-import { Environment } from '../../models/environment.model';
-import { LoadState } from '../../models/types/load-state.model';
-import { LoadStatus } from '../../models/enums/load-status.enum';
-import { EnvironmentService } from '../../services/environment.service';
-import { EnvironmentDetailsComponent } from './environment-details.component';
-import { LoadingDisplayComponent } from '../loading-display/loading-display.component';
+import { Environment } from '../../../models/environment.model';
+import { LoadState } from '../../../models/types/load-state.model';
+import { LoadStatus } from '../../../models/enums/load-status.enum';
+import { EnvironmentService } from '../../../services/environment.service';
+import { LoadingDisplayComponent } from '../../loading-display/loading-display.component';
+import { EnvironmentDetailsComponent } from '../environment-details/environment-details.component';
 
 @Component({
   selector: 'oxi-environment-details-container',
