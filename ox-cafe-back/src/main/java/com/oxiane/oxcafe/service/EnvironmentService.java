@@ -75,7 +75,7 @@ public class EnvironmentService {
                         environment = platform.completeEnvironment(environment);
                         environmentRepository.save(environment);
                     }
-                    environment.setActions(platform.resolveActions(environment));
+                    environment.setActions(platform.getAvailableActions(environment));
                     environment.addTraineesEnvironments(platform.getTraineesEnvironments(environment));
 
                     return environmentMapper.toDto(environment);

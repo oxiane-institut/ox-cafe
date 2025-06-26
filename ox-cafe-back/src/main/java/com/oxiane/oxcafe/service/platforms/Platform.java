@@ -61,7 +61,7 @@ public class Platform {
         return platformImpl.getTraineesEnvironments(environment);
     }
 
-    public List<Action> resolveActions(Environment environment) {
+    public List<Action> getAvailableActions(Environment environment) {
         return ActionTypesMapper.mapToActions(platformImpl.resolveEnvironmentActionTypes(environment.getStatus()), environment.getId());
     }
 

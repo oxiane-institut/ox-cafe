@@ -18,6 +18,43 @@
     <div class="card-body">
       <div class="row">
         <div class="col-md-6">
+          <oxi-details-section title="Formateur">
+            <div>
+              <i class="bi bi-person me-1"></i>
+              <strong>Nom :</strong>
+              {{ env.trainerName }}
+            </div>
+            <div class="section-detail">
+              <i class="bi bi-envelope me-1"></i>
+              <strong>Email :</strong>
+              {{ env.trainerEmail }}
+            </div>
+            <div class="section-detail">
+              <i class="bi bi-shield-lock me-1"></i>
+              <strong>Mot de passe : </strong>
+              <oxi-password-copy
+                [password]="env.trainerPassword"
+              ></oxi-password-copy>
+            </div>
+          </oxi-details-section>
+
+          <oxi-details-section title="Initiateur">
+            <div>
+              <i class="bi bi-envelope me-1"></i>
+              <strong>Email : </strong>
+              {{ env.requesterEmail }}
+            </div>
+            <div class="section-detail">
+              <i class="bi bi-shield-lock me-1"></i>
+              <strong>Mot de passe : </strong>
+              <oxi-password-copy
+                [password]="env.requesterPassword"
+              ></oxi-password-copy>
+            </div>
+          </oxi-details-section>
+        </div>
+
+        <div class="col-md-6">
           <oxi-details-section title="Détails">
             <div>
               <i class="bi bi-calendar-event me-1"></i>
@@ -88,43 +125,6 @@
             }
           </oxi-details-section>
         </div>
-
-        <div class="col-md-6">
-          <oxi-details-section title="Formateur">
-            <div>
-              <i class="bi bi-person me-1"></i>
-              <strong>Nom :</strong>
-              {{ env.trainerName }}
-            </div>
-            <div class="section-detail">
-              <i class="bi bi-envelope me-1"></i>
-              <strong>Email :</strong>
-              {{ env.trainerEmail }}
-            </div>
-            <div class="section-detail">
-              <i class="bi bi-shield-lock me-1"></i>
-              <strong>Mot de passe : </strong>
-              <oxi-password-copy
-                [password]="env.trainerPassword"
-              ></oxi-password-copy>
-            </div>
-          </oxi-details-section>
-
-          <oxi-details-section title="Initiateur">
-            <div>
-              <i class="bi bi-envelope me-1"></i>
-              <strong>Email : </strong>
-              {{ env.requesterEmail }}
-            </div>
-            <div class="section-detail">
-              <i class="bi bi-shield-lock me-1"></i>
-              <strong>Mot de passe : </strong>
-              <oxi-password-copy
-                [password]="env.requesterPassword"
-              ></oxi-password-copy>
-            </div>
-          </oxi-details-section>
-        </div>
       </div>
     </div>
   </div>
@@ -147,17 +147,17 @@
           <tbody>
             @for (trainee of env.trainees; track trainee) {
               <tr class="align-middle">
-                <td>
+                <td style="width: 21%">
                   <i class="bi bi-envelope me-1"></i>
                   {{ trainee.email }}
                 </td>
-                <td>
+                <td style="width: 21%">
                   <i class="bi bi-shield-lock me-1"></i>
                   <oxi-password-copy
                     [password]="trainee.password"
                   ></oxi-password-copy>
                 </td>
-                <td>
+                <td style="width: 10%">
                   @if (trainee.traineeEnvironment) {
                     <button
                       (click)="goToTraineeVM(trainee.traineeEnvironment.url)"

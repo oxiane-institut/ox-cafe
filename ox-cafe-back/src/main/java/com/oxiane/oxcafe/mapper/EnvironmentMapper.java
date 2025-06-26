@@ -20,7 +20,9 @@ import com.oxiane.oxcafe.dto.EnvironmentDTO;
 import com.oxiane.oxcafe.dto.EnvironmentPayload;
 import com.oxiane.oxcafe.model.Environment;
 import com.oxiane.oxcafe.model.Trainee;
+import com.oxiane.oxcafe.utils.DateUtils;
 import com.oxiane.oxcafe.utils.PasswordGenerator;
+import com.oxiane.oxcafe.utils.TrigramGenerator;
 import jakarta.validation.constraints.NotNull;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
@@ -51,6 +53,21 @@ public interface EnvironmentMapper {
                 .toList();
     }
 
+    @Named("composeEnvironmentName")
+    static String composeEnvironmentName(Environment env) {
+
+        String type = env.getType() != null ? capitalize(env.getType()) : "";
+        String date = DateUtils.formatDate(env.getStartDate());
+        String trigram = TrigramGenerator.generateTrigram(env.getTrainerName());
+
+        return String.format("%s %s %s", type, date, trigram).trim();
+    }
+
+    private static String capitalize(String input) {
+        if (input == null || input.isEmpty()) return input;
+        return input.substring(0, 1).toUpperCase() + input.substring(1);
+    }
+
     @Mapping(source = "startdate", target = "startDate", qualifiedByName = "stringToLocalDate")
     @Mapping(source = "starttime", target = "startTime", qualifiedByName = "stringToLocalTime")
     @Mapping(source = "trainees", target = "trainees", qualifiedByName = "addTraineesPassword")
@@ -71,5 +88,6 @@ public interface EnvironmentMapper {
     @Mapping(source = "url", target = "url")
     @Mapping(source = "release", target = "release")
     @Mapping(source = "actions", target = "actions")
+    @Mapping(source = ".", target = "name", qualifiedByName = "composeEnvironmentName")
     EnvironmentDTO toDto(Environment entity);
 }

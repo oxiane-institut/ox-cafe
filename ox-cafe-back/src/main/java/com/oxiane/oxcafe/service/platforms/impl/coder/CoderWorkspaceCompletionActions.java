@@ -31,7 +31,7 @@ import java.util.List;
 import java.util.Map;
 
 @Component
-public class CoderWorkspaceCompletionActions {
+class CoderWorkspaceCompletionActions {
 
     private final CoderApiClient coderApiClient;
     private final CoderUserService coderUserService;
