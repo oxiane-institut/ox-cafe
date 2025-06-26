@@ -1,0 +1,31 @@
+<div class="d-flex gap-1">
+  @if (hasAction("start")) {
+    <button class="btn btn-sm" (click)="trigger('start')" title="Démarrer">
+      <i class="bi bi-play-fill btn-circle btn-little-circle"></i>
+    </button>
+  } @else {
+    <button class="btn btn-sm disabled" [disabled]="true">
+      <i class="bi bi-play-fill btn-circle btn-little-circle"></i>
+    </button>
+  }
+
+  @if (hasAction("stop")) {
+    <button class="btn btn-sm" (click)="trigger('stop')" title="Arrêter">
+      <i class="bi bi-stop-fill btn-circle btn-little-circle"></i>
+    </button>
+  } @else {
+    <button class="btn btn-sm disabled" [disabled]="true">
+      <i class="bi bi-stop-fill btn-circle btn-little-circle"></i>
+    </button>
+  }
+
+  @if (hasAction("delete")) {
+    <button class="btn btn-sm" (click)="trigger('delete')" title="Supprimer">
+      <i class="bi bi-trash-fill btn-circle btn-little-circle"></i>
+    </button>
+  } @else {
+    <button class="btn btn-sm disabled" [disabled]="true">
+      <i class="bi bi-trash-fill btn-circle btn-little-circle"></i>
+    </button>
+  }
+</div>

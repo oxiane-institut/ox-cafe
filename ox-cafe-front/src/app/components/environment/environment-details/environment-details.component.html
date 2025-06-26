@@ -40,9 +40,7 @@
               <strong>Type : </strong>
               {{ env.type }}
             </div>
-            <div
-              class="section-detail d-flex justify-content-between align-items-center"
-            >
+            <div class="d-flex justify-content-between align-items-center">
               <!-- Bloc gauche : état -->
               <div class="flex-grow-1">
                 <div class="state-line">
@@ -55,22 +53,12 @@
               </div>
 
               <!-- Bloc droit : actions -->
-              <div class="flex-shrink-1 text-end" style="max-width: 50%">
-                <div class="d-flex justify-content-end gap-2 flex-wrap">
-                  @for (action of env.actions; track action) {
-                    <button
-                      class="btn-circle btn-little-circle"
-                      [title]="action.action"
-                      (click)="executeAction(action, env.name)"
-                    >
-                      <i
-                        class="bi fs-4"
-                        [ngClass]="getActionIcon(action.action)"
-                      ></i>
-                    </button>
-                  }
-                </div>
-              </div>
+              <oxi-environment-actions
+                [actions]="env.actions"
+                [message]="env.name"
+                (actionTriggered)="executeAction($event)"
+              >
+              </oxi-environment-actions>
             </div>
 
             @if (!isUnfoundEnvironment()) {
@@ -188,23 +176,13 @@
                 </td>
                 <td>
                   @if (trainee.traineeEnvironment) {
-                    <div class="d-flex gap-2">
-                      @for (
-                        action of trainee.traineeEnvironment.actions;
-                        track action
-                      ) {
-                        <button
-                          class="btn-circle btn-little-circle"
-                          [title]="action.action"
-                          (click)="executeAction(action, 'stagiaire')"
-                        >
-                          <i
-                            class="bi fs-4"
-                            [ngClass]="getActionIcon(action.action)"
-                          ></i>
-                        </button>
-                      }
-                    </div>
+                    <!-- Bloc droit : actions -->
+                    <oxi-environment-actions
+                      [actions]="trainee.traineeEnvironment.actions"
+                      [message]="'stagiaire'"
+                      (actionTriggered)="executeAction($event)"
+                    >
+                    </oxi-environment-actions>
                   }
                 </td>
               </tr>

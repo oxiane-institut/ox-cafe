@@ -16,7 +16,9 @@ import { Action } from '../../../models/action-environment.model';
 import { ConfirmActionDialogComponent } from '../../confirm-action-dialog/confirm-action-dialog.component';
 import { DetailsSectionComponent } from '../details-section/details-section.component';
 import { StateDisplayComponent } from '../state-display/state-display.component';
-import { PasswordCopyComponent } from "../password-copy/password-copy.component";
+import { PasswordCopyComponent } from '../password-copy/password-copy.component';
+import { EnvironmentActionsComponent } from '../environment-actions/environment-actions.component';
+import { EnvironmentAction } from '../../../models/types/environment-action.model';
 
 @Component({
   selector: 'oxi-environment-details',
@@ -25,11 +27,11 @@ import { PasswordCopyComponent } from "../password-copy/password-copy.component"
     DatePipe,
     JsonPipe,
     StateDisplayComponent,
-    NgClass,
     ConfirmActionDialogComponent,
     DetailsSectionComponent,
-    PasswordCopyComponent
-],
+    PasswordCopyComponent,
+    EnvironmentActionsComponent,
+  ],
   templateUrl: './environment-details.component.html',
   styleUrl: './environment-details.component.css',
 })
@@ -75,7 +77,9 @@ export class EnvironmentDetailsComponent implements OnDestroy {
     this.destroy$.complete();
   }
 
-  executeAction(action: Action, message: string): void {
+  executeAction(environmentAction: EnvironmentAction): void {
+    let action: Action = environmentAction.action;
+    let message: string = environmentAction.message;
     this.showConfirmDialog = action.shouldBeConfirmed;
     if (this.showConfirmDialog) {
       this.sendAction = action;
