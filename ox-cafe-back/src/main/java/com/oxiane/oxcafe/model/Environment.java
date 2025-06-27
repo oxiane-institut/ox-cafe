@@ -52,14 +52,21 @@ public class Environment {
     private List<Trainee> trainees;
     private URL url;
     private String platformId;
-
-
+    private String logicalName;
     @Transient
     private String release;
     @Transient
     private Status status;
     @Transient
     private List<Action> actions;
+
+    public String getLogicalName() {
+        return logicalName;
+    }
+
+    public void setLogicalName(String logicalName) {
+        this.logicalName = logicalName;
+    }
 
     public List<Action> getActions() {
         return actions;

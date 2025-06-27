@@ -22,6 +22,7 @@ import com.oxiane.oxcafe.model.Environment;
 import com.oxiane.oxcafe.model.Trainee;
 import com.oxiane.oxcafe.utils.DateUtils;
 import com.oxiane.oxcafe.utils.PasswordGenerator;
+import com.oxiane.oxcafe.utils.StringUtils;
 import com.oxiane.oxcafe.utils.TrigramGenerator;
 import jakarta.validation.constraints.NotNull;
 import org.mapstruct.Mapper;
@@ -55,12 +56,16 @@ public interface EnvironmentMapper {
 
     @Named("composeEnvironmentName")
     static String composeEnvironmentName(Environment env) {
+        if (StringUtils.isNullOrBlank(env.getLogicalName())) {
 
-        String type = env.getType() != null ? capitalize(env.getType()) : "";
-        String date = DateUtils.formatDate(env.getStartDate());
-        String trigram = TrigramGenerator.generateTrigram(env.getTrainerName());
+            String type = env.getType() != null ? capitalize(env.getType()) : "";
+            String date = DateUtils.formatDate(env.getStartDate());
+            String trigram = TrigramGenerator.generateTrigram(env.getTrainerName());
 
-        return String.format("%s %s %s", type, date, trigram).trim();
+            return String.format("%s %s %s", type, date, trigram).trim();
+        } else {
+            return env.getLogicalName();
+        }
     }
 
     private static String capitalize(String input) {
@@ -80,6 +85,7 @@ public interface EnvironmentMapper {
     @Mapping(target = "url", ignore = true)
     @Mapping(target = "release", ignore = true)
     @Mapping(target = "platformId", ignore = true)
+    @Mapping(source = "logicalName", target = "logicalName")
     Environment toEntity(EnvironmentPayload dto);
 
     @Mapping(source = "startDate", target = "startdate", qualifiedByName = "localDateToString")

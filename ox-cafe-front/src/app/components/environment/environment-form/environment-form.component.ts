@@ -79,6 +79,7 @@ export class EnvironmentFormComponent implements OnInit {
     );
 
     this.form = this.fb.nonNullable.group({
+      logicalName: ['', [Validators.required, notOnlyWhitespaceValidator()]],
       trainerName: ['', [Validators.required, notOnlyWhitespaceValidator()]],
       trainerEmail: ['', [Validators.required, stricterEmailValidator()]],
       startdate: [

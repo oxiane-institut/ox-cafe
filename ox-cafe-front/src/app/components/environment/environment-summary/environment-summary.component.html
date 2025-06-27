@@ -27,7 +27,12 @@
     </p>
 
     <p class="mb-0">
-      <i class="bi bi-people me-1"></i><span>{{ env.trainees.length }}</span>
+      <i class="bi bi-people me-1"></i
+      ><span
+        >{{ env.trainees.length }} stagiaire{{
+          env.trainees.length > 1 ? "s" : ""
+        }}</span
+      >
     </p>
     <p class="state-line">
       <oxi-state-display [status]="env.status"></oxi-state-display>

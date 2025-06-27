@@ -55,6 +55,18 @@ public class EnvironmentCommonDTO {
             + Constants.MAX_SIZE_ENVIRONMENT_NAME + " characters long")
     private String name;
 
+    @NotNull(message = "Logical name is required")
+    @Size(min = 1, message = "Logical Name cannot be empty")
+    private String logicalName;
+
+    public String getLogicalName() {
+        return logicalName;
+    }
+
+    public void setLogicalName(String logicalName) {
+        this.logicalName = logicalName;
+    }
+
     public String getTrainerName() {
         return trainerName;
     }

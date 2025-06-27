@@ -1,5 +1,5 @@
 <div class="container mt-5">
-  <h2 class="text-center oxiane-blue">CRÉATION D'UN ENVIRONNEMENT</h2>
+  <h1 class="text-center oxiane-blue">CRÉATION D'UN ENVIRONNEMENT</h1>
   @if (state$ | async; as state) {
     @switch (state.status) {
       @case (LoadStatus.Error) {
@@ -12,7 +12,25 @@
       }
     }
   }
-  <form [formGroup]="form" (ngSubmit)="submit()" class="mt-4">
+  <form [formGroup]="form" (ngSubmit)="submit()">
+    <div class="row g-2 mb-3">
+      <div class="col-2">
+        <label for="logicalName" class="form-label">Nom</label>
+      </div>
+      <div class="col-10">
+        <input
+          id="logicalName"
+          class="form-control"
+          type="text"
+          formControlName="logicalName"
+          [ngClass]="{
+            'is-invalid':
+              form.get('logicalName')?.invalid &&
+              form.get('logicalName')?.touched,
+          }"
+        />
+      </div>
+    </div>
     <div class="row g-2 mb-3">
       <div class="col-2">
         <label for="trainerName" class="form-label"
@@ -33,6 +51,7 @@
         />
       </div>
     </div>
+
     <div class="row g-2 mb-3">
       <div class="col-2">
         <label for="trainerEmail" class="form-label">Email du formateur</label>
@@ -173,7 +192,7 @@
     </div>
     <div class="row g-2 mb-3">
       <div class="col-2">
-        <label for="name" class="form-label">Nom</label>
+        <label for="name" class="form-label">Nom Technique</label>
       </div>
       <div class="col-10">
         <input
