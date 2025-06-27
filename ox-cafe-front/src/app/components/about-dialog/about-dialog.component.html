@@ -7,10 +7,6 @@
         <img src="logo.svg" alt="Logo" height="50" />
         <h4 class="mb-0 oxiane-blue">OX-Cafe</h4>
       </div>
-
-      <div>
-        {{ oxCafePlatformReleases }}
-      </div>
     </div>
     <div class="lightbox-body">
       <div>
@@ -29,6 +25,16 @@
             </li>
           }
         </ul>
+      </div>
+      <div>
+        <h5 class="oxiane-blue">Versions</h5>
+        <div>
+          <ul>
+            @for (part of oxCafePlatformReleases.split(" - "); track part) {
+              <li>{{ part }}</li>
+            }
+          </ul>
+        </div>
       </div>
       <div>
         <small

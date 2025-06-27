@@ -3,22 +3,33 @@
     class="card"
     [ngClass]="{ 'not-found-bg': equalsIgnoreCase(env.status, 'unfound') }"
   >
-    <h3 class="title oxiane-blue">{{ env.name }}</h3>
+    <h3 class="title oxiane-blue">
+      <span>{{ env.name }}</span>
+    </h3>
     <hr />
-    <p class="mb-0 d-inline"><strong>Formateur : </strong></p>
-    <p class="mb-0 d-inline text-end">{{ env.trainerName }}</p>
+    <p class="mb-0 d-inline">
+      <span class="me-1">🎓</span><span>{{ env.trainerName }}</span>
+    </p>
+    <p class="mb-0 d-inline">
+      <i class="bi bi-terminal me-1"></i><span>{{ env.type }}</span>
+    </p>
+
     <p class="mb-0">
-      <strong>Durée :</strong>
-      {{ durationLabel(env.duration, env.durationUnit) }}
+      <i class="bi bi-calendar-event me-1"></i>
+      <span
+        >{{ env.startDateTime | date: "fullDate" : undefined : "fr-FR" }} à
+        {{ env.startDateTime | date: "shortTime" }}</span
+      >
     </p>
     <p class="mb-0">
-      <strong>Date de début :</strong>
-      {{ env.startDateTime | date: "fullDate" : undefined : "fr-FR" }}
-      à {{ env.startDateTime | date: "shortTime" }}
+      <i class="bi bi-hourglass-split me-1"></i
+      ><span>{{ durationLabel(env.duration, env.durationUnit) }}</span>
     </p>
-    <p class="mb-0"><strong>Stagiaires :</strong> {{ env.trainees.length }}</p>
+
+    <p class="mb-0">
+      <i class="bi bi-people me-1"></i><span>{{ env.trainees.length }}</span>
+    </p>
     <p class="state-line">
-      <strong>État : </strong>
       <oxi-state-display [status]="env.status"></oxi-state-display>
     </p>
     <button class="btn oxiane-blue-btn" (click)="onEnvironmentDetails(env.id)">

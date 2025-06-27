@@ -123,8 +123,8 @@
   background-color: rgb(223, 228, 241);
 }
 
-.text-danger {
-  color: #dc3545;
+.logout {
+  font-weight: bold;
 }
 
 .logo-small {

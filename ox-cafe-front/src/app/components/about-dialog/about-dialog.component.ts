@@ -12,15 +12,24 @@ export class DialogComponent implements OnInit {
   @Output() close = new EventEmitter<void>();
 
   oxCafePlatformReleases: string = 'Chargement des versions';
+  oxCafePlatformRelease: string = 'Chargement des version';
 
   constructor(private appService: AppService) {}
 
   ngOnInit(): void {
-    this.appService.getVersion().subscribe({
+    this.appService.getVersions().subscribe({
       next: (v) => (this.oxCafePlatformReleases = v),
       error: (err) => {
         console.error(err);
         this.oxCafePlatformReleases = 'Versions non détectées';
+      },
+    });
+
+    this.appService.getVersion().subscribe({
+      next: (v) => (this.oxCafePlatformRelease = v),
+      error: (err) => {
+        console.error(err);
+        this.oxCafePlatformRelease = 'Versions non détectées';
       },
     });
   }

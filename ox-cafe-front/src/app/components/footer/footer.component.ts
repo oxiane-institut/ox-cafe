@@ -1,6 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
-import { AppService } from '../../services/app.service';
-import { Subject, takeUntil } from 'rxjs';
+import { Component } from '@angular/core';
 
 @Component({
   selector: 'oxi-footer',
@@ -8,18 +6,4 @@ import { Subject, takeUntil } from 'rxjs';
   templateUrl: './footer.component.html',
   styleUrl: './footer.component.css',
 })
-export class FooterComponent implements OnInit {
-  oxCafePlatformReleases: string = 'Chargement des versions';
-
-  constructor(private appService: AppService) {}
-
-  ngOnInit(): void {
-    this.appService.getVersions().subscribe({
-      next: (v) => (this.oxCafePlatformReleases = v),
-      error: (err) => {
-        console.error(err);
-        this.oxCafePlatformReleases = 'Versions non détectées';
-      },
-    });
-  }
-}
+export class FooterComponent {}
