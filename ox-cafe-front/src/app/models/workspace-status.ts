@@ -25,7 +25,7 @@ const WORKSPACE_STATUS_TRANSLATIONS: Record<WorkspaceStatus, string> = {
   [WorkspaceStatus.Canceled]: 'Annulé',
   [WorkspaceStatus.Deleting]: 'Suppression en cours',
   [WorkspaceStatus.Deleted]: 'Supprimé',
-  [WorkspaceStatus.Unfound]: 'Absent',
+  [WorkspaceStatus.Unfound]: 'Supprimé',
   [WorkspaceStatus.Error]: 'Erreur',
   [WorkspaceStatus.Completing]: 'En cours de finalisation',
 };

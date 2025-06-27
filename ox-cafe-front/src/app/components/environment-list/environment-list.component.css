@@ -2,17 +2,6 @@
   color: #2155aa;
 }
 
-.env-container {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-}
-
-.env-item {
-  flex: 1 1 auto; /* min 250px, mais s’étire */
-  max-width: 100%; /* empêche de dépasser la ligne */
-}
-
 .checkbox-wrapper {
   display: flex;
   justify-content: center;
@@ -25,4 +14,15 @@
   gap: 0.5rem; /* espace entre la case et le texte */
   font-size: 1rem;
   cursor: pointer;
+}
+
+.env-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, max-content));
+  gap: 1rem;
+  justify-content: start;
+}
+
+.env-card {
+  display: flex;
 }

@@ -1,8 +1,8 @@
 @if (environment(); as env) {
   <div class="d-flex justify-content-center align-items-center gap-2">
-    <h1 class="m-0 oxiane-blue" (click)="showHideDto()">
+    <h2 class="m-0 oxiane-blue" (click)="showHideDto()">
       ENVIRONNEMENT "{{ env.name }}"
-    </h1>
+    </h2>
     <img
       src="recharger.png"
       alt="Recharger"
@@ -14,7 +14,7 @@
     <pre>{{ env | json }}</pre>
   }
 
-  <div class="card mt-5 environment-details">
+  <div class="card mt-4 environment-details">
     <div class="card-body">
       <div class="row">
         <div class="col-md-6">
@@ -129,7 +129,7 @@
     </div>
   </div>
 
-  <h2 class="text-center oxiane-blue mt-5">ENVIRONNEMENTS STAGIAIRES</h2>
+  <h3 class="text-center oxiane-blue mt-5">ENVIRONNEMENTS STAGIAIRES</h3>
 
   <div class="card mt-4">
     <div class="card-body">

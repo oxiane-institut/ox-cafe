@@ -1,0 +1,27 @@
+.oxi-toast {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background-color: #bec8e2; /* nouvelle couleur */
+  color: #000; /* texte noir */
+  padding: 10px 20px;
+  border-radius: 4px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  max-width: 300px;
+  word-wrap: break-word;
+  z-index: 10000;
+}
+
+.oxi-toast-close {
+  background: transparent;
+  border: none;
+  color: #000; /* bouton noir aussi */
+  font-weight: bold;
+  float: right;
+  cursor: pointer;
+  font-size: 16px;
+  line-height: 1;
+  padding: 0 5px;
+}

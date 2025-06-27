@@ -1,0 +1,13 @@
+@if (text) {
+  <div class="oxi-toast" role="alert" aria-live="assertive" aria-atomic="true">
+    {{ text }}
+    <button
+      type="button"
+      class="oxi-toast-close"
+      aria-label="Fermer"
+      (click)="text = ''"
+    >
+      ×
+    </button>
+  </div>
+}

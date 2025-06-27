@@ -3,7 +3,7 @@
     class="d-flex justify-content-center align-items-center gap-2"
     (click)="showHideDto()"
   >
-    <h1 class="m-0 oxiane-blue">LISTE DES ENVIRONNEMENTS</h1>
+    <h2 class="m-0 oxiane-blue">LISTE DES ENVIRONNEMENTS</h2>
     <img
       src="recharger.png"
       alt="Recharger"
@@ -19,7 +19,7 @@
         [(ngModel)]="userPreferences.showAbsent"
         (change)="reloadData()"
       />
-      <span>Afficher les environnements absents dans la plateforme</span>
+      <span>Afficher les environnements supprimés dans la plateforme</span>
     </label>
   </div>
 
@@ -38,9 +38,9 @@
         @if (showDto()) {
           <pre>{{ state.data | json }}</pre>
         }
-        <div class="env-container">
+        <div class="env-grid mt-4">
           @for (env of state.data; track env.id) {
-            <div class="env-item">
+            <div class="env-card">
               <oxi-environment-summary
                 [environment]="env"
               ></oxi-environment-summary>
