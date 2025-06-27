@@ -25,6 +25,7 @@ import com.oxiane.oxcafe.exception.ApiException;
 import com.oxiane.oxcafe.mapper.ActionTypesMapper;
 import com.oxiane.oxcafe.model.Environment;
 import com.oxiane.oxcafe.model.TraineeEnvironment;
+import com.oxiane.oxcafe.model.UserSettings;
 import com.oxiane.oxcafe.service.platforms.impl.PlatformImpl;
 import com.oxiane.oxcafe.utils.SecurityUtils;
 import com.oxiane.oxcafe.utils.TrigramGenerator;
@@ -218,14 +219,6 @@ public class CoderPlatformImpl implements PlatformImpl {
     }
 
     @Override
-    public String getCurrentUserTrigram() {
-        Optional<UserDTO> userDTO = coderApiClient.getCurrentUserByToken(SecurityUtils.getCurrentUserToken());
-
-        return userDTO.map(uDTO -> TrigramGenerator.generateTrigram(uDTO.getName()))
-                .orElseGet(() -> "OX-Cafe");
-    }
-
-    @Override
     public Environment stopTraineeVMById(Environment environment, String traineeEnvironmentId) {
         return performTraineeVMAction(environment, traineeEnvironmentId, Environment.ActionTypes.STOP);
     }
@@ -238,6 +231,16 @@ public class CoderPlatformImpl implements PlatformImpl {
     @Override
     public Environment deleteTraineeVMById(Environment environment, String traineeEnvironmentId) {
         return performTraineeVMAction(environment, traineeEnvironmentId, Environment.ActionTypes.DELETE);
+    }
+
+    @Override
+    public UserSettings getCurrentUserSettings() {
+        Optional<UserDTO> userDTO = coderApiClient.getCurrentUserByToken(SecurityUtils.getCurrentUserToken());
+
+        return userDTO.map(uDTO -> new UserSettings(
+                TrigramGenerator.generateTrigram(uDTO.getName()),
+                uDTO.getEmail()
+        )).orElseGet(() -> new UserSettings("OXC", "no@email.fr"));
     }
 
     private Environment performTraineeVMAction(Environment environment, String traineeEnvironmentId, Environment.ActionTypes actionType) {

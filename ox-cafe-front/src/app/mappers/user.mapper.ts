@@ -5,5 +5,6 @@ import { UserSettings } from '../models/user-settings.model';
 export function mapDtoToUser(dto: UserSettingsDTO): UserSettings {
   return {
     trigram: dto.trigram,
+    email: dto.email,
   };
 }

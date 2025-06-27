@@ -5,11 +5,11 @@ import { DialogComponent } from '../about-dialog/about-dialog.component';
 import { UserService } from '../../services/user-settings.service';
 import { LoadStatus } from '../../models/enums/load-status.enum';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { TrigramDisplayComponent } from "./trigram-display/trigram-display.component";
+import { UserSettings } from '../../models/user-settings.model';
 
 @Component({
   selector: 'oxi-header',
-  imports: [DialogComponent, TrigramDisplayComponent],
+  imports: [DialogComponent],
   templateUrl: './header.component.html',
   styleUrl: './header.component.css',
 })
@@ -26,47 +26,64 @@ export class HeaderComponent implements OnInit {
     },
   });
 
-  trigram = computed(() => {
+  userSettings = computed<UserSettings>(() => {
     const current = this.state();
     return current.status === LoadStatus.Success && current.data
-      ? current.data.trigram
-      : 'OX-Cafe';
+      ? current.data
+      : { trigram: 'OXC', email: 'no@email.fr' };
   });
+
+  menuOpen = false;
+  aboutOpen = false;
 
   ngOnInit(): void {
     this.userService.loadPreferences();
   }
 
-  onNewEnvironment(): void {
+  createEnvironment(): void {
     this.router.navigate(['/environments/new']);
+    this.closeMenu();
   }
 
-  onEnvironmentsList(): void {
+  listEnvironments(): void {
     this.router.navigate(['/environments']);
+    this.closeMenu();
   }
 
-  onLogout(): void {
-    this.authService.logout();
-  }
-
-  dialogOpen = false;
-
-  openDialog() {
-    this.dialogOpen = true;
+  openAbout() {
+    this.aboutOpen = true;
     document.body.style.overflow = 'hidden';
+    this.closeMenu();
   }
 
-  closeDialog() {
-    this.dialogOpen = false;
+  closeAbout() {
+    this.aboutOpen = false;
     document.body.style.overflow = 'auto';
   }
 
   contributors = [
     { name: 'Alex Mustière', role: 'Domaine front' },
-    { name: 'Aurélie De Paz', role: 'UX / UI' },
+    { name: 'Aurélie de Paz', role: 'UX / UI' },
     { name: 'Christophe Marchand', role: 'Emetteur du besoin' },
     { name: 'Frédéric Lanic', role: 'Chef de projet / Tech Lead / Full Stack' },
     { name: 'Gilbert Minh', role: 'CICD / Coder' },
     { name: 'Jean-François Lefevre', role: 'Domaine back' },
   ];
+
+  openMenu() {
+    this.menuOpen = true;
+  }
+
+  closeMenu() {
+    this.menuOpen = false;
+  }
+
+  showAbout() {
+    this.closeMenu();
+  }
+
+  logout() {
+    this.authService.logout();
+    this.closeMenu();
+  }
 }

@@ -15,7 +15,7 @@
  */
 package com.oxiane.oxcafe.controller;
 
-import com.oxiane.oxcafe.dto.coder.UserSettingsDTO;
+import com.oxiane.oxcafe.dto.UserSettingsDTO;
 import com.oxiane.oxcafe.service.UserService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
@@ -47,7 +47,6 @@ public class UserController {
             @ApiResponse(responseCode = "200", description = "Public user preferences")
     })
     public ResponseEntity<UserSettingsDTO> getUserPreferences() {
-        UserSettingsDTO userSettingsDto = new UserSettingsDTO(userService.getCurrentUserTrigram());
-        return ResponseEntity.ok(userSettingsDto);
+        return ResponseEntity.ok(userService.getSettings());
     }
 }

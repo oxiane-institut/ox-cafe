@@ -17,6 +17,7 @@ package com.oxiane.oxcafe.service.platforms.impl.fake;
 
 import com.oxiane.oxcafe.model.Environment;
 import com.oxiane.oxcafe.model.TraineeEnvironment;
+import com.oxiane.oxcafe.model.UserSettings;
 import com.oxiane.oxcafe.service.platforms.impl.PlatformImpl;
 import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Component;
@@ -92,11 +93,6 @@ public class FakePlatformImpl implements PlatformImpl {
     }
 
     @Override
-    public String getCurrentUserTrigram() {
-        return "FLA";
-    }
-
-    @Override
     public Environment stopTraineeVMById(Environment environment, String traineeEnvironmentId) {
         return environment;
     }
@@ -109,5 +105,10 @@ public class FakePlatformImpl implements PlatformImpl {
     @Override
     public Environment deleteTraineeVMById(Environment environment, String idTraineeVM) {
         return environment;
+    }
+
+    @Override
+    public UserSettings getCurrentUserSettings() {
+        return new UserSettings("name", "email");
     }
 }

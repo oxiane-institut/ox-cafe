@@ -26,21 +26,6 @@
   overflow-wrap: anywhere;
 }
 
-.details-button {
-  margin-top: auto;
-  align-self: center;
-  background-color: #1d3557;
-  color: white;
-  border: none;
-  padding: 6px 12px;
-  border-radius: 8px;
-  cursor: pointer;
-}
-
-.details-button:hover {
-  background-color: #16324f;
-}
-
 .oxiane-blue {
   color: #2155aa;
 }

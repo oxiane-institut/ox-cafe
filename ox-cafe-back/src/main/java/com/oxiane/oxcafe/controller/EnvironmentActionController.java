@@ -15,6 +15,7 @@
  */
 package com.oxiane.oxcafe.controller;
 
+import com.oxiane.oxcafe.dto.StatusDTO;
 import com.oxiane.oxcafe.service.EnvironmentService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
@@ -22,10 +23,7 @@ import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/environments")
@@ -39,19 +37,6 @@ public class EnvironmentActionController {
         this.environmentService = environmentService;
     }
 
-    @PostMapping("/{idEnvironment}/vm/{idTraineeVM}/stop")
-    @Operation(summary = "Stop one trainee vm by ids",
-            description = "Stop trainee vms.")
-    @ApiResponses(value = {
-            @ApiResponse(responseCode = "200", description = "Stop order has been send and accepted."),
-            @ApiResponse(responseCode = "204", description = "No environment found."),
-    })
-    public ResponseEntity<?> stopTraineeEnvironmentByIds(@PathVariable Long idEnvironment, @PathVariable String idTraineeVM) {
-
-        return environmentService.stopTraineeVMById(idEnvironment, idTraineeVM)
-                .map(ResponseEntity::ok)
-                .orElseGet(() -> ResponseEntity.noContent().build());
-    }
 
     @PostMapping("/{id}/stop")
     @Operation(summary = "Stop one environment by id",
@@ -63,20 +48,6 @@ public class EnvironmentActionController {
     public ResponseEntity<?> stopEnvironmentById(@PathVariable Long id) {
 
         return environmentService.stopEnvironmentById(id)
-                .map(ResponseEntity::ok)
-                .orElseGet(() -> ResponseEntity.noContent().build());
-    }
-
-    @PostMapping("/{idEnvironment}/vm/{idTraineeVM}/start")
-    @Operation(summary = "Start one trainee vm by ids",
-            description = "Start trainee vm.")
-    @ApiResponses(value = {
-            @ApiResponse(responseCode = "200", description = "Start order has been send and accepted."),
-            @ApiResponse(responseCode = "204", description = "No environment found."),
-    })
-    public ResponseEntity<?> startTraineeEnvironmentByIds(@PathVariable Long idEnvironment, @PathVariable String idTraineeVM) {
-
-        return environmentService.startTraineeVMById(idEnvironment, idTraineeVM)
                 .map(ResponseEntity::ok)
                 .orElseGet(() -> ResponseEntity.noContent().build());
     }
@@ -95,6 +66,48 @@ public class EnvironmentActionController {
                 .orElseGet(() -> ResponseEntity.noContent().build());
     }
 
+    @PostMapping("/{id}/delete")
+    @Operation(summary = "Delete one environment by id",
+            description = "Delete the environment and trainee vms.")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Delete order has been send and accepted."),
+            @ApiResponse(responseCode = "204", description = "No environment found."),
+    })
+    public ResponseEntity<?> deleteEnvironmentById(@PathVariable Long id) {
+
+        return environmentService.deleteEnvironmentById(id)
+                .map(ResponseEntity::ok)
+                .orElseGet(() -> ResponseEntity.noContent().build());
+    }
+
+    @PostMapping("/{idEnvironment}/vm/{idTraineeVM}/start")
+    @Operation(summary = "Start one trainee vm by ids",
+            description = "Start trainee vm.")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Start order has been send and accepted."),
+            @ApiResponse(responseCode = "204", description = "No environment found."),
+    })
+    public ResponseEntity<?> startTraineeEnvironmentByIds(@PathVariable Long idEnvironment, @PathVariable String idTraineeVM) {
+
+        return environmentService.startTraineeVMById(idEnvironment, idTraineeVM)
+                .map(ResponseEntity::ok)
+                .orElseGet(() -> ResponseEntity.noContent().build());
+    }
+
+    @PostMapping("/{idEnvironment}/vm/{idTraineeVM}/stop")
+    @Operation(summary = "Stop one trainee vm by ids",
+            description = "Stop trainee vms.")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Stop order has been send and accepted."),
+            @ApiResponse(responseCode = "204", description = "No environment found."),
+    })
+    public ResponseEntity<?> stopTraineeEnvironmentByIds(@PathVariable Long idEnvironment, @PathVariable String idTraineeVM) {
+
+        return environmentService.stopTraineeVMById(idEnvironment, idTraineeVM)
+                .map(ResponseEntity::ok)
+                .orElseGet(() -> ResponseEntity.noContent().build());
+    }
+
     @PostMapping("/{idEnvironment}/vm/{idTraineeVM}/delete")
     @Operation(summary = "Delete one trainee vm by ids",
             description = "Delete trainee vm.")
@@ -109,17 +122,25 @@ public class EnvironmentActionController {
                 .orElseGet(() -> ResponseEntity.noContent().build());
     }
 
-    @PostMapping("/{id}/delete")
-    @Operation(summary = "Delete one environment by id",
-            description = "Delete the environment and trainee vms.")
+    @PutMapping("/{id}/state")
+    @Operation(summary = "Stop one environment by id",
+            description = "Stop the environment and trainee vms.")
     @ApiResponses(value = {
-            @ApiResponse(responseCode = "200", description = "Delete order has been send and accepted."),
+            @ApiResponse(responseCode = "200", description = "Stop order has been send and accepted."),
             @ApiResponse(responseCode = "204", description = "No environment found."),
     })
-    public ResponseEntity<?> deleteEnvironmentById(@PathVariable Long id) {
+    public ResponseEntity<?> requestEnvironmentState(@PathVariable Long id, @RequestBody StatusDTO expectedStateDTO) {
+        return switch (expectedStateDTO.getStatus()) {
+            case RUNNING -> environmentService.startEnvironmentById(id)
+                    .map(ResponseEntity::ok)
+                    .orElseGet(() -> ResponseEntity.noContent().build());
+            case STOPPING -> environmentService.stopEnvironmentById(id)
+                    .map(ResponseEntity::ok)
+                    .orElseGet(() -> ResponseEntity.noContent().build());
+            default -> ResponseEntity.badRequest()
+                    .body("Unsupported state: " + expectedStateDTO.getStatus());
+        };
 
-        return environmentService.deleteEnvironmentById(id)
-                .map(ResponseEntity::ok)
-                .orElseGet(() -> ResponseEntity.noContent().build());
     }
+
 }

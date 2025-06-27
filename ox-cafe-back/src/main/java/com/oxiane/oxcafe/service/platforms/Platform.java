@@ -19,6 +19,7 @@ import com.oxiane.oxcafe.mapper.ActionTypesMapper;
 import com.oxiane.oxcafe.model.Action;
 import com.oxiane.oxcafe.model.Environment;
 import com.oxiane.oxcafe.model.TraineeEnvironment;
+import com.oxiane.oxcafe.model.UserSettings;
 import com.oxiane.oxcafe.service.platforms.impl.PlatformImpl;
 import org.springframework.stereotype.Component;
 
@@ -77,10 +78,6 @@ public class Platform {
         return platformImpl.deleteEnvironmentById(environment);
     }
 
-    public String getCurrentUserTrigram() {
-        return platformImpl.getCurrentUserTrigram();
-    }
-
     public Environment stopTraineeVMById(Environment environment, String idTraineeVM) {
         return platformImpl.stopTraineeVMById(environment, idTraineeVM);
     }
@@ -91,5 +88,9 @@ public class Platform {
 
     public Environment deleteTraineeVMById(Environment environment, String idTraineeVM) {
         return platformImpl.deleteTraineeVMById(environment, idTraineeVM);
+    }
+
+    public UserSettings getCurrentUserSettings() {
+        return platformImpl.getCurrentUserSettings();
     }
 }

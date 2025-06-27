@@ -76,9 +76,14 @@
 }
 
 /* couleur des lignes alternées */
-.table-striped > tbody > tr:nth-of-type(odd) {
+.table-striped > tbody > tr:nth-of-type(even) {
   --bs-table-accent-bg: rgb(190, 200, 226);
   background-color: var(--bs-table-accent-bg);
+}
+
+/* Lignes paires en blanc (optionnel, car par défaut c'est blanc) */
+.table-striped > tbody > tr:nth-of-type(odd) {
+  background-color: rgb(223, 228, 241);
 }
 
 .table-fixed-row tbody tr {

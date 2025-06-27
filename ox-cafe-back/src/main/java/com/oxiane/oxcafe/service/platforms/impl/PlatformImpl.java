@@ -17,6 +17,7 @@ package com.oxiane.oxcafe.service.platforms.impl;
 
 import com.oxiane.oxcafe.model.Environment;
 import com.oxiane.oxcafe.model.TraineeEnvironment;
+import com.oxiane.oxcafe.model.UserSettings;
 
 import java.util.EnumSet;
 import java.util.List;
@@ -45,11 +46,11 @@ public interface PlatformImpl {
 
     Environment deleteEnvironmentById(Environment environment);
 
-    String getCurrentUserTrigram();
-
     Environment stopTraineeVMById(Environment environment, String traineeEnvironmentId);
 
     Environment startTraineeVMById(Environment environment, String idTraineeVM);
 
     Environment deleteTraineeVMById(Environment environment, String idTraineeVM);
+
+    UserSettings getCurrentUserSettings();
 }

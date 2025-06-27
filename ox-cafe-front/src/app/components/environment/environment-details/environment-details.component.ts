@@ -47,7 +47,6 @@ export class EnvironmentDetailsComponent implements OnDestroy {
 
   private destroy$: Subject<void> = new Subject<void>();
   private showDTO: boolean = false;
-  private showPlatformParams: boolean = false;
 
   private readonly iconMap: Record<string, string> = {
     start: 'bi-play-fill',
@@ -101,14 +100,6 @@ export class EnvironmentDetailsComponent implements OnDestroy {
 
   isShowingDto(): boolean {
     return this.showDTO;
-  }
-
-  showHidePlatformParams(): void {
-    this.showPlatformParams = !this.showPlatformParams;
-  }
-
-  isShowingPlatformParams(): boolean {
-    return this.showPlatformParams;
   }
 
   goToTraineeVM(url: string): void {

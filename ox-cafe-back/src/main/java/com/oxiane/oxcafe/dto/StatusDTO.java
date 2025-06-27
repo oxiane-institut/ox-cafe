@@ -19,7 +19,7 @@ package com.oxiane.oxcafe.dto;
 import com.oxiane.oxcafe.model.Environment;
 import com.oxiane.oxcafe.model.validation.EnumSubset;
 
-public class StateDTO {
+public class StatusDTO {
 
     @EnumSubset(enumClass = Environment.Status.class, anyOf = {"RUNNING", "STOPPING"})
     private Environment.Status status;

@@ -52,6 +52,8 @@ public class Environment {
     private List<Trainee> trainees;
     private URL url;
     private String platformId;
+
+
     @Transient
     private String release;
     @Transient
@@ -256,16 +258,18 @@ public class Environment {
     }
 
     public enum ActionTypes {
-        STOP("stop", false),
-        START("start", false),
-        DELETE("delete", true);
+        STOP("stop", false, Status.STOPPING),
+        START("start", false, Status.STOPPED),
+        DELETE("delete", true, Status.DELETED);
 
         private final String action;
         private final boolean shouldBeConfirmed;
+        private final Status status;
 
-        ActionTypes(String action, boolean shouldBeConfirmed) {
+        ActionTypes(String action, boolean shouldBeConfirmed, Status status) {
             this.action = action;
             this.shouldBeConfirmed = shouldBeConfirmed;
+            this.status = status;
         }
 
         public String getAction() {
@@ -274,6 +278,10 @@ public class Environment {
 
         public boolean shouldBeConfirmed() {
             return shouldBeConfirmed;
+        }
+
+        public Status getStatus() {
+            return status;
         }
 
         @Override

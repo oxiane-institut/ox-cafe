@@ -15,6 +15,8 @@
  */
 package com.oxiane.oxcafe.service;
 
+import com.oxiane.oxcafe.dto.UserSettingsDTO;
+import com.oxiane.oxcafe.mapper.UserSettingsMapper;
 import com.oxiane.oxcafe.service.platforms.Platform;
 import org.springframework.stereotype.Service;
 
@@ -22,12 +24,14 @@ import org.springframework.stereotype.Service;
 public class UserService {
 
     private final Platform platform;
+    private final UserSettingsMapper userSettingsMapper;
 
-    public UserService(Platform platform) {
+    public UserService(Platform platform, UserSettingsMapper userSettingsMapper) {
         this.platform = platform;
+        this.userSettingsMapper = userSettingsMapper;
     }
 
-    public String getCurrentUserTrigram() {
-        return platform.getCurrentUserTrigram();
+    public UserSettingsDTO getSettings() {
+        return userSettingsMapper.toDTO(platform.getCurrentUserSettings());
     }
 }
