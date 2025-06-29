@@ -70,63 +70,6 @@
   flex: 1; /* pousse le bloc à droite si dans un conteneur en flex */
 }
 
-.menu-wrapper {
-  position: relative;
-  display: inline-block;
-  z-index: 1;
-}
-
-.menu-icon {
-  width: 32px;
-  height: 32px;
-  cursor: pointer;
-}
-
-/* Overlay pleine page */
-.overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  background: transparent; /* ou rgba(0, 0, 0, 0.3) pour un effet assombri */
-  z-index: 998;
-}
-
-/* Menu contextuel */
-.menu-panel {
-  position: absolute;
-  top: 100%;
-  right: 0;
-  background: white;
-  border-radius: 0.5rem;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
-  padding: 0.5rem 0;
-  z-index: 999;
-  display: flex;
-  flex-direction: column;
-  min-width: 220px;
-}
-
-.menu-item {
-  background: none;
-  border: none;
-  padding: 0.75rem 1rem;
-  text-align: left;
-  font-size: 1rem;
-  cursor: pointer;
-  color: #212529;
-  transition: background 0.2s;
-}
-
-.menu-item:hover {
-  background-color: rgb(223, 228, 241);
-}
-
-.logout {
-  font-weight: bold;
-}
-
 .logo-small {
   max-width: 80px; /* ou 80px, 100px... selon ton besoin */
   height: auto;

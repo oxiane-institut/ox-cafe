@@ -1,0 +1,21 @@
+<div class="menu-wrapper">
+  <img src="menu.svg" alt="Menu" class="menu-icon" (click)="openMenu()" />
+
+  @if (menuOpen) {
+    <div class="overlay" (click)="closeMenu()"></div>
+
+    <div class="menu-panel">
+      <button class="menu-item" (click)="onClick('create')">
+        Créer un environnement
+      </button>
+      <button class="menu-item" (click)="onClick('list')">
+        Lister les environnements
+      </button>
+      <button class="menu-item" (click)="onClick('about')">À propos</button>
+      <hr />
+      <button class="menu-item logout" (click)="onClick('logout')">
+        Déconnexion
+      </button>
+    </div>
+  }
+</div>

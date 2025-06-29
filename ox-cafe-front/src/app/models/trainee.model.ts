@@ -6,5 +6,4 @@ export interface Trainee {
   password: string;
   traineeEnvironment: TraineeEnvironment;
   name: string;
-  username: string;
 }

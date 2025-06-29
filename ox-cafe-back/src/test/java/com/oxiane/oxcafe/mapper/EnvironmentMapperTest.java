@@ -19,7 +19,7 @@ import com.oxiane.oxcafe.dto.EnvironmentDTO;
 import com.oxiane.oxcafe.dto.EnvironmentPayload;
 import com.oxiane.oxcafe.model.Environment;
 import com.oxiane.oxcafe.utils.PasswordGenerator;
-import com.oxiane.oxcafe.utils.SecurityUtils;
+import com.oxiane.oxcafe.utils.UserContextService;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.MockedStatic;
@@ -57,6 +57,7 @@ class EnvironmentMapperTest {
         env.setType("training");
         env.setStatus(Environment.Status.COMPLETING);
         env.setTrainees(Collections.emptyList());
+        env.setRequesterName("Requester Name");
 
         // Ajout des champs date/heure
         env.setStartDate(LocalDate.of(2025, 6, 4));
@@ -65,7 +66,7 @@ class EnvironmentMapperTest {
         EnvironmentDTO dto = environmentMapper.toDto(env);
 
         assertNotNull(dto);
-        assertEquals("TestEnv", dto.getName());
+        assertEquals("Training 04-06-25 JDO", dto.getName());
         assertEquals("secret", dto.getRequesterPassword());
         assertEquals("John Doe", dto.getTrainerName());
         assertEquals("trainer@example.com", dto.getTrainerEmail());
@@ -74,6 +75,7 @@ class EnvironmentMapperTest {
         assertEquals("MINUTES", dto.getDurationUnit());
         assertEquals("training", dto.getType());
         assertEquals(Environment.Status.COMPLETING, dto.getStatus());
+        assertEquals("Requester Name", dto.getRequesterName());
 
         // Vérification du mapping date/time
         assertEquals("2025-06-04", dto.getStartdate());
@@ -96,12 +98,12 @@ class EnvironmentMapperTest {
 
         // Mock des méthodes statiques
         try (MockedStatic<PasswordGenerator> passwordMock = Mockito.mockStatic(PasswordGenerator.class);
-             MockedStatic<SecurityUtils> securityMock = Mockito.mockStatic(SecurityUtils.class)) {
+             MockedStatic<UserContextService> securityMock = Mockito.mockStatic(UserContextService.class)) {
 
             passwordMock.when(() -> PasswordGenerator.generatePasswordFromEmail("user@example.com"))
                     .thenReturn("pass123");
-            securityMock.when(SecurityUtils::getCurrentUserEmail).thenReturn("user@example.com");
-            securityMock.when(SecurityUtils::getCurrentUsername).thenReturn("currentUser");
+            securityMock.when(UserContextService::getCurrentUserEmail).thenReturn("user@example.com");
+            securityMock.when(UserContextService::getCurrentName).thenReturn("user name");
 
             Environment env = environmentMapper.toEntity(payload);
 
@@ -118,7 +120,8 @@ class EnvironmentMapperTest {
 
             // Infos user
             assertEquals("user@example.com", env.getRequesterEmail());
-            // assertEquals("currentUser", env.getRequesterUsername());
+
+            assertEquals("user name", env.getRequesterName());
 
             // Champs ignorés (id et status)
             assertNull(env.getId());

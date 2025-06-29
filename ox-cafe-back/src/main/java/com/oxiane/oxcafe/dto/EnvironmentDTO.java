@@ -28,6 +28,7 @@ public class EnvironmentDTO extends EnvironmentCommonDTO {
 
     @NotNull(message = "Id is required")
     private Long id;
+    private String requesterName;
     @NotNull(message = "Requester email is required")
     @Email(message = "Requester email must be valid")
     private String requesterEmail;
@@ -54,6 +55,14 @@ public class EnvironmentDTO extends EnvironmentCommonDTO {
 
     public void setActions(List<ActionDTO> actionsDTO) {
         this.actionsDTO = actionsDTO;
+    }
+
+    public String getRequesterName() {
+        return requesterName;
+    }
+
+    public void setRequesterName(String requesterName) {
+        this.requesterName = requesterName;
     }
 
     public String getRelease() {

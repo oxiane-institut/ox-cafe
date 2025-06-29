@@ -72,7 +72,7 @@ public class FakePlatformImpl implements PlatformImpl {
         }
     }
 
-    public EnumSet<Environment.ActionTypes> resolveEnvironmentActionTypes(Environment.Status status) {
+    public EnumSet<Environment.ActionTypes> getAvailableActionTypesByStatus(Environment.Status status) {
         return EnumSet.noneOf(Environment.ActionTypes.class);
     }
 

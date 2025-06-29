@@ -128,10 +128,20 @@ export class EnvironmentFormComponent implements OnInit {
     this.form.controls['durationUnit'].setValue(value);
   }
 
-  setTomorrow() {
-    const tomorrow = new Date();
-    tomorrow.setDate(tomorrow.getDate() + 1);
+  setTomorrow(): void {
+    const tomorrow: Date = this.getTodayPlusDaysate(1);
     this.form.get('startdate')?.setValue(convertDateToString(tomorrow));
+  }
+
+  setToday(): void {
+    const today: Date = this.getTodayPlusDaysate(0);
+    this.form.get('startdate')?.setValue(convertDateToString(today));
+  }
+
+  private getTodayPlusDaysate(days: number): Date {
+    const date = new Date();
+    date.setDate(date.getDate() + days);
+    return date;
   }
 
   private formToPayload(): EnvironmentPayload {

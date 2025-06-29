@@ -18,26 +18,12 @@
         {{ userSettings().email }}
       </div>
 
-      <div class="menu-wrapper">
-        <img src="menu.svg" alt="Menu" class="menu-icon" (click)="openMenu()" />
-
-        @if (menuOpen) {
-          <div class="overlay" (click)="closeMenu()"></div>
-          <div class="menu-panel">
-            <button class="menu-item" (click)="createEnvironment()">
-              Créer un environnement
-            </button>
-            <button class="menu-item" (click)="listEnvironments()">
-              Lister les environnements
-            </button>
-            <button class="menu-item" (click)="openAbout()">À propos</button>
-            <hr />
-            <button class="menu-item logout" (click)="logout()">
-              Déconnexion
-            </button>
-          </div>
-        }
-      </div>
+      <oxi-house-burger-menu
+        (create)="createEnvironment()"
+        (list)="listEnvironments()"
+        (about)="openAbout()"
+        (logout)="logout()"
+      ></oxi-house-burger-menu>
     </div>
   </div>
 

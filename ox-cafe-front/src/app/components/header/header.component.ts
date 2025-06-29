@@ -6,10 +6,11 @@ import { UserService } from '../../services/user-settings.service';
 import { LoadStatus } from '../../models/enums/load-status.enum';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { UserSettings } from '../../models/user-settings.model';
+import { HouseBurgerMenuComponent } from "../house-burger-menu/house-burger-menu.component";
 
 @Component({
   selector: 'oxi-header',
-  imports: [DialogComponent],
+  imports: [DialogComponent, HouseBurgerMenuComponent],
   templateUrl: './header.component.html',
   styleUrl: './header.component.css',
 })

@@ -34,6 +34,7 @@ public class Environment {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+    private String requesterName;
     private String requesterEmail;
     private String requesterPassword;
     private String trainerName;
@@ -53,12 +54,21 @@ public class Environment {
     private URL url;
     private String platformId;
     private String logicalName;
+
     @Transient
     private String release;
     @Transient
     private Status status;
     @Transient
     private List<Action> actions;
+
+    public String getRequesterName() {
+        return requesterName;
+    }
+
+    public void setRequesterName(String requesterName) {
+        this.requesterName = requesterName;
+    }
 
     public String getLogicalName() {
         return logicalName;

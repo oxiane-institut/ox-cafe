@@ -6,6 +6,7 @@ export interface Environment {
   trainerName: string;
   requesterEmail: string;
   requesterPassword: string;
+  requesterName: string;
   trainerEmail: string;
   trainerPassword: string;
   startDateTime: Date;

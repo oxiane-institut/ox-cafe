@@ -27,9 +27,9 @@ import com.oxiane.oxcafe.model.Environment;
 import com.oxiane.oxcafe.model.TraineeEnvironment;
 import com.oxiane.oxcafe.model.UserSettings;
 import com.oxiane.oxcafe.service.platforms.impl.PlatformImpl;
-import com.oxiane.oxcafe.utils.SecurityUtils;
 import com.oxiane.oxcafe.utils.TrigramGenerator;
 import com.oxiane.oxcafe.utils.UrlBuilder;
+import com.oxiane.oxcafe.utils.UserContextService;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Component;
@@ -68,7 +68,7 @@ public class CoderPlatformImpl implements PlatformImpl {
             checkEnvironmentExists(environment);
             CreateWorkspaceRequestDTO createWorkspaceRequestDTO = getCreatedWorkspaceRequestDTO(environment);
             environment.setUrl(new URI(UrlBuilder.resolveBaseUrl(coderBaseUrl, environment.getName())).toURL());
-            WorkspaceDTO workspaceDTO = coderApiClient.createWorkspace(createWorkspaceRequestDTO, PARENT_WORKSPACE_NAME, SecurityUtils.getCurrentUsername(), SecurityUtils.getCurrentUserToken());
+            WorkspaceDTO workspaceDTO = coderApiClient.createWorkspace(createWorkspaceRequestDTO, PARENT_WORKSPACE_NAME, UserContextService.getCurrentUsername(), UserContextService.getCurrentUserToken());
             environment.setPlatformId(workspaceDTO.getId());
             return environment;
         } catch (MalformedURLException | URISyntaxException e) {
@@ -77,7 +77,7 @@ public class CoderPlatformImpl implements PlatformImpl {
     }
 
     private void checkEnvironmentExists(Environment environment) {
-        getAllWorkspaces(PARENT_WORKSPACE_NAME, SecurityUtils.getCurrentUserToken()).stream()
+        getAllWorkspaces(PARENT_WORKSPACE_NAME, UserContextService.getCurrentUserToken()).stream()
                 .map(WorkspaceDTO::getName)
                 .filter(environment.getName()::equals)
                 .findAny()
@@ -102,7 +102,7 @@ public class CoderPlatformImpl implements PlatformImpl {
 
     @Override
     public Map<Long, Environment.Status> getStatus(List<Environment> environments) {
-        List<WorkspaceDTO> workspaceDTOS = getAllWorkspaces(PARENT_WORKSPACE_NAME, SecurityUtils.getCurrentUserToken());
+        List<WorkspaceDTO> workspaceDTOS = getAllWorkspaces(PARENT_WORKSPACE_NAME, UserContextService.getCurrentUserToken());
         return mapEnvironmentStatus(environments, workspaceDTOS);
     }
 
@@ -193,13 +193,13 @@ public class CoderPlatformImpl implements PlatformImpl {
                         resolveStatus(ws),
                         ws.getOwnerName(),
                         getTraineeUrl(environment.getName(), ws.getOwnerName(), ws.getName()),
-                        ActionTypesMapper.mapToActions(resolveEnvironmentActionTypes(resolveStatus(ws)), environment.getId(), ws.getId())
+                        ActionTypesMapper.mapToTraineeEnvironmentActions(getAvailableActionTypesByStatus(resolveStatus(ws)), environment.getId(), ws.getId())
                 ))
                 .toList();
     }
 
     @Override
-    public EnumSet<Environment.ActionTypes> resolveEnvironmentActionTypes(Environment.Status status) {
+    public EnumSet<Environment.ActionTypes> getAvailableActionTypesByStatus(Environment.Status status) {
         return CoderWorkspaceActionRegistry.getAvailableActionTypesByStatus(status);
     }
 
@@ -235,7 +235,7 @@ public class CoderPlatformImpl implements PlatformImpl {
 
     @Override
     public UserSettings getCurrentUserSettings() {
-        Optional<UserDTO> userDTO = coderApiClient.getCurrentUserByToken(SecurityUtils.getCurrentUserToken());
+        Optional<UserDTO> userDTO = coderApiClient.getCurrentUserByToken(UserContextService.getCurrentUserToken());
 
         return userDTO.map(uDTO -> new UserSettings(
                 TrigramGenerator.generateTrigram(uDTO.getName()),
@@ -257,7 +257,7 @@ public class CoderPlatformImpl implements PlatformImpl {
                 actionType.getAction(),
                 PARENT_WORKSPACE_NAME,
                 environment.getPlatformId(),
-                SecurityUtils.getCurrentUserToken()
+                UserContextService.getCurrentUserToken()
         );
         actionOnTraineeWorkspaces(environment, actionType);
 

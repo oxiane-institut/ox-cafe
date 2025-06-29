@@ -26,7 +26,7 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-class SecurityUtilsTest {
+class UserContextServiceTest {
 
     @AfterEach
     void clearContext() {
@@ -47,15 +47,15 @@ class SecurityUtilsTest {
 
         mockAuthentication(user, "myToken", List.of("USER"));
 
-        assertEquals("john.doe@example.com", SecurityUtils.getCurrentUserEmail());
-        assertEquals("john.doe", SecurityUtils.getCurrentUsername());
+        assertEquals("john.doe@example.com", UserContextService.getCurrentUserEmail());
+        assertEquals("john.doe", UserContextService.getCurrentUsername());
     }
 
     @Test
     void shouldThrowExceptionWhenNoAuthenticatedUser() {
         SecurityContextHolder.clearContext();
 
-        IllegalStateException ex = assertThrows(IllegalStateException.class, SecurityUtils::getCurrentUsername);
+        IllegalStateException ex = assertThrows(IllegalStateException.class, UserContextService::getCurrentUsername);
         assertEquals("Aucun utilisateur authentifié", ex.getMessage());
     }
 
@@ -67,7 +67,7 @@ class SecurityUtilsTest {
 
         mockAuthentication(user, "abc123token", List.of());
 
-        assertEquals("abc123token", SecurityUtils.getCurrentUserToken());
+        assertEquals("abc123token", UserContextService.getCurrentUserToken());
     }
 
     @Test
@@ -78,14 +78,14 @@ class SecurityUtilsTest {
 
         mockAuthentication(user, "irrelevant", List.of("ADMIN", "USER"));
 
-        assertTrue(SecurityUtils.hasRole("ADMIN"));
-        assertTrue(SecurityUtils.hasRole("user")); // casse-insensible
-        assertFalse(SecurityUtils.hasRole("DEV"));
+        assertTrue(UserContextService.hasRole("ADMIN"));
+        assertTrue(UserContextService.hasRole("user")); // casse-insensible
+        assertFalse(UserContextService.hasRole("DEV"));
     }
 
     @Test
     void shouldReturnNullTokenWhenAuthenticationIsNull() {
         SecurityContextHolder.clearContext();
-        assertNull(SecurityUtils.getCurrentUserToken());
+        assertNull(UserContextService.getCurrentUserToken());
     }
 }

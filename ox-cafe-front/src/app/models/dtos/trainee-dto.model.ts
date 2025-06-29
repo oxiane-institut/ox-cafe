@@ -6,5 +6,4 @@ export interface TraineeDTO {
   password: string;
   traineeEnvironment: TraineeEnvironmentDTO;
   name: string;
-  username: string;
 }

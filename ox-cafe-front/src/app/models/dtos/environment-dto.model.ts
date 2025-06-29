@@ -4,6 +4,7 @@ import { TraineeDTO } from './trainee-dto.model';
 export interface EnvironmentDTO {
   id: number;
   trainerName: string;
+  requesterName: string;
   requesterEmail: string;
   requesterPassword: string;
   trainerEmail: string;

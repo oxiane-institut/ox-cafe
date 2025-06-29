@@ -38,7 +38,7 @@ public interface PlatformImpl {
 
     List<TraineeEnvironment> getTraineesEnvironments(Environment environment);
 
-    EnumSet<Environment.ActionTypes> resolveEnvironmentActionTypes(Environment.Status status);
+    EnumSet<Environment.ActionTypes> getAvailableActionTypesByStatus(Environment.Status status);
 
     Environment stopEnvironmentById(Environment environment);
 

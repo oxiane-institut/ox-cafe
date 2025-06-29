@@ -19,8 +19,12 @@ import com.oxiane.oxcafe.dto.coder.elements.UserDTO;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 
-public class SecurityUtils {
-    private SecurityUtils() {
+public class UserContextService {
+    private UserContextService() {
+    }
+
+    public static String getCurrentName() {
+        return getCurrentUser().getName();
     }
 
     public static String getCurrentUserEmail() {
@@ -31,14 +35,6 @@ public class SecurityUtils {
         return getCurrentUser().getUsername();
     }
 
-    private static UserDTO getCurrentUser() {
-        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
-        if (authentication != null && authentication.getPrincipal() instanceof UserDTO user) {
-            return user;
-        }
-        throw new IllegalStateException("Aucun utilisateur authentifié");
-    }
-
     public static String getCurrentUserToken() {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         if (authentication != null && authentication.isAuthenticated()) {
@@ -47,10 +43,7 @@ public class SecurityUtils {
         }
         return null;
     }
-
-    /**
-     * Vérifie si l'utilisateur courant possède un rôle spécifique.
-     */
+    
     public static boolean hasRole(String role) {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         if (authentication != null && authentication.getAuthorities() != null) {
@@ -58,5 +51,13 @@ public class SecurityUtils {
                     .anyMatch(auth -> auth.getAuthority().equals("ROLE_" + role.toUpperCase()));
         }
         return false;
+    }
+
+    private static UserDTO getCurrentUser() {
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        if (authentication != null && authentication.getPrincipal() instanceof UserDTO user) {
+            return user;
+        }
+        throw new IllegalStateException("Aucun utilisateur authentifié");
     }
 }

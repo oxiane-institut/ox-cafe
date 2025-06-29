@@ -63,7 +63,7 @@ public class Platform {
     }
 
     public List<Action> getAvailableActions(Environment environment) {
-        return ActionTypesMapper.mapToActions(platformImpl.resolveEnvironmentActionTypes(environment.getStatus()), environment.getId());
+        return ActionTypesMapper.mapToEnvironmentActions(platformImpl.getAvailableActionTypesByStatus(environment.getStatus()), environment.getId());
     }
 
     public Environment stopEnvironmentById(Environment environment) {
