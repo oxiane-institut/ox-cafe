@@ -70,7 +70,7 @@ public class EnvironmentService {
         return environmentRepository.findById(id)
                 .map(environment -> {
                     environment.setStatus(platform.getStatus(environment));
-                    environment.setRelease(platform.getRelease(environment.getName()));
+                    environment.setRelease(platform.getRelease(environment));
                     if (environment.needToBeCompleted()) {
                         environment = platform.completeEnvironment(environment);
                         environmentRepository.save(environment);
@@ -86,17 +86,17 @@ public class EnvironmentService {
         return environmentRepository.save(environment);
     }
 
-    public Optional<Environment> stopEnvironmentById(Long id) {
+    public Optional<Boolean> stopEnvironmentById(Long id) {
         return environmentRepository.findById(id)
                 .map(platform::stopEnvironment);
     }
 
-    public Optional<Environment> startEnvironmentById(Long id) {
+    public Optional<Boolean> startEnvironmentById(Long id) {
         return environmentRepository.findById(id)
                 .map(platform::startEnvironment);
     }
 
-    public Optional<Environment> deleteEnvironmentById(Long id) {
+    public Optional<Boolean> deleteEnvironmentById(Long id) {
         return environmentRepository.findById(id)
                 .map(platform::deleteEnvironment);
     }

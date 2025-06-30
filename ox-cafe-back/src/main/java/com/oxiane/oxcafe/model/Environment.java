@@ -58,7 +58,7 @@ public class Environment {
     @Transient
     private String release;
     @Transient
-    private Status status;
+    private Status status = Status.UNFOUND;
     @Transient
     private List<Action> actions;
 

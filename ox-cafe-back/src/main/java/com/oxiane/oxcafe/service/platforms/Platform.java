@@ -46,8 +46,11 @@ public class Platform {
         return platformImpl.getStatus(environment);
     }
 
-    public String getRelease(String environmentName) {
-        return platformImpl.getRelease(environmentName);
+    public String getRelease(Environment environment) {
+        if (environment.getStatus() != Environment.Status.UNFOUND) {
+            return platformImpl.getRelease(environment.getName());
+        }
+        return "";
     }
 
     public String getReleases(String environmentName) {
@@ -66,15 +69,15 @@ public class Platform {
         return ActionTypesMapper.mapToEnvironmentActions(platformImpl.getAvailableActionTypesByStatus(environment.getStatus()), environment.getId());
     }
 
-    public Environment stopEnvironment(Environment environment) {
+    public boolean stopEnvironment(Environment environment) {
         return platformImpl.stopEnvironment(environment);
     }
 
-    public Environment startEnvironment(Environment environment) {
+    public boolean startEnvironment(Environment environment) {
         return platformImpl.startEnvironment(environment);
     }
 
-    public Environment deleteEnvironment(Environment environment) {
+    public boolean deleteEnvironment(Environment environment) {
         return platformImpl.deleteEnvironment(environment);
     }
 

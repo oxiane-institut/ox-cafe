@@ -61,7 +61,7 @@ public class EnvironmentController {
         EnvironmentDTO created = environmentService.create(environmentPayload);
         return ResponseEntity.status(HttpStatus.CREATED).body(created);
     }
-    
+
     @GetMapping
     @Operation(summary = "Get all environments",
             description = "Fetches a list of all environments from the system.")
@@ -81,7 +81,7 @@ public class EnvironmentController {
     }
 
     @GetMapping("/{id}")
-    @Operation(summary = "Get one environments",
+    @Operation(summary = "Get one environment",
             description = "Fetches a environment from the system.")
     @ApiResponses(value = {
             @ApiResponse(responseCode = "200", description = "Successfully retrieved the environment."),

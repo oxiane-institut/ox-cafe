@@ -78,18 +78,18 @@ public class FakePlatformImpl implements PlatformImpl {
 
 
     @Override
-    public Environment stopEnvironment(Environment environment) {
-        return environment;
+    public boolean stopEnvironment(Environment environment) {
+        return false;
     }
 
     @Override
-    public Environment startEnvironment(Environment environment) {
-        return environment;
+    public boolean startEnvironment(Environment environment) {
+        return false;
     }
 
     @Override
-    public Environment deleteEnvironment(Environment environment) {
-        return environment;
+    public boolean deleteEnvironment(Environment environment) {
+        return false;
     }
 
     @Override

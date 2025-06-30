@@ -296,6 +296,8 @@ public class CoderApiClient {
                     .retrieve()
                     .body(Object.class);
 
+        } catch (RestClientResponseException e) {
+            throw new ApiException(e.getStatusCode().value(), e.getResponseBodyAsString());
         } catch (URISyntaxException e) {
             throw new RuntimeException(e);
         }
