@@ -15,6 +15,7 @@
  */
 package com.oxiane.oxcafe.service.platforms.impl.fake;
 
+import com.oxiane.oxcafe.model.ActionResponse;
 import com.oxiane.oxcafe.model.Environment;
 import com.oxiane.oxcafe.model.TraineeEnvironment;
 import com.oxiane.oxcafe.model.UserSettings;
@@ -78,18 +79,27 @@ public class FakePlatformImpl implements PlatformImpl {
 
 
     @Override
-    public boolean stopEnvironment(Environment environment) {
-        return false;
+    public ActionResponse stopEnvironment(Environment environment) {
+        return new ActionResponse.Builder()
+                .status(Environment.Status.STOPPING.toString())
+                .message("Environment stopping successfully")
+                .build();
     }
 
     @Override
-    public boolean startEnvironment(Environment environment) {
-        return false;
+    public ActionResponse startEnvironment(Environment environment) {
+        return new ActionResponse.Builder()
+                .status(Environment.Status.STARTING.toString())
+                .message("Environment starting successfully")
+                .build();
     }
 
     @Override
-    public boolean deleteEnvironment(Environment environment) {
-        return false;
+    public ActionResponse deleteEnvironment(Environment environment) {
+        return new ActionResponse.Builder()
+                .status(Environment.Status.DELETING.toString())
+                .message("Environment deleting successfully")
+                .build();
     }
 
     @Override

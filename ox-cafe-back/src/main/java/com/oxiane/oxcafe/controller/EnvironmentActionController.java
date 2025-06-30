@@ -15,12 +15,15 @@
  */
 package com.oxiane.oxcafe.controller;
 
+import com.oxiane.oxcafe.dto.ActionResponseDTO;
 import com.oxiane.oxcafe.dto.StatusDTO;
+import com.oxiane.oxcafe.mapper.ActionResponseMapper;
 import com.oxiane.oxcafe.service.EnvironmentService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
@@ -33,22 +36,27 @@ public class EnvironmentActionController {
 
     private final EnvironmentService environmentService;
 
-    public EnvironmentActionController(EnvironmentService environmentService) {
-        this.environmentService = environmentService;
-    }
+    private final ActionResponseMapper actionResponseMapper;
 
+    public EnvironmentActionController(EnvironmentService environmentService, ActionResponseMapper actionResponseMapper) {
+        this.environmentService = environmentService;
+        this.actionResponseMapper = actionResponseMapper;
+    }
 
     @PostMapping("/{id}/stop")
     @Operation(summary = "Stop one environment by id",
             description = "Stop the environment and trainee vms.")
     @ApiResponses(value = {
-            @ApiResponse(responseCode = "200", description = "Stop order has been send and accepted."),
+            @ApiResponse(responseCode = "202", description = "Stop order has been send and accepted."),
             @ApiResponse(responseCode = "204", description = "No environment found."),
     })
     public ResponseEntity<?> stopEnvironmentById(@PathVariable Long id) {
 
         return environmentService.stopEnvironmentById(id)
-                .map(ResponseEntity::ok)
+                .map(actionResponse -> {
+                    ActionResponseDTO dto = actionResponseMapper.toDto(actionResponse);
+                    return ResponseEntity.status(HttpStatus.ACCEPTED).body(dto);
+                })
                 .orElseGet(() -> ResponseEntity.noContent().build());
     }
 
@@ -56,13 +64,16 @@ public class EnvironmentActionController {
     @Operation(summary = "Start one environment by id",
             description = "Start the environment and trainee vms.")
     @ApiResponses(value = {
-            @ApiResponse(responseCode = "200", description = "Start order has been send and accepted."),
+            @ApiResponse(responseCode = "202", description = "Start order has been send and accepted."),
             @ApiResponse(responseCode = "204", description = "No environment found."),
     })
     public ResponseEntity<?> startEnvironmentById(@PathVariable Long id) {
 
         return environmentService.startEnvironmentById(id)
-                .map(ResponseEntity::ok)
+                .map(actionResponse -> {
+                    ActionResponseDTO dto = actionResponseMapper.toDto(actionResponse);
+                    return ResponseEntity.status(HttpStatus.ACCEPTED).body(dto);
+                })
                 .orElseGet(() -> ResponseEntity.noContent().build());
     }
 
@@ -70,13 +81,16 @@ public class EnvironmentActionController {
     @Operation(summary = "Delete one environment by id",
             description = "Delete the environment and trainee vms.")
     @ApiResponses(value = {
-            @ApiResponse(responseCode = "200", description = "Delete order has been send and accepted."),
+            @ApiResponse(responseCode = "202", description = "Delete order has been send and accepted."),
             @ApiResponse(responseCode = "204", description = "No environment found."),
     })
     public ResponseEntity<?> deleteEnvironmentById(@PathVariable Long id) {
 
         return environmentService.deleteEnvironmentById(id)
-                .map(ResponseEntity::ok)
+                .map(actionResponse -> {
+                    ActionResponseDTO dto = actionResponseMapper.toDto(actionResponse);
+                    return ResponseEntity.status(HttpStatus.ACCEPTED).body(dto);
+                })
                 .orElseGet(() -> ResponseEntity.noContent().build());
     }
 

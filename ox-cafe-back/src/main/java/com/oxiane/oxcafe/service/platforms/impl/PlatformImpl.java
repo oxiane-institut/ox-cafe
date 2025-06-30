@@ -15,6 +15,7 @@
  */
 package com.oxiane.oxcafe.service.platforms.impl;
 
+import com.oxiane.oxcafe.model.ActionResponse;
 import com.oxiane.oxcafe.model.Environment;
 import com.oxiane.oxcafe.model.TraineeEnvironment;
 import com.oxiane.oxcafe.model.UserSettings;
@@ -40,11 +41,11 @@ public interface PlatformImpl {
 
     EnumSet<Environment.ActionTypes> getAvailableActionTypesByStatus(Environment.Status status);
 
-    boolean stopEnvironment(Environment environment);
+    ActionResponse stopEnvironment(Environment environment);
 
-    boolean startEnvironment(Environment environment);
+    ActionResponse startEnvironment(Environment environment);
 
-    boolean deleteEnvironment(Environment environment);
+    ActionResponse deleteEnvironment(Environment environment);
 
     Environment stopTraineeVMById(Environment environment, String traineeEnvironmentId);
 

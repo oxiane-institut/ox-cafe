@@ -18,14 +18,18 @@ package com.oxiane.oxcafe.service;
 import com.oxiane.oxcafe.dto.EnvironmentDTO;
 import com.oxiane.oxcafe.dto.EnvironmentPayload;
 import com.oxiane.oxcafe.mapper.EnvironmentMapper;
+import com.oxiane.oxcafe.model.ActionResponse;
 import com.oxiane.oxcafe.model.Environment;
 import com.oxiane.oxcafe.repository.EnvironmentRepository;
 import com.oxiane.oxcafe.service.platforms.Platform;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDate;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.stream.Stream;
 
 @Service
 public class EnvironmentService {
@@ -56,14 +60,45 @@ public class EnvironmentService {
     }
 
     public List<EnvironmentDTO> getEnvironments(boolean includeAbsent) {
-        List<Environment> environments = environmentRepository.findAll();
-        Map<Long, Environment.Status> environmentStatusMap = platform.getStatus(environments);
+        List<Environment> allEnvironments = environmentRepository.findAll();
+        Map<Long, Environment.Status> statusMap = platform.getStatus(allEnvironments);
 
-        return environments.stream()
-                .map(env -> updateStatus(env, environmentStatusMap))
-                .filter(env -> includeAbsent || env.getStatus() != Environment.Status.UNFOUND)
+        // Mise à jour des statuts pour tous les environnements
+        List<Environment> updatedEnvironments = allEnvironments.stream()
+                .map(env -> updateStatus(env, statusMap))
+                .toList();
+
+        // Séparer les groupes
+        List<Environment> presentEnvironments = updatedEnvironments.stream()
+                .filter(env -> env.getStatus() != Environment.Status.UNFOUND)
+                .sorted(byStartDateAscending())
+                .toList();
+
+        List<Environment> absentEnvironments = includeAbsent
+                ? updatedEnvironments.stream()
+                .filter(env -> env.getStatus() == Environment.Status.UNFOUND)
+                .sorted(byStartDateDescending())
+                .toList()
+                : List.of();
+
+        // Fusionner les deux groupes
+        return Stream.concat(presentEnvironments.stream(), absentEnvironments.stream())
                 .map(environmentMapper::toDto)
                 .toList();
+    }
+
+    private Comparator<Environment> byStartDateDescending() {
+        return Comparator.comparing((Environment env) -> {
+            LocalDate date = env.getStartDate();
+            return date != null ? date : LocalDate.MIN;
+        }).reversed();
+    }
+
+    private Comparator<Environment> byStartDateAscending() {
+        return Comparator.comparing((Environment env) -> {
+            LocalDate date = env.getStartDate();
+            return date != null ? date : LocalDate.MAX;
+        });
     }
 
     public Optional<EnvironmentDTO> getEnvironmentDTOById(Long id) {
@@ -86,17 +121,17 @@ public class EnvironmentService {
         return environmentRepository.save(environment);
     }
 
-    public Optional<Boolean> stopEnvironmentById(Long id) {
+    public Optional<ActionResponse> stopEnvironmentById(Long id) {
         return environmentRepository.findById(id)
                 .map(platform::stopEnvironment);
     }
 
-    public Optional<Boolean> startEnvironmentById(Long id) {
+    public Optional<ActionResponse> startEnvironmentById(Long id) {
         return environmentRepository.findById(id)
                 .map(platform::startEnvironment);
     }
 
-    public Optional<Boolean> deleteEnvironmentById(Long id) {
+    public Optional<ActionResponse> deleteEnvironmentById(Long id) {
         return environmentRepository.findById(id)
                 .map(platform::deleteEnvironment);
     }

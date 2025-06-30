@@ -23,10 +23,12 @@ import com.oxiane.oxcafe.dto.coder.responses.WorkspaceDTO;
 import com.oxiane.oxcafe.dto.coder.responses.WorkspacesDTO;
 import com.oxiane.oxcafe.exception.ApiException;
 import com.oxiane.oxcafe.mapper.ActionTypesMapper;
+import com.oxiane.oxcafe.model.ActionResponse;
 import com.oxiane.oxcafe.model.Environment;
 import com.oxiane.oxcafe.model.TraineeEnvironment;
 import com.oxiane.oxcafe.model.UserSettings;
 import com.oxiane.oxcafe.service.platforms.impl.PlatformImpl;
+import com.oxiane.oxcafe.utils.ActionMessageGenerator;
 import com.oxiane.oxcafe.utils.TrigramGenerator;
 import com.oxiane.oxcafe.utils.UrlBuilder;
 import com.oxiane.oxcafe.utils.UserContextService;
@@ -222,17 +224,17 @@ public class CoderPlatformImpl implements PlatformImpl {
     }
 
     @Override
-    public boolean stopEnvironment(Environment environment) {
+    public ActionResponse stopEnvironment(Environment environment) {
         return performAction(environment, Environment.ActionTypes.STOP);
     }
 
     @Override
-    public boolean startEnvironment(Environment environment) {
+    public ActionResponse startEnvironment(Environment environment) {
         return performAction(environment, Environment.ActionTypes.START);
     }
 
     @Override
-    public boolean deleteEnvironment(Environment environment) {
+    public ActionResponse deleteEnvironment(Environment environment) {
         return performAction(environment, Environment.ActionTypes.DELETE);
     }
 
@@ -261,13 +263,24 @@ public class CoderPlatformImpl implements PlatformImpl {
         )).orElseGet(() -> new UserSettings("OXC", "no@email.fr"));
     }
 
-    private boolean performAction(Environment environment, Environment.ActionTypes actionType) {
+    private ActionResponse performAction(Environment environment, Environment.ActionTypes actionType) {
+        boolean environmentActionPerformed = false;
+
         boolean allPerformedTraineeVMs = performActionOnTraineeVMs(environment, actionType);
         if (actionType != Environment.ActionTypes.DELETE || allPerformedTraineeVMs) {
-            performActionOnEnvironment(environment, actionType);
+            environmentActionPerformed = performActionOnEnvironment(environment, actionType);
         }
-        return allPerformedTraineeVMs;
+
+        return new ActionResponse.Builder()
+                .environmentId(environment.getPlatformId())
+                .requestedAction(actionType.getAction())
+                .accepted(environmentActionPerformed)
+                .subWorkspacesAcknowledged(allPerformedTraineeVMs)
+                .status(getStatus(environment).toString())
+                .message(ActionMessageGenerator.generateMessage(environmentActionPerformed, allPerformedTraineeVMs))
+                .build();
     }
+
 
     private boolean performActionOnEnvironment(Environment environment, Environment.ActionTypes actionType) {
         Environment.Status currentStatus = getStatus(environment);

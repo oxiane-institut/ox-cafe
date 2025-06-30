@@ -29,7 +29,6 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.Comparator;
 import java.util.List;
 
 @RestController
@@ -71,10 +70,6 @@ public class EnvironmentController {
     public ResponseEntity<List<EnvironmentDTO>> getEnvironments(@RequestParam(defaultValue = "false") boolean includeAbsent) {
         List<EnvironmentDTO> environments = environmentService.getEnvironments(includeAbsent)
                 .stream()
-                .sorted(Comparator.comparing(EnvironmentDTO::getStartdate).reversed()
-                        .thenComparing(EnvironmentDTO::getStarttime, Comparator.reverseOrder())
-                        .thenComparing(EnvironmentDTO::getName, Comparator.reverseOrder())
-                )
                 .toList();
 
         return ResponseEntity.ok(environments);

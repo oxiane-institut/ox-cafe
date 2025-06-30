@@ -16,10 +16,7 @@
 package com.oxiane.oxcafe.service.platforms;
 
 import com.oxiane.oxcafe.mapper.ActionTypesMapper;
-import com.oxiane.oxcafe.model.Action;
-import com.oxiane.oxcafe.model.Environment;
-import com.oxiane.oxcafe.model.TraineeEnvironment;
-import com.oxiane.oxcafe.model.UserSettings;
+import com.oxiane.oxcafe.model.*;
 import com.oxiane.oxcafe.service.platforms.impl.PlatformImpl;
 import org.springframework.stereotype.Component;
 
@@ -69,15 +66,15 @@ public class Platform {
         return ActionTypesMapper.mapToEnvironmentActions(platformImpl.getAvailableActionTypesByStatus(environment.getStatus()), environment.getId());
     }
 
-    public boolean stopEnvironment(Environment environment) {
+    public ActionResponse stopEnvironment(Environment environment) {
         return platformImpl.stopEnvironment(environment);
     }
 
-    public boolean startEnvironment(Environment environment) {
+    public ActionResponse startEnvironment(Environment environment) {
         return platformImpl.startEnvironment(environment);
     }
 
-    public boolean deleteEnvironment(Environment environment) {
+    public ActionResponse deleteEnvironment(Environment environment) {
         return platformImpl.deleteEnvironment(environment);
     }
 
