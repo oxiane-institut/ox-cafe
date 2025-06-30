@@ -175,18 +175,7 @@ public class CoderPlatformImpl implements PlatformImpl {
     @Override
     public List<TraineeEnvironment> getTraineesEnvironments(Environment environment) {
 
-        Set<Environment.Status> excludedStatuses = EnumSet.of(
-                Environment.Status.UNKNOWN,
-                Environment.Status.UNFOUND,
-                Environment.Status.CANCELING,
-                Environment.Status.DELETING,
-                Environment.Status.STARTING
-        );
-
-        List<WorkspaceDTO> workspaceDTOs =
-                excludedStatuses.contains(environment.getStatus())
-                        ? List.of()
-                        : getAllWorkspaces(environment.getName(), getInitiatorCoderToken(environment));
+        List<WorkspaceDTO> workspaceDTOs = getTraineeWorkspaces(environment);
 
         return workspaceDTOs.stream()
                 .map(ws -> new TraineeEnvironment(
@@ -196,6 +185,29 @@ public class CoderPlatformImpl implements PlatformImpl {
                         ActionTypesMapper.mapToTraineeEnvironmentActions(getAvailableActionTypesByStatus(resolveStatus(ws)), environment.getId(), ws.getId())
                 ))
                 .toList();
+
+    }
+
+    private List<WorkspaceDTO> getTraineeWorkspaces(Environment environment) {
+        Set<Environment.Status> excludedStatuses = EnumSet.of(
+                Environment.Status.UNKNOWN,
+                Environment.Status.UNFOUND,
+                Environment.Status.CANCELING,
+                Environment.Status.DELETING,
+                Environment.Status.STARTING
+        );
+
+        try {
+            return excludedStatuses.contains(environment.getStatus())
+                    ? List.of()
+                    : getAllWorkspaces(environment.getName(), getInitiatorCoderToken(environment));
+        } catch (ApiException e) {
+            if (e.getStatusCode() == 400) {
+                // cas où l'initiateur n'a pas encore été créé
+                return List.of();
+            }
+            throw e;
+        }
     }
 
     @Override
@@ -204,17 +216,17 @@ public class CoderPlatformImpl implements PlatformImpl {
     }
 
     @Override
-    public Environment stopEnvironmentById(Environment environment) {
+    public Environment stopEnvironment(Environment environment) {
         return performEnvironmentAction(environment, Environment.ActionTypes.STOP);
     }
 
     @Override
-    public Environment startEnvironmentById(Environment environment) {
+    public Environment startEnvironment(Environment environment) {
         return performEnvironmentAction(environment, Environment.ActionTypes.START);
     }
 
     @Override
-    public Environment deleteEnvironmentById(Environment environment) {
+    public Environment deleteEnvironment(Environment environment) {
         return performEnvironmentAction(environment, Environment.ActionTypes.DELETE);
     }
 

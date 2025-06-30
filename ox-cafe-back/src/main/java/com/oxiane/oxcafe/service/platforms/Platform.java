@@ -66,16 +66,16 @@ public class Platform {
         return ActionTypesMapper.mapToEnvironmentActions(platformImpl.getAvailableActionTypesByStatus(environment.getStatus()), environment.getId());
     }
 
-    public Environment stopEnvironmentById(Environment environment) {
-        return platformImpl.stopEnvironmentById(environment);
+    public Environment stopEnvironment(Environment environment) {
+        return platformImpl.stopEnvironment(environment);
     }
 
-    public Environment startEnvironmentById(Environment environment) {
-        return platformImpl.startEnvironmentById(environment);
+    public Environment startEnvironment(Environment environment) {
+        return platformImpl.startEnvironment(environment);
     }
 
-    public Environment deleteEnvironmentById(Environment environment) {
-        return platformImpl.deleteEnvironmentById(environment);
+    public Environment deleteEnvironment(Environment environment) {
+        return platformImpl.deleteEnvironment(environment);
     }
 
     public Environment stopTraineeVMById(Environment environment, String idTraineeVM) {

@@ -88,17 +88,17 @@ public class EnvironmentService {
 
     public Optional<Environment> stopEnvironmentById(Long id) {
         return environmentRepository.findById(id)
-                .map(platform::stopEnvironmentById);
+                .map(platform::stopEnvironment);
     }
 
     public Optional<Environment> startEnvironmentById(Long id) {
         return environmentRepository.findById(id)
-                .map(platform::startEnvironmentById);
+                .map(platform::startEnvironment);
     }
 
     public Optional<Environment> deleteEnvironmentById(Long id) {
         return environmentRepository.findById(id)
-                .map(platform::deleteEnvironmentById);
+                .map(platform::deleteEnvironment);
     }
 
     public Optional<Environment> stopTraineeVMById(Long idEnvironment, String idTraineeVM) {

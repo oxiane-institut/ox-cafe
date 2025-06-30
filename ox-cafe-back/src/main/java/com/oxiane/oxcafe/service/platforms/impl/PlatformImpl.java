@@ -40,11 +40,11 @@ public interface PlatformImpl {
 
     EnumSet<Environment.ActionTypes> getAvailableActionTypesByStatus(Environment.Status status);
 
-    Environment stopEnvironmentById(Environment environment);
+    Environment stopEnvironment(Environment environment);
 
-    Environment startEnvironmentById(Environment environment);
+    Environment startEnvironment(Environment environment);
 
-    Environment deleteEnvironmentById(Environment environment);
+    Environment deleteEnvironment(Environment environment);
 
     Environment stopTraineeVMById(Environment environment, String traineeEnvironmentId);
 
