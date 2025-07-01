@@ -1,17 +1,5 @@
 <div class="container mt-5">
   <h2 class="text-center oxiane-blue">CRÉATION D'UN ENVIRONNEMENT</h2>
-  @if (state$ | async; as state) {
-    @switch (state.status) {
-      @case (LoadStatus.Error) {
-        <div class="alert alert-danger mt-2">{{ state.error }}</div>
-      }
-      @case (LoadStatus.Success) {
-        <div class="alert alert-secondary mt-2">
-          L'environnement {{ state.data.name }} est en cours de création
-        </div>
-      }
-    }
-  }
   <form [formGroup]="form" (ngSubmit)="submit()" class="mt-4">
     <div class="row g-2 mb-3">
       <div class="col-2">

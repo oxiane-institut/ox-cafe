@@ -21,6 +21,7 @@ import { minDateValidator } from '../../../validators/min-date.validator';
 import { noSpaceValidator } from '../../../validators/no-space.validator';
 import { notOnlyWhitespaceValidator } from '../../../validators/not-only-whitespace.validator';
 import { stricterEmailValidator } from '../../../validators/stricter-email.validator';
+import { ToastService } from '../../../services/toast.service';
 
 @Component({
   selector: 'ox-environment-form',
@@ -52,14 +53,26 @@ export class EnvironmentFormComponent implements OnInit {
   constructor(
     private fb: FormBuilder,
     private environmentService: EnvironmentService,
+    private toastService: ToastService,
   ) {
     this.state$ = this.environmentService.state$;
 
     effect(() => {
+      this.state$.subscribe((state) => {
+        if (state.status === LoadStatus.Success && state.data) {
+          this.toastService.show(
+            `L'environnement ${state.data.name} est en cours de création`,
+          );
+          this.reset();
+        } else if (state.status === LoadStatus.Error && state.error) {
+          console.log(state.error);
+          this.toastService.show(`Erreur : ${state.error}`, 'error');
+        }
+      });
+
       const startdate = this.startdateSignal();
       const starttime = this.starttimeSignal();
       const trainerName = this.trainerNameSignal();
-
       if (startdate && starttime && trainerName) {
         this.form
           .get('name')

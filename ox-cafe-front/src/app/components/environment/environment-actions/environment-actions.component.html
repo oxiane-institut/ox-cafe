@@ -1,4 +1,4 @@
-<div class="d-flex justify-content-end gap-0">
+<div class="button-container justify-content-end">
   @for (type of ["start", "stop", "delete"]; track type) {
     @if (hasAction(type)) {
       <button
@@ -12,11 +12,10 @@
         ></i>
       </button>
     } @else {
-      <button class="btn btn-sm disabled" [disabled]="true">
+      <button class="btn btn-sm" [disabled]="true">
         <i
           class="bi btn-circle btn-little-circle"
           [ngClass]="getActionIcon(type)"
-          [title]="getActionLabel(type)"
         ></i>
       </button>
     }

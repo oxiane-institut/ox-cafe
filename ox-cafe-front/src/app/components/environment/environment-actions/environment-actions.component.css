@@ -24,11 +24,10 @@
 
 button:disabled {
   border: none !important;
-  box-shadow: none !important;
   pointer-events: none;
-  opacity: 1 !important;
 }
 
-button:disabled i {
-  opacity: 0.5;
+.button-container {
+  display: flex;
+  gap: 0.5rem;
 }
