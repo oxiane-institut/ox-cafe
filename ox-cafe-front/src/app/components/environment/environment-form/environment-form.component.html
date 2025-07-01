@@ -11,6 +11,7 @@
           class="form-control"
           type="text"
           formControlName="logicalName"
+          placeholder="Nom de l'environnement"
           [ngClass]="{
             'is-invalid':
               form.get('logicalName')?.invalid &&
@@ -31,6 +32,7 @@
           class="form-control"
           type="text"
           formControlName="trainerName"
+          placeholder="Prénom et nom du formateur"
           [ngClass]="{
             'is-invalid':
               form.get('trainerName')?.invalid &&
@@ -50,6 +52,7 @@
           class="form-control"
           type="text"
           formControlName="trainerEmail"
+          placeholder="Email du formateur"
           [ngClass]="{
             'is-invalid':
               form.get('trainerEmail')?.invalid &&
@@ -157,6 +160,7 @@
           class="form-control"
           type="text"
           formControlName="traineesEmails"
+          placeholder="Liste des emails des stagiaires"
           [ngClass]="{
             'is-invalid':
               form.get('traineesEmails')?.invalid &&
@@ -179,6 +183,7 @@
             class="form-control"
             type="text"
             formControlName="type"
+            placeholder="Type de l'environnement"
             [ngClass]="{
               'is-invalid':
                 form.get('type')?.invalid && form.get('type')?.touched,
@@ -197,6 +202,7 @@
           class="form-control"
           type="text"
           formControlName="name"
+          placeholder="Nom technique de l'environnement"
           readonly
           [ngClass]="{
             'is-invalid':

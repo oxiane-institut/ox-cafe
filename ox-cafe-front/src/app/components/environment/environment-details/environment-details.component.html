@@ -122,6 +122,25 @@
 
   <h3 class="text-center oxiane-blue mt-5">ENVIRONNEMENTS STAGIAIRES</h3>
 
+  <form
+    [formGroup]="traineeForm"
+    (ngSubmit)="addTraineeVM()"
+    class="trainee-form-inline"
+  >
+    <h5 class="text-center oxiane-blue">
+      + Ajouter un environnement stagiaire
+    </h5>
+    <input
+      type="email"
+      formControlName="email"
+      placeholder="Email du stagiaire"
+      class="trainee-input"
+    />
+    <button type="submit" [disabled]="traineeForm.invalid" class="trainee-btn">
+      Ajouter
+    </button>
+  </form>
+
   <div class="card mt-4">
     <div class="card-body">
       <div class="table-responsive">

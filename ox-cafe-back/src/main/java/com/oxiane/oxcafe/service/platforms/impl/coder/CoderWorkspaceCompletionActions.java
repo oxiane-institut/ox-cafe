@@ -22,17 +22,21 @@ import com.oxiane.oxcafe.dto.coder.responses.WorkspaceDTO;
 import com.oxiane.oxcafe.model.Environment;
 import com.oxiane.oxcafe.model.Trainee;
 import com.oxiane.oxcafe.utils.UrlBuilder;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
 import java.net.URI;
 import java.net.URISyntaxException;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
 @Component
 class CoderWorkspaceCompletionActions {
 
+    private static final Logger logger = LoggerFactory.getLogger(CoderWorkspaceCompletionActions.class);
     private final CoderApiClient coderApiClient;
     private final CoderUserService coderUserService;
     @Value("${admincoder.coderapibaseurl}")
@@ -46,34 +50,49 @@ class CoderWorkspaceCompletionActions {
     }
 
     Environment completeWorkspace(Environment environment) {
+
+        logger.info("Completing workspace for environment: {}", environment.getName());
+
         String token = coderUserService.getInitiatorCoderToken(environment);
         String workspaceName = environment.getName();
         coderUserService.manageTrainerInCoder(environment.getTrainer(), workspaceName, token);
 
         List<TemplateDTO> templates = getTemplates(workspaceName, token);
-        manageTraineesAccounts(environment.getTrainees(), workspaceName, token, templates.stream().findFirst().orElseThrow());
+        List<WorkspaceDTO> workspaceDTOS = createTraineeWorkspaces(environment.getTrainees(), workspaceName, token, templates.stream().findFirst().orElseThrow());
 
         environment.setCompleted(true);
 
         return environment;
     }
 
-    private void manageTraineesAccounts(List<Trainee> trainees, String workspaceName, String token, TemplateDTO template) {
+    private List<WorkspaceDTO> createTraineeWorkspaces(List<Trainee> trainees, String workspaceName, String token, TemplateDTO template) {
+
+        logger.info("Creating workspaces for trainees in workspace: {}", workspaceName);
+
+        List<WorkspaceDTO> workspaceDTOs = new ArrayList<>();
         trainees.forEach(trainee -> {
-            UserDTO user = coderUserService.createUserInCoder(trainee, workspaceName, token);
-            Map<String, String> richParams = Map.of(
-                    "password", trainee.getPassword()
-            );
-
-            CreateWorkspaceRequestDTO createWorkspaceRequestDTO = CreateWorkspaceRequestDTO.builder()
-                    .automaticUpdates("always")
-                    .name(template.getName())
-                    .templateId(template.getId().toString())
-                    .richParameterValues(richParams)
-                    .build();
-
-            WorkspaceDTO workspaceDTO = coderApiClient.createWorkspace(createWorkspaceRequestDTO, workspaceName, user.getUsername(), token);
+            workspaceDTOs.add(createTraineeWorkspace(trainee, workspaceName, token, template));
         });
+        return workspaceDTOs;
+    }
+
+    private WorkspaceDTO createTraineeWorkspace(Trainee trainee, String workspaceName, String token, TemplateDTO template) {
+
+        logger.info("Creating workspace for trainee: {}", trainee.getUsername());
+
+        UserDTO user = coderUserService.createUserInCoder(trainee, workspaceName, token);
+        Map<String, String> richParams = Map.of(
+                "password", trainee.getPassword()
+        );
+
+        CreateWorkspaceRequestDTO createWorkspaceRequestDTO = CreateWorkspaceRequestDTO.builder()
+                .automaticUpdates("always")
+                .name(template.getName())
+                .templateId(template.getId().toString())
+                .richParameterValues(richParams)
+                .build();
+
+        return coderApiClient.createWorkspace(createWorkspaceRequestDTO, workspaceName, user.getUsername(), token);
     }
 
     private List<TemplateDTO> getTemplates(String environmentName, String token) {

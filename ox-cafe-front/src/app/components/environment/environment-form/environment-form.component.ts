@@ -1,12 +1,12 @@
 import { AsyncPipe, NgClass } from '@angular/common';
-import { Component, effect, OnInit, signal } from '@angular/core';
+import { Component, effect, OnDestroy, OnInit, signal } from '@angular/core';
 import {
   FormBuilder,
   FormGroup,
   ReactiveFormsModule,
   Validators,
 } from '@angular/forms';
-import { map, Observable } from 'rxjs';
+import { map, Observable, Subject, takeUntil } from 'rxjs';
 import { EMAIL_SEPARATORS_REGEX } from '../../../constants';
 import { EnvironmentPayload } from '../../../models/environment-payload.model';
 import { Environment } from '../../../models/environment.model';
@@ -30,7 +30,7 @@ import { ToastService } from '../../../services/toast.service';
   templateUrl: './environment-form.component.html',
   styleUrl: './environment-form.component.css',
 })
-export class EnvironmentFormComponent implements OnInit {
+export class EnvironmentFormComponent implements OnInit, OnDestroy {
   form!: FormGroup;
   today: Date = new Date();
   defaultUnit: string = 'days';
@@ -50,6 +50,8 @@ export class EnvironmentFormComponent implements OnInit {
 
   LoadStatus = LoadStatus;
 
+  private destroy$ = new Subject<void>();
+
   constructor(
     private fb: FormBuilder,
     private environmentService: EnvironmentService,
@@ -58,7 +60,7 @@ export class EnvironmentFormComponent implements OnInit {
     this.state$ = this.environmentService.state$;
 
     effect(() => {
-      this.state$.subscribe((state) => {
+      this.state$.pipe(takeUntil(this.destroy$)).subscribe((state) => {
         if (state.status === LoadStatus.Success && state.data) {
           this.toastService.show(
             `L'environnement ${state.data.name} est en cours de création`,
@@ -81,6 +83,11 @@ export class EnvironmentFormComponent implements OnInit {
           );
       }
     });
+  }
+
+  ngOnDestroy(): void {
+    this.destroy$.next();
+    this.destroy$.complete();
   }
 
   ngOnInit(): void {
