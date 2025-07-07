@@ -1,8 +1,6 @@
 export interface ActionResponseDTO {
-  environmentId: string;
+  platformId: string;
   requestedAction: string;
-  accepted: boolean;
-  subWorkspacesAcknowledged: boolean;
   status: string;
   message: string;
 }

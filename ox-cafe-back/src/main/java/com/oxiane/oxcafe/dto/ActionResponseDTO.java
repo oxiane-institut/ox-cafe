@@ -17,19 +17,17 @@ package com.oxiane.oxcafe.dto;
 
 public class ActionResponseDTO {
 
-    private String environmentId;
+    private String platformId;
     private String requestedAction;
-    private boolean accepted;
-    private boolean subWorkspacesAcknowledged;
     private String status;
     private String message;
 
-    public String getEnvironmentId() {
-        return environmentId;
+    public String getPlatformId() {
+        return platformId;
     }
 
-    public void setEnvironmentId(String environmentId) {
-        this.environmentId = environmentId;
+    public void setPlatformId(String platformId) {
+        this.platformId = platformId;
     }
 
     public String getRequestedAction() {
@@ -38,22 +36,6 @@ public class ActionResponseDTO {
 
     public void setRequestedAction(String requestedAction) {
         this.requestedAction = requestedAction;
-    }
-
-    public boolean isAccepted() {
-        return accepted;
-    }
-
-    public void setAccepted(boolean accepted) {
-        this.accepted = accepted;
-    }
-
-    public boolean isSubWorkspacesAcknowledged() {
-        return subWorkspacesAcknowledged;
-    }
-
-    public void setSubWorkspacesAcknowledged(boolean subWorkspacesAcknowledged) {
-        this.subWorkspacesAcknowledged = subWorkspacesAcknowledged;
     }
 
     public String getStatus() {

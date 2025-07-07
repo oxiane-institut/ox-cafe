@@ -17,36 +17,24 @@ package com.oxiane.oxcafe.model;
 
 public class ActionResponse {
 
-    private final String environmentId;
+    private final String platformId;
     private final String requestedAction;
-    private final boolean accepted;
-    private final boolean subWorkspacesAcknowledged;
     private final String status;
     private final String message;
 
     private ActionResponse(Builder builder) {
-        this.environmentId = builder.environmentId;
+        this.platformId = builder.platformId;
         this.requestedAction = builder.requestedAction;
-        this.accepted = builder.accepted;
-        this.subWorkspacesAcknowledged = builder.subWorkspacesAcknowledged;
         this.status = builder.status;
         this.message = builder.message;
     }
 
-    public String getEnvironmentId() {
-        return environmentId;
+    public String getPlatformId() {
+        return platformId;
     }
 
     public String getRequestedAction() {
         return requestedAction;
-    }
-
-    public boolean isAccepted() {
-        return accepted;
-    }
-
-    public boolean isSubWorkspacesAcknowledged() {
-        return subWorkspacesAcknowledged;
     }
 
     public String getStatus() {
@@ -58,30 +46,18 @@ public class ActionResponse {
     }
 
     public static class Builder {
-        private String environmentId;
+        private String platformId;
         private String requestedAction;
-        private boolean accepted;
-        private boolean subWorkspacesAcknowledged;
         private String status;
         private String message;
 
-        public Builder environmentId(String environmentId) {
-            this.environmentId = environmentId;
+        public Builder platformId(String platformId) {
+            this.platformId = platformId;
             return this;
         }
 
         public Builder requestedAction(String requestedAction) {
             this.requestedAction = requestedAction;
-            return this;
-        }
-
-        public Builder accepted(boolean accepted) {
-            this.accepted = accepted;
-            return this;
-        }
-
-        public Builder subWorkspacesAcknowledged(boolean subWorkspacesAcknowledged) {
-            this.subWorkspacesAcknowledged = subWorkspacesAcknowledged;
             return this;
         }
 

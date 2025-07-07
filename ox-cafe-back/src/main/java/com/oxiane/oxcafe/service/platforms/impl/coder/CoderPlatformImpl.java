@@ -270,10 +270,8 @@ public class CoderPlatformImpl implements PlatformImpl {
         }
 
         return new ActionResponse.Builder()
-                .environmentId(environment.getPlatformId())
+                .platformId(environment.getPlatformId())
                 .requestedAction(actionType.getRel())
-                .accepted(environmentActionPerformed)
-                .subWorkspacesAcknowledged(allPerformedTraineeVMs)
                 .status(getStatus(environment).toString())
                 .message(ActionMessageGenerator.generateMessage(environmentActionPerformed, allPerformedTraineeVMs))
                 .build();
@@ -322,9 +320,14 @@ public class CoderPlatformImpl implements PlatformImpl {
         // vérifie si l'état de la vm stagiaire permet l'action
         // retourner un message qui sera affiché par le frontend
         // le retour sera un action response
-        
+
 
         String initiatorCoderToken = getInitiatorCoderToken(environment);
+
+        ActionResponse.Builder actionResponseBuilder = new ActionResponse.Builder()
+                .platformId(traineeEnvironmentId)
+                .requestedAction(actionType.getRel());
+
         coderApiClient.postActionToWorkspace(
                 actionType.getRel()
                 , environment.getName()
