@@ -81,15 +81,15 @@ public class Platform {
         return platformImpl.deleteEnvironment(environment);
     }
 
-    public Environment stopTraineeVMById(Environment environment, String idTraineeVM) {
+    public ActionResponse stopTraineeVMById(Environment environment, String idTraineeVM) {
         return platformImpl.stopTraineeVMById(environment, idTraineeVM);
     }
 
-    public Environment startTraineeVMById(Environment environment, String idTraineeVM) {
+    public ActionResponse startTraineeVMById(Environment environment, String idTraineeVM) {
         return platformImpl.startTraineeVMById(environment, idTraineeVM);
     }
 
-    public Environment deleteTraineeVMById(Environment environment, String idTraineeVM) {
+    public ActionResponse deleteTraineeVMById(Environment environment, String idTraineeVM) {
         return platformImpl.deleteTraineeVMById(environment, idTraineeVM);
     }
 

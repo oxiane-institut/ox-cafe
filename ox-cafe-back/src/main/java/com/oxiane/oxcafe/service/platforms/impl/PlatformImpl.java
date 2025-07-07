@@ -47,11 +47,11 @@ public interface PlatformImpl {
 
     ActionResponse deleteEnvironment(Environment environment);
 
-    Environment stopTraineeVMById(Environment environment, String traineeEnvironmentId);
+    ActionResponse stopTraineeVMById(Environment environment, String traineeEnvironmentId);
 
-    Environment startTraineeVMById(Environment environment, String idTraineeVM);
+    ActionResponse startTraineeVMById(Environment environment, String idTraineeVM);
 
-    Environment deleteTraineeVMById(Environment environment, String idTraineeVM);
+    ActionResponse deleteTraineeVMById(Environment environment, String idTraineeVM);
 
     UserSettings getCurrentUserSettings();
 }

@@ -140,17 +140,17 @@ public class EnvironmentService {
                 .map(platform::deleteEnvironment);
     }
 
-    public Optional<Environment> stopTraineeVMById(Long idEnvironment, String idTraineeVM) {
+    public Optional<ActionResponse> stopTraineeVMById(Long idEnvironment, String idTraineeVM) {
         return environmentRepository.findById(idEnvironment)
                 .map(env -> platform.stopTraineeVMById(env, idTraineeVM));
     }
 
-    public Optional<Environment> startTraineeVMById(Long idEnvironment, String idTraineeVM) {
+    public Optional<ActionResponse> startTraineeVMById(Long idEnvironment, String idTraineeVM) {
         return environmentRepository.findById(idEnvironment)
                 .map(env -> platform.startTraineeVMById(env, idTraineeVM));
     }
 
-    public Optional<Environment> deleteTraineeVMById(Long idEnvironment, String idTraineeVM) {
+    public Optional<ActionResponse> deleteTraineeVMById(Long idEnvironment, String idTraineeVM) {
         return environmentRepository.findById(idEnvironment)
                 .map(env -> platform.deleteTraineeVMById(env, idTraineeVM));
     }

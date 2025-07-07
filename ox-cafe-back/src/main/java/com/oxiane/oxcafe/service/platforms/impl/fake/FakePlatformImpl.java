@@ -103,18 +103,24 @@ public class FakePlatformImpl implements PlatformImpl {
     }
 
     @Override
-    public Environment stopTraineeVMById(Environment environment, String traineeEnvironmentId) {
-        return environment;
+    public ActionResponse stopTraineeVMById(Environment environment, String traineeEnvironmentId) {
+        return new ActionResponse.Builder()
+                .message("Trainee VM with ID " + traineeEnvironmentId + " stopping successfully")
+                .build();
     }
 
     @Override
-    public Environment startTraineeVMById(Environment environment, String idTraineeVM) {
-        return environment;
+    public ActionResponse startTraineeVMById(Environment environment, String traineeEnvironmentId) {
+        return new ActionResponse.Builder()
+                .message("Trainee VM with ID " + traineeEnvironmentId + " starting successfully")
+                .build();
     }
 
     @Override
-    public Environment deleteTraineeVMById(Environment environment, String idTraineeVM) {
-        return environment;
+    public ActionResponse deleteTraineeVMById(Environment environment, String traineeEnvironmentId) {
+        return new ActionResponse.Builder()
+                .message("Trainee VM with ID " + traineeEnvironmentId + " starting successfully")
+                .build();
     }
 
     @Override

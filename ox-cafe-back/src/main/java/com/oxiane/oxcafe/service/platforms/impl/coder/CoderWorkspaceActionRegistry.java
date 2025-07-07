@@ -51,4 +51,8 @@ public final class CoderWorkspaceActionRegistry {
     static boolean isActionAllowed(Environment.Status status, Environment.ActionTypes action) {
         return getAvailableActionTypesByStatus(status).contains(action);
     }
+
+    static boolean isNotActionAllowed(Environment.Status status, Environment.ActionTypes action) {
+        return !isActionAllowed(status, action);
+    }
 }

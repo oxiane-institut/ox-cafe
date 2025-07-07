@@ -237,17 +237,17 @@ public class CoderPlatformImpl implements PlatformImpl {
     }
 
     @Override
-    public Environment stopTraineeVMById(Environment environment, String traineeEnvironmentId) {
+    public ActionResponse stopTraineeVMById(Environment environment, String traineeEnvironmentId) {
         return performActionOnTraineeVM(environment, traineeEnvironmentId, Environment.ActionTypes.STOP);
     }
 
     @Override
-    public Environment startTraineeVMById(Environment environment, String traineeEnvironmentId) {
+    public ActionResponse startTraineeVMById(Environment environment, String traineeEnvironmentId) {
         return performActionOnTraineeVM(environment, traineeEnvironmentId, Environment.ActionTypes.START);
     }
 
     @Override
-    public Environment deleteTraineeVMById(Environment environment, String traineeEnvironmentId) {
+    public ActionResponse deleteTraineeVMById(Environment environment, String traineeEnvironmentId) {
         return performActionOnTraineeVM(environment, traineeEnvironmentId, Environment.ActionTypes.DELETE);
     }
 
@@ -281,21 +281,23 @@ public class CoderPlatformImpl implements PlatformImpl {
     private boolean performActionOnEnvironment(Environment environment, Environment.ActionTypes actionType) {
         Environment.Status currentStatus = getStatus(environment);
 
-        if (CoderWorkspaceActionRegistry.isActionAllowed(currentStatus, actionType)) {
-            try {
-                coderApiClient.postActionToWorkspace(
-                        actionType.getRel(),
-                        PARENT_WORKSPACE_NAME,
-                        environment.getPlatformId(),
-                        UserContextService.getCurrentUserToken());
-                return true;
-            } catch (ApiException e) {
-                logger.info("ERROR '{}' : Action '{}' on environment '{}' with status '{}' : '{}'", e.getStatusCode(), actionType, environment.getName(), currentStatus, e.getBody());
-            }
-        } else {
+        if (CoderWorkspaceActionRegistry.isNotActionAllowed(currentStatus, actionType)) {
             logger.info("Action '{}' is not allowed for environment '{}' with status '{}'", actionType, environment.getName(), currentStatus);
+            return false;
         }
-        return false;
+
+        try {
+            coderApiClient.postActionToWorkspace(
+                    actionType.getRel(),
+                    PARENT_WORKSPACE_NAME,
+                    environment.getPlatformId(),
+                    UserContextService.getCurrentUserToken());
+            return true;
+        } catch (ApiException e) {
+            logger.info("ERROR '{}' : Action '{}' on environment '{}' with status '{}' : '{}'", e.getStatusCode(), actionType, environment.getName(), currentStatus, e.getBody());
+            return false;
+        }
+
     }
 
     private boolean performActionOnTraineeVMs(Environment environment, Environment.ActionTypes actionType) {
@@ -315,25 +317,41 @@ public class CoderPlatformImpl implements PlatformImpl {
         return allTraineeVMsArePerformed.get();
     }
 
-    private Environment performActionOnTraineeVM(Environment environment, String traineeEnvironmentId, Environment.ActionTypes actionType) {
-        // todo : récupérer l'état de la vm stagiaire
-        // vérifie si l'état de la vm stagiaire permet l'action
-        // retourner un message qui sera affiché par le frontend
-        // le retour sera un action response
-
-
+    private ActionResponse performActionOnTraineeVM(Environment environment, String traineeEnvironmentId, Environment.ActionTypes actionType) {
         String initiatorCoderToken = getInitiatorCoderToken(environment);
 
         ActionResponse.Builder actionResponseBuilder = new ActionResponse.Builder()
                 .platformId(traineeEnvironmentId)
                 .requestedAction(actionType.getRel());
 
-        coderApiClient.postActionToWorkspace(
-                actionType.getRel()
-                , environment.getName()
-                , traineeEnvironmentId
-                , initiatorCoderToken);
-        return environment;
+        try {
+            Environment.Status status = getWorkspaceStatus(environment.getName(), traineeEnvironmentId, initiatorCoderToken);
+            actionResponseBuilder.status(status.toString());
+
+            if (CoderWorkspaceActionRegistry.isNotActionAllowed(status, actionType))
+                return actionResponseBuilder
+                        .message("L'état de la VM Stagiaire ne peut pas être modifié").build();
+
+            coderApiClient.postActionToWorkspace(
+                    actionType.getRel(),
+                    environment.getName(),
+                    traineeEnvironmentId,
+                    initiatorCoderToken);
+
+            return actionResponseBuilder
+                    .message("L'état de la VM Stagiaire va être modifié").build();
+        } catch (ApiException e) {
+            logger.info("ERROR '{}' : Action '{}' on trainee VM '{}' : '{}'", e.getStatusCode(), actionType, traineeEnvironmentId, e.getBody());
+            return actionResponseBuilder
+                    .message("Erreur lors de l'action sur la VM Stagiaire : " + e.getBody()).build();
+        }
+
+//        coderApiClient.postActionToWorkspace(
+//                actionType.getRel()
+//                , environment.getName()
+//                , traineeEnvironmentId
+//                , initiatorCoderToken);
+//        return environment;
 
 
 //        if (CoderWorkspaceActionRegistry.isActionAllowed(currentStatus, actionType)) {
@@ -352,6 +370,18 @@ public class CoderPlatformImpl implements PlatformImpl {
 //        }
     }
 
+
+    private Environment.Status getWorkspaceStatus(String workspaceName, String traineeEnvironmentId, String token) {
+
+        Optional<WorkspaceDTO> workspaceDTO = coderApiClient.getWorkspace(workspaceName, traineeEnvironmentId, token);
+
+        if (workspaceDTO.isEmpty() || workspaceDTO.get().getLatestBuild() == null) {
+            throw new ApiException(404, "Trainee VM with id '" + traineeEnvironmentId + "' not found.");
+        }
+
+        String statusValue = workspaceDTO.get().getLatestBuild().getStatus();
+        return Environment.Status.fromValueOrUnknown(statusValue);
+    }
 
     /**
      * Get the token of the initiator user to perform actions on the environment.

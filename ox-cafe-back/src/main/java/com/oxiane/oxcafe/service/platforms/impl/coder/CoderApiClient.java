@@ -111,6 +111,24 @@ public class CoderApiClient {
         return Optional.empty();
     }
 
+    Optional<WorkspaceDTO> getWorkspace(String parentWorkspaceName, String workspaceId, String token) {
+        try {
+            URI uri = new URI(UrlBuilder.resolveBaseUrl(coderApiBaseUrl, parentWorkspaceName))
+                    .resolve("workspaces/" + workspaceId);
+            return Optional.ofNullable(restClient.get()
+                    .uri(uri)
+                    .header(CODER_SESSION_TOKEN_KEY, token)
+                    .retrieve()
+                    .body(WorkspaceDTO.class));
+        } catch (RestClientResponseException e) {
+            logApiError(e);
+        } catch (URISyntaxException e) {
+            throw new RuntimeException(e);
+        }
+
+        return Optional.empty();
+    }
+
 
     Optional<BuildInfoResponseDTO> getBuildInfo(String workspaceName) {
         try {
