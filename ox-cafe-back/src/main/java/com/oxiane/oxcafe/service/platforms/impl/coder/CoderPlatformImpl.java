@@ -83,7 +83,7 @@ public class CoderPlatformImpl implements PlatformImpl {
     }
 
     private void checkEnvironmentDoesNotExist(Environment environment) {
-        getAllWorkspaces(PARENT_WORKSPACE_NAME, UserContextService.getCurrentUserToken()).stream()
+        getAllSubWorkspaces(PARENT_WORKSPACE_NAME, UserContextService.getCurrentUserToken()).stream()
                 .map(WorkspaceDTO::getName)
                 .filter(environment.getName()::equals)
                 .findAny()
@@ -108,7 +108,7 @@ public class CoderPlatformImpl implements PlatformImpl {
 
     @Override
     public Map<Long, Environment.Status> getStatus(List<Environment> environments) {
-        List<WorkspaceDTO> workspaceDTOS = getAllWorkspaces(PARENT_WORKSPACE_NAME, UserContextService.getCurrentUserToken());
+        List<WorkspaceDTO> workspaceDTOS = getAllSubWorkspaces(PARENT_WORKSPACE_NAME, UserContextService.getCurrentUserToken());
         return mapEnvironmentStatus(environments, workspaceDTOS);
     }
 
@@ -125,14 +125,14 @@ public class CoderPlatformImpl implements PlatformImpl {
     private List<WorkspaceDTO> getAllSubWorkspaces(Environment environment) {
         try {
             String initiatorCoderToken = getInitiatorCoderToken(environment);
-            return getAllWorkspaces(environment.getName(), initiatorCoderToken);
+            return getAllSubWorkspaces(environment.getName(), initiatorCoderToken);
         } catch (ApiException e) {
             logger.info("Erreur '{}' : Unable to get initiator token for environment '{}'. '{}'", e.getStatusCode(), environment.getId(), e.getBody());
             return List.of();
         }
     }
 
-    private List<WorkspaceDTO> getAllWorkspaces(String workspaceName, String token) {
+    private List<WorkspaceDTO> getAllSubWorkspaces(String workspaceName, String token) {
         return coderApiClient.getAllWorkspaces(workspaceName, token)
                 .map(WorkspacesDTO::getWorkspaceDTOS)
                 .orElse(Collections.emptyList());
@@ -200,7 +200,6 @@ public class CoderPlatformImpl implements PlatformImpl {
                         ActionTypesMapper.mapToTraineeEnvironmentActions(getAvailableActionTypesByStatus(getWorkspaceStatus(ws)), environment.getId(), ws.getId())
                 ))
                 .toList();
-
     }
 
     private List<WorkspaceDTO> getTraineeWorkspaces(Environment environment) {
@@ -215,7 +214,6 @@ public class CoderPlatformImpl implements PlatformImpl {
         } else {
             return getAllSubWorkspaces(environment);
         }
-
     }
 
     @Override
@@ -240,17 +238,17 @@ public class CoderPlatformImpl implements PlatformImpl {
 
     @Override
     public Environment stopTraineeVMById(Environment environment, String traineeEnvironmentId) {
-        return performTraineeVMAction(environment, traineeEnvironmentId, Environment.ActionTypes.STOP);
+        return performActionOnTraineeVM(environment, traineeEnvironmentId, Environment.ActionTypes.STOP);
     }
 
     @Override
     public Environment startTraineeVMById(Environment environment, String traineeEnvironmentId) {
-        return performTraineeVMAction(environment, traineeEnvironmentId, Environment.ActionTypes.START);
+        return performActionOnTraineeVM(environment, traineeEnvironmentId, Environment.ActionTypes.START);
     }
 
     @Override
     public Environment deleteTraineeVMById(Environment environment, String traineeEnvironmentId) {
-        return performTraineeVMAction(environment, traineeEnvironmentId, Environment.ActionTypes.DELETE);
+        return performActionOnTraineeVM(environment, traineeEnvironmentId, Environment.ActionTypes.DELETE);
     }
 
     @Override
@@ -273,7 +271,7 @@ public class CoderPlatformImpl implements PlatformImpl {
 
         return new ActionResponse.Builder()
                 .environmentId(environment.getPlatformId())
-                .requestedAction(actionType.getAction())
+                .requestedAction(actionType.getRel())
                 .accepted(environmentActionPerformed)
                 .subWorkspacesAcknowledged(allPerformedTraineeVMs)
                 .status(getStatus(environment).toString())
@@ -288,7 +286,7 @@ public class CoderPlatformImpl implements PlatformImpl {
         if (CoderWorkspaceActionRegistry.isActionAllowed(currentStatus, actionType)) {
             try {
                 coderApiClient.postActionToWorkspace(
-                        actionType.getAction(),
+                        actionType.getRel(),
                         PARENT_WORKSPACE_NAME,
                         environment.getPlatformId(),
                         UserContextService.getCurrentUserToken());
@@ -309,7 +307,7 @@ public class CoderPlatformImpl implements PlatformImpl {
                 workspace -> {
                     Environment.Status workspacestatus = getWorkspaceStatus(workspace);
                     if (CoderWorkspaceActionRegistry.isActionAllowed(workspacestatus, actionType)) {
-                        performTraineeVMAction(environment, workspace.getId(), actionType);
+                        performActionOnTraineeVM(environment, workspace.getId(), actionType);
                     } else {
                         allTraineeVMsArePerformed.set(false);
                     }
@@ -319,14 +317,36 @@ public class CoderPlatformImpl implements PlatformImpl {
         return allTraineeVMsArePerformed.get();
     }
 
-    private Environment performTraineeVMAction(Environment environment, String traineeEnvironmentId, Environment.ActionTypes actionType) {
+    private Environment performActionOnTraineeVM(Environment environment, String traineeEnvironmentId, Environment.ActionTypes actionType) {
+        // todo : récupérer l'état de la vm stagiaire
+        // vérifie si l'état de la vm stagiaire permet l'action
+        // retourner un message qui sera affiché par le frontend
+        // le retour sera un action response
+        
+
         String initiatorCoderToken = getInitiatorCoderToken(environment);
         coderApiClient.postActionToWorkspace(
-                actionType.getAction()
+                actionType.getRel()
                 , environment.getName()
                 , traineeEnvironmentId
                 , initiatorCoderToken);
         return environment;
+
+
+//        if (CoderWorkspaceActionRegistry.isActionAllowed(currentStatus, actionType)) {
+//            try {
+//                coderApiClient.postActionToWorkspace(
+//                        actionType.getRel(),
+//                        PARENT_WORKSPACE_NAME,
+//                        environment.getPlatformId(),
+//                        UserContextService.getCurrentUserToken());
+//                return true;
+//            } catch (ApiException e) {
+//                logger.info("ERROR '{}' : Action '{}' on environment '{}' with status '{}' : '{}'", e.getStatusCode(), actionType, environment.getName(), currentStatus, e.getBody());
+//            }
+//        } else {
+//            logger.info("Action '{}' is not allowed for environment '{}' with status '{}'", actionType, environment.getName(), currentStatus);
+//        }
     }
 
 

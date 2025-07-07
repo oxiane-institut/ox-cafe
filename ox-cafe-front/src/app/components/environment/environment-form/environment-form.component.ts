@@ -63,7 +63,7 @@ export class EnvironmentFormComponent implements OnInit, OnDestroy {
       this.state$.pipe(takeUntil(this.destroy$)).subscribe((state) => {
         if (state.status === LoadStatus.Success && state.data) {
           this.toastService.show(
-            `L'environnement ${state.data.name} est en cours de création`,
+            `L'environnement "${state.data.name}" est en cours de création`,
           );
           this.reset();
         } else if (state.status === LoadStatus.Error && state.error) {

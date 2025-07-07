@@ -14,17 +14,9 @@
         <strong>{{ environmentName }}</strong> ?
       </p>
     </div>
-    <div
-      class="lightbox-footer"
-      style="
-        display: flex;
-        justify-content: flex-end;
-        gap: 0.5rem;
-        padding-top: 1rem;
-      "
-    >
-      <button class="btn btn-secondary" (click)="onCancel()">Annuler</button>
+    <div class="lightbox-footer d-flex justify-content-end">
       <button class="btn oxiane-blue-btn me-2" (click)="onConfirm()">OK</button>
+      <button class="btn btn-secondary" (click)="onCancel()">Annuler</button>
     </div>
   </div>
 </div>

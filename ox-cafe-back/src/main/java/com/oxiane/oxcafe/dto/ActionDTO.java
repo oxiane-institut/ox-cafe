@@ -15,7 +15,6 @@
  */
 package com.oxiane.oxcafe.dto;
 
-import java.net.URI;
-
-public record ActionDTO(String action, URI uri, boolean shouldBeConfirmed) {
+public record ActionDTO(String rel, String href, String method, boolean enabled, String category,
+                        boolean shouldBeConfirmed) {
 }

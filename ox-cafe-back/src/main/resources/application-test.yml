@@ -1,0 +1,31 @@
+app:
+  version: @project.version@
+  name: OX-Cafe-Test
+
+server:
+  port: 8082
+
+spring:
+  datasource:
+    url: jdbc:h2:mem:testdb;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+  flyway:
+    enabled: false
+
+frontend:
+  origin: http://localhost:4200
+
+admincoder:
+  coderapibaseurl: http://localhost:8080/api
+  coderbaseurl: http://localhost:8080
+  baseorganisation: test-org
+  templateid: 123456

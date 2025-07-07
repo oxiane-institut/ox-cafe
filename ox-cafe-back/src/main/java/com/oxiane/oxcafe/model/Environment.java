@@ -274,36 +274,117 @@ public class Environment {
                 .build();
     }
 
-    public enum ActionTypes {
-        STOP("stop", false, Status.STOPPING),
-        START("start", false, Status.STOPPED),
-        DELETE("delete", true, Status.DELETED);
 
-        private final String action;
-        private final boolean shouldBeConfirmed;
-        private final Status status;
+    public enum Method {
+        GET("GET"),
+        POST("POST"),
+        PUT("PUT"),
+        DELETE("DELETE");
 
-        ActionTypes(String action, boolean shouldBeConfirmed, Status status) {
-            this.action = action;
-            this.shouldBeConfirmed = shouldBeConfirmed;
-            this.status = status;
+        private final String method;
+
+        Method(String method) {
+            this.method = method;
         }
 
-        public String getAction() {
-            return action;
-        }
-
-        public boolean shouldBeConfirmed() {
-            return shouldBeConfirmed;
-        }
-
-        public Status getStatus() {
-            return status;
+        public String getMethod() {
+            return method;
         }
 
         @Override
         public String toString() {
-            return action;
+            return method;
+        }
+    }
+
+    public enum CATEGORY {
+        LIFECYCLE("lifecycle"),
+        MANAGMENT("management"),
+        EXPORT("export");
+
+        private final String category;
+
+        CATEGORY(String category) {
+            this.category = category;
+        }
+
+        public String getCategory() {
+            return category;
+        }
+
+        @Override
+        public String toString() {
+            return category;
+        }
+    }
+
+    public enum REL {
+        START("start"),
+        STOP("stop"),
+        DELETE("delete"),
+        ADDTRAINEE("add-trainee"),
+        EXPORT("export");
+
+        private final String rel;
+
+        REL(String rel) {
+            this.rel = rel;
+        }
+
+        public String getRel() {
+            return rel;
+        }
+
+        @Override
+        public String toString() {
+            return rel;
+        }
+    }
+
+    public enum ActionTypes {
+        
+        START(REL.START, false, Method.PUT, CATEGORY.LIFECYCLE, "state?target=running"),
+        STOP(REL.STOP, false, Method.PUT, CATEGORY.LIFECYCLE, "state?target=stopped"),
+        DELETE(REL.DELETE, true, Method.PUT, CATEGORY.LIFECYCLE, "state?target=deleted"),
+        EXPORT(REL.EXPORT, false, Method.GET, CATEGORY.EXPORT, "export"),
+        ADDTRAINEE(REL.ADDTRAINEE, false, Method.POST, CATEGORY.MANAGMENT, "trainees/add");
+
+        private final REL rel;
+        private final boolean shouldBeConfirmed;
+        private final Method method;
+        private final CATEGORY category;
+        private final String urlEnd;
+
+        ActionTypes(REL rel, boolean shouldBeConfirmed, Method method, CATEGORY category, String urlEnd) {
+            this.rel = rel;
+            this.shouldBeConfirmed = shouldBeConfirmed;
+            this.method = method;
+            this.category = category;
+            this.urlEnd = urlEnd;
+        }
+
+        public String getUrlEnd() {
+            return urlEnd;
+        }
+
+        public String getCategory() {
+            return category.getCategory();
+        }
+
+        public String getRel() {
+            return rel.getRel();
+        }
+
+        public boolean isShouldBeConfirmed() {
+            return shouldBeConfirmed;
+        }
+
+        public String getMethod() {
+            return method.getMethod();
+        }
+
+        public boolean shouldBeConfirmed() {
+            return shouldBeConfirmed;
         }
 
     }

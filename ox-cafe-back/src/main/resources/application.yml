@@ -2,7 +2,8 @@ app.version: @project.version@
 app.name: OX-Cafe
 
 
-
+server:
+  port: 8081
 spring:
   config:
     import: optional:classpath:application-secrets.yml

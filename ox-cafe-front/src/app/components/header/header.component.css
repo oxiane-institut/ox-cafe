@@ -16,6 +16,15 @@
   flex-shrink: 0;
 }
 
+.logo {
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.logo:hover {
+  transform: scale(1.02);
+}
+
 .logo-small {
   max-width: 48px;
   height: auto;
