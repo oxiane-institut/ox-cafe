@@ -20,7 +20,7 @@ import com.oxiane.oxcafe.model.TraineeEnvironment;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 
-@Mapper(componentModel = "spring")
+@Mapper(componentModel = "spring", uses = {ActionMapper.class})
 public interface TraineeEnvironmentMapper {
     @Mapping(source = "actions", target = "actions")
     TraineeEnvironmentDTO toDto(TraineeEnvironment traineeEnvironment);

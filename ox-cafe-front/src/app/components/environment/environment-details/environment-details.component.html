@@ -98,7 +98,7 @@
 
               <!-- Bloc droit : actions -->
               <oxi-environment-actions
-                [actions]="env.actions"
+                [actions]="lifecycleActions"
                 [message]="env.name"
                 (actionTriggered)="executeAction($event)"
               >

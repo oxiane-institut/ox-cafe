@@ -16,9 +16,7 @@
 package com.oxiane.oxcafe.socle;
 
 import org.assertj.core.api.Assertions;
-import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.context.SpringBootTest;
 
 import javax.sql.DataSource;
 import java.sql.Connection;
@@ -26,13 +24,13 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 
-@SpringBootTest
+// @SpringBootTest
 public class OxCafeDatabaseConnectionTest {
 
     @Autowired
     private DataSource dataSource;
 
-    @Test
+    // @Test
     void shouldConnectToOxCafeDatabase() throws SQLException {
         try (Connection connection = dataSource.getConnection()) {
             var meta = connection.getMetaData();

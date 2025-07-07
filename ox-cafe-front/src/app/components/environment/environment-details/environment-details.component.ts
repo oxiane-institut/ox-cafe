@@ -101,9 +101,9 @@ export class EnvironmentDetailsComponent implements OnInit, OnDestroy {
       this.sendAction = action;
       this.confirmMessage = message;
       this.confirmAction = () =>
-        this.environmentActionService.executeAction(action.uri);
+        this.environmentActionService.executeAction(action);
     } else {
-      this.environmentActionService.executeAction(action.uri);
+      this.environmentActionService.executeAction(action);
     }
   }
 
@@ -154,6 +154,14 @@ export class EnvironmentDetailsComponent implements OnInit, OnDestroy {
 
     this.toastService.show(
       'Aucun environnement ajouté [en cours de développement]',
+    );
+  }
+
+  get lifecycleActions(): Action[] {
+    return (
+      this.environment()?.actions?.filter(
+        (action) => action.category === 'lifecycle',
+      ) ?? []
     );
   }
 }

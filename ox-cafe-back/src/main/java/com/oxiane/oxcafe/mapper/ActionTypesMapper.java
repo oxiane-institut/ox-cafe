@@ -19,6 +19,7 @@ import com.oxiane.oxcafe.model.Action;
 import com.oxiane.oxcafe.model.Environment;
 
 import java.net.URI;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Set;
 
@@ -29,15 +30,31 @@ public class ActionTypesMapper {
     private ActionTypesMapper() {
     }
 
-    public static List<Action> mapToEnvironmentActions(Set<Environment.ActionTypes> actionTypes, long environmentId) {
-        return actionTypes.stream()
-                .map(type -> new Action(type.getAction(), URI.create(BASE_PATH + "/" + environmentId + "/" + type.getAction()), type.shouldBeConfirmed()))
+
+    public static List<Action> mapToEnvironmentActions(Set<Environment.ActionTypes> enabledActionTypes, long environmentId) {
+        return Arrays.stream(Environment.ActionTypes.values())
+                .map(type -> new Action.Builder()
+                        .rel(type.getRel())
+                        .href(URI.create(BASE_PATH + "/" + environmentId + "/" + type.getUrlEnd()).toASCIIString())
+                        .method(type.getMethod())
+                        .enabled(enabledActionTypes.contains(type))
+                        .category(type.getCategory())
+                        .shouldBeConfirmed(type.isShouldBeConfirmed())
+                        .build())
                 .toList();
     }
 
-    public static List<Action> mapToTraineeEnvironmentActions(Set<Environment.ActionTypes> actionTypes, long environmentId, String traineeId) {
-        return actionTypes.stream()
-                .map(type -> new Action(type.getAction(), URI.create(BASE_PATH + "/" + environmentId + "/vm/" + traineeId + "/" + type.getAction()), type.shouldBeConfirmed()))
+    public static List<Action> mapToTraineeEnvironmentActions(Set<Environment.ActionTypes> enabledActionTypes, long environmentId, String traineeId) {
+        return Arrays.stream(Environment.ActionTypes.values())
+                .filter(type -> type.getCategory().equals(Environment.CATEGORY.LIFECYCLE.getCategory()))
+                .map(type -> new Action.Builder()
+                        .rel(type.getRel())
+                        .href(URI.create(BASE_PATH + "/" + environmentId + "/vm/" + traineeId + "/" + type.getUrlEnd()).toASCIIString())
+                        .method(type.getMethod())
+                        .enabled(enabledActionTypes.contains(type))
+                        .category(type.getCategory())
+                        .shouldBeConfirmed(type.isShouldBeConfirmed())
+                        .build())
                 .toList();
     }
 }

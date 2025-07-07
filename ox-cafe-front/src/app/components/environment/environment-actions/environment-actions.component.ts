@@ -17,11 +17,11 @@ export class EnvironmentActionsComponent {
   private environmentAction!: EnvironmentAction;
 
   hasAction(type: string): boolean {
-    return this.actions.some((a) => a.action === type);
+    return this.actions.some((a) => a.rel === type);
   }
 
   trigger(type: string) {
-    const action = this.actions.find((a) => a.action === type);
+    const action = this.actions.find((a) => a.rel === type);
     if (action) {
       this.environmentAction = {
         action,

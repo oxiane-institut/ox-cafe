@@ -20,6 +20,7 @@ import com.oxiane.oxcafe.model.*;
 import com.oxiane.oxcafe.service.platforms.impl.PlatformImpl;
 import org.springframework.stereotype.Component;
 
+import java.util.EnumSet;
 import java.util.List;
 import java.util.Map;
 
@@ -63,6 +64,8 @@ public class Platform {
     }
 
     public List<Action> getAvailableActions(Environment environment) {
+        EnumSet<Environment.ActionTypes> availableActionTypes = platformImpl.getAvailableActionTypesByStatus(environment.getStatus());
+
         return ActionTypesMapper.mapToEnvironmentActions(platformImpl.getAvailableActionTypesByStatus(environment.getStatus()), environment.getId());
     }
 

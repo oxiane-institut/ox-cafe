@@ -32,7 +32,7 @@ import org.mapstruct.Named;
 import java.util.List;
 import java.util.UUID;
 
-@Mapper(componentModel = "spring", uses = {TraineeMapper.class, DateMapper.class})
+@Mapper(componentModel = "spring", uses = {TraineeMapper.class, DateMapper.class, ActionMapper.class})
 public interface EnvironmentMapper {
     @Named("fixEnvironmentName")
     static String fixEnvironmentName(@NotNull String name) {
@@ -41,6 +41,7 @@ public interface EnvironmentMapper {
         return generateEnvironmentFixedName(name);
     }
 
+    @Named("generateEnvironmentFixedName")
     private static String generateEnvironmentFixedName(String base) {
         String uuid = UUID.randomUUID().toString().replace("-", "");
         return (base + "-" + uuid).substring(0, Constants.MAX_SIZE_ENVIRONMENT_NAME);
@@ -68,6 +69,7 @@ public interface EnvironmentMapper {
         }
     }
 
+    @Named("capitalize")
     private static String capitalize(String input) {
         if (input == null || input.isEmpty()) return input;
         return input.substring(0, 1).toUpperCase() + input.substring(1);

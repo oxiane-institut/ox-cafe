@@ -26,6 +26,7 @@ import org.mockito.MockedStatic;
 import org.mockito.Mockito;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 
 import java.time.LocalDate;
@@ -34,9 +35,9 @@ import java.util.Collections;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-
 @ExtendWith(SpringExtension.class)
-@SpringBootTest
+@SpringBootTest(classes = MapperTestConfig.class)
+@ActiveProfiles("test")
 class EnvironmentMapperTest {
 
     @Autowired
@@ -59,7 +60,6 @@ class EnvironmentMapperTest {
         env.setTrainees(Collections.emptyList());
         env.setRequesterName("Requester Name");
 
-        // Ajout des champs date/heure
         env.setStartDate(LocalDate.of(2025, 6, 4));
         env.setStartTime(LocalTime.of(14, 30));
 
@@ -77,7 +77,6 @@ class EnvironmentMapperTest {
         assertEquals(Environment.Status.COMPLETING, dto.getStatus());
         assertEquals("Requester Name", dto.getRequesterName());
 
-        // Vérification du mapping date/time
         assertEquals("2025-06-04", dto.getStartdate());
         assertEquals("14:30", dto.getStarttime());
     }
@@ -89,14 +88,12 @@ class EnvironmentMapperTest {
 
     @Test
     void shouldMapPayloadToEnvironmentEntity() {
-        // Préparer un payload
         EnvironmentPayload payload = new EnvironmentPayload();
-        payload.setName(" test env ");  // à nettoyer par fixEnvironmentName
+        payload.setName(" test env ");
         payload.setStartdate("2025-06-04");
         payload.setStarttime("14:30");
         payload.setTrainees(Collections.emptyList());
 
-        // Mock des méthodes statiques
         try (MockedStatic<PasswordGenerator> passwordMock = Mockito.mockStatic(PasswordGenerator.class);
              MockedStatic<UserContextService> securityMock = Mockito.mockStatic(UserContextService.class)) {
 
@@ -108,26 +105,20 @@ class EnvironmentMapperTest {
             Environment env = environmentMapper.toEntity(payload);
 
             assertNotNull(env);
-
             assertTrue(env.getName().startsWith(" test env"));
 
-            // Dates converties
             assertEquals(LocalDate.of(2025, 6, 4), env.getStartDate());
             assertEquals(LocalTime.of(14, 30), env.getStartTime());
 
-            // Passwords générés
             assertEquals("pass123", env.getRequesterPassword());
 
-            // Infos user
             assertEquals("user@example.com", env.getRequesterEmail());
 
             assertEquals("user name", env.getRequesterName());
 
-            // Champs ignorés (id et status)
             assertNull(env.getId());
-            assertNull(env.getStatus());
+            assertEquals(Environment.Status.UNFOUND, env.getStatus());
 
-            // Trainees traités par addTraineesPassword (ici liste vide)
             assertNotNull(env.getTrainees());
             assertTrue(env.getTrainees().isEmpty());
         }

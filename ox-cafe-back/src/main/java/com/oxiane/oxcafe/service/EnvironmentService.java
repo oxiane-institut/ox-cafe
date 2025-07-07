@@ -17,6 +17,7 @@ package com.oxiane.oxcafe.service;
 
 import com.oxiane.oxcafe.dto.EnvironmentDTO;
 import com.oxiane.oxcafe.dto.EnvironmentPayload;
+import com.oxiane.oxcafe.mapper.ActionMapper;
 import com.oxiane.oxcafe.mapper.EnvironmentMapper;
 import com.oxiane.oxcafe.model.ActionResponse;
 import com.oxiane.oxcafe.model.Environment;
@@ -38,10 +39,13 @@ public class EnvironmentService {
     private final EnvironmentRepository environmentRepository;
     private final Platform platform;
 
-    public EnvironmentService(EnvironmentMapper environmentMapper, EnvironmentRepository environmentRepository, Platform platform) {
+    private final ActionMapper actionMapper;
+
+    public EnvironmentService(EnvironmentMapper environmentMapper, EnvironmentRepository environmentRepository, Platform platform, ActionMapper actionMapper) {
         this.environmentMapper = environmentMapper;
         this.environmentRepository = environmentRepository;
         this.platform = platform;
+        this.actionMapper = actionMapper;
     }
 
     private Environment updateStatus(Environment env, Map<Long, Environment.Status> environmentStatusMap) {

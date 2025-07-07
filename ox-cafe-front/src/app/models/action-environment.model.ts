@@ -1,5 +1,8 @@
 export interface Action {
-  action: string;
-  uri: string;
+  rel: string;
+  href: string;
+  method: string;
+  enabled: boolean;
+  category: string;
   shouldBeConfirmed: boolean;
 }

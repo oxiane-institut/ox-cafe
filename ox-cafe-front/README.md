@@ -77,7 +77,7 @@ La configuration proposée fonctionne, elle peut être améliorée.
         }
 
         location /api/ {
-            proxy_pass http://localhost:8080/api/;
+            proxy_pass http://localhost:8081/api/;
             proxy_http_version 1.1;
 
                 proxy_set_header Host $host;
