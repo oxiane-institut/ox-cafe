@@ -16,9 +16,9 @@
 package com.oxiane.oxcafe.controller;
 
 import com.oxiane.oxcafe.dto.ActionResponseDTO;
-import com.oxiane.oxcafe.mapper.ActionResponseMapper;
 import com.oxiane.oxcafe.model.Environment;
 import com.oxiane.oxcafe.service.EnvironmentService;
+import com.oxiane.oxcafe.service.platforms.impl.coder.stategy.EnvironmentActionStrategyFactory;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
@@ -35,61 +35,32 @@ import org.springframework.web.bind.annotation.*;
 public class EnvironmentActionController {
 
     private final EnvironmentService environmentService;
+    private final EnvironmentActionStrategyFactory strategyFactory;
 
-    private final ActionResponseMapper actionResponseMapper;
-
-    public EnvironmentActionController(EnvironmentService environmentService, ActionResponseMapper actionResponseMapper) {
+    public EnvironmentActionController(EnvironmentService environmentService, EnvironmentActionStrategyFactory strategyFactory) {
         this.environmentService = environmentService;
-        this.actionResponseMapper = actionResponseMapper;
+        this.strategyFactory = strategyFactory;
     }
 
     @PutMapping("/{id}/state")
-    @Operation(summary = "Action on environment by id",
-            description = "Do action on the environment and trainee vms.")
-    @ApiResponses(value = {
-            @ApiResponse(responseCode = "202", description = "Action order has been send and accepted."),
-            @ApiResponse(responseCode = "400", description = "No environment found."),
-    })
-    public ResponseEntity<?> requestEnvironmentState(@PathVariable Long id, @RequestParam String target) {
+    public ResponseEntity<ActionResponseDTO> requestEnvironmentState(@PathVariable Long id, @RequestParam String target) {
         try {
             Environment.Status status = Environment.Status.valueOf(target.toUpperCase());
 
-            return switch (status) {
-                case RUNNING -> startEnvironmentById(id);
-                case STOPPED -> stopEnvironmentById(id);
-                case DELETED -> deleteEnvironmentById(id);
-                default -> ResponseEntity.status(HttpStatus.BAD_REQUEST).body("Unsupported state: " + target);
-            };
+            return strategyFactory.getStrategy(status)
+                    .map(strategy -> strategy.apply(id))
+                    .orElseGet(() -> getErrorResponseForUnsupportedState(target)
+                    );
+
         } catch (IllegalArgumentException e) {
-            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body("Invalid target state: " + target);
+            return getErrorResponseForUnsupportedState(target);
         }
     }
 
-    private ResponseEntity<?> stopEnvironmentById(Long id) {
-        return environmentService.stopEnvironmentById(id)
-                .map(actionResponse -> {
-                    ActionResponseDTO dto = actionResponseMapper.toDto(actionResponse);
-                    return ResponseEntity.status(HttpStatus.ACCEPTED).body(dto);
-                })
-                .orElseGet(() -> ResponseEntity.badRequest().build());
-    }
-
-    private ResponseEntity<?> startEnvironmentById(Long id) {
-        return environmentService.startEnvironmentById(id)
-                .map(actionResponse -> {
-                    ActionResponseDTO dto = actionResponseMapper.toDto(actionResponse);
-                    return ResponseEntity.status(HttpStatus.ACCEPTED).body(dto);
-                })
-                .orElseGet(() -> ResponseEntity.badRequest().build());
-    }
-
-    public ResponseEntity<?> deleteEnvironmentById(Long id) {
-        return environmentService.deleteEnvironmentById(id)
-                .map(actionResponse -> {
-                    ActionResponseDTO dto = actionResponseMapper.toDto(actionResponse);
-                    return ResponseEntity.status(HttpStatus.ACCEPTED).body(dto);
-                })
-                .orElseGet(() -> ResponseEntity.badRequest().build());
+    private ResponseEntity<ActionResponseDTO> getErrorResponseForUnsupportedState(String target) {
+        ActionResponseDTO dto = new ActionResponseDTO();
+        dto.setMessage("Unsupported state: " + target);
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(dto);
     }
 
     @PutMapping("/{idEnvironment}/vm/{idTraineeVM}/state")
@@ -99,7 +70,7 @@ public class EnvironmentActionController {
             @ApiResponse(responseCode = "202", description = "Action order has been send and accepted."),
             @ApiResponse(responseCode = "400", description = "No environment found."),
     })
-    public ResponseEntity<?> requestTraineeEnvironmentByIds(@PathVariable Long idEnvironment, @PathVariable String idTraineeVM, @RequestParam String target) {
+    public ResponseEntity<?> requestTraineeEnvironmentState(@PathVariable Long idEnvironment, @PathVariable String idTraineeVM, @RequestParam String target) {
         try {
             Environment.Status status = Environment.Status.valueOf(target.toUpperCase());
 
@@ -134,5 +105,5 @@ public class EnvironmentActionController {
                 .map(ResponseEntity::ok)
                 .orElseGet(() -> ResponseEntity.badRequest().build());
     }
-    
+
 }
