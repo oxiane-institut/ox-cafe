@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package com.oxiane.oxcafe.service.platforms.impl.coder.stategy;
+package com.oxiane.oxcafe.controller.stategy.trainee;
 
 import com.oxiane.oxcafe.dto.ActionResponseDTO;
 import com.oxiane.oxcafe.mapper.ActionResponseMapper;
@@ -25,25 +25,25 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Component;
 
 @Component
-public class DeleteEnvironmentStrategy implements EnvironmentActionStrategy {
+public class StopTraineeVmStrategy implements TraineeVmActionStrategy {
 
     private final EnvironmentService environmentService;
     private final ActionResponseMapper actionResponseMapper;
 
-    public DeleteEnvironmentStrategy(EnvironmentService environmentService, ActionResponseMapper actionResponseMapper) {
+    public StopTraineeVmStrategy(EnvironmentService environmentService, ActionResponseMapper actionResponseMapper) {
         this.environmentService = environmentService;
         this.actionResponseMapper = actionResponseMapper;
     }
 
     @Override
-    public ResponseEntity<ActionResponseDTO> apply(Long environmentId) {
-        return environmentService.deleteEnvironmentById(environmentId)
-                .map(response -> ResponseEntity.status(HttpStatus.ACCEPTED).body(actionResponseMapper.toDto(response)))
-                .orElseGet(() -> ResponseEntity.badRequest().build());
+    public Environment.Status getTargetStatus() {
+        return Environment.Status.STOPPED;
     }
 
     @Override
-    public Environment.Status getTargetStatus() {
-        return Environment.Status.DELETED;
+    public ResponseEntity<ActionResponseDTO> apply(Long idEnvironment, String idTraineeVM) {
+        return environmentService.stopTraineeVMById(idEnvironment, idTraineeVM)
+                .map(response -> ResponseEntity.status(HttpStatus.ACCEPTED).body(actionResponseMapper.toDto(response)))
+                .orElseGet(() -> ResponseEntity.badRequest().build());
     }
 }

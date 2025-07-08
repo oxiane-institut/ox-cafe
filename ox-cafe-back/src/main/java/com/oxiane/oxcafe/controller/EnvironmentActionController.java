@@ -15,13 +15,10 @@
  */
 package com.oxiane.oxcafe.controller;
 
+import com.oxiane.oxcafe.controller.stategy.env.EnvironmentActionStrategyFactory;
+import com.oxiane.oxcafe.controller.stategy.trainee.TraineeVmActionStrategyFactory;
 import com.oxiane.oxcafe.dto.ActionResponseDTO;
 import com.oxiane.oxcafe.model.Environment;
-import com.oxiane.oxcafe.service.EnvironmentService;
-import com.oxiane.oxcafe.service.platforms.impl.coder.stategy.EnvironmentActionStrategyFactory;
-import io.swagger.v3.oas.annotations.Operation;
-import io.swagger.v3.oas.annotations.responses.ApiResponse;
-import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -34,12 +31,12 @@ import org.springframework.web.bind.annotation.*;
 @Tag(name = "Environment actions", description = "Endpoints to manage actions on environments")
 public class EnvironmentActionController {
 
-    private final EnvironmentService environmentService;
     private final EnvironmentActionStrategyFactory strategyFactory;
+    private final TraineeVmActionStrategyFactory traineeVmActionStrategyFactory;
 
-    public EnvironmentActionController(EnvironmentService environmentService, EnvironmentActionStrategyFactory strategyFactory) {
-        this.environmentService = environmentService;
+    public EnvironmentActionController(EnvironmentActionStrategyFactory strategyFactory, TraineeVmActionStrategyFactory traineeVmActionStrategyFactory) {
         this.strategyFactory = strategyFactory;
+        this.traineeVmActionStrategyFactory = traineeVmActionStrategyFactory;
     }
 
     @PutMapping("/{id}/state")
@@ -57,53 +54,27 @@ public class EnvironmentActionController {
         }
     }
 
+    @PutMapping("/{idEnvironment}/vm/{idTraineeVM}/state")
+    public ResponseEntity<ActionResponseDTO> requestTraineeEnvironmentState(
+            @PathVariable Long idEnvironment,
+            @PathVariable String idTraineeVM,
+            @RequestParam String target) {
+
+        try {
+            Environment.Status status = Environment.Status.valueOf(target.toUpperCase());
+
+            return traineeVmActionStrategyFactory.getStrategy(status)
+                    .map(strategy -> strategy.apply(idEnvironment, idTraineeVM))
+                    .orElseGet(() -> getErrorResponseForUnsupportedState(target));
+        } catch (IllegalArgumentException e) {
+            return getErrorResponseForUnsupportedState(target);
+        }
+    }
+
     private ResponseEntity<ActionResponseDTO> getErrorResponseForUnsupportedState(String target) {
         ActionResponseDTO dto = new ActionResponseDTO();
         dto.setMessage("Unsupported state: " + target);
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(dto);
-    }
-
-    @PutMapping("/{idEnvironment}/vm/{idTraineeVM}/state")
-    @Operation(summary = "Action on trainee VM",
-            description = "Do action on the environment and trainee vms.")
-    @ApiResponses(value = {
-            @ApiResponse(responseCode = "202", description = "Action order has been send and accepted."),
-            @ApiResponse(responseCode = "400", description = "No environment found."),
-    })
-    public ResponseEntity<?> requestTraineeEnvironmentState(@PathVariable Long idEnvironment, @PathVariable String idTraineeVM, @RequestParam String target) {
-        try {
-            Environment.Status status = Environment.Status.valueOf(target.toUpperCase());
-
-            return switch (status) {
-                case RUNNING -> startTraineeEnvironmentByIds(idEnvironment, idTraineeVM);
-                case STOPPED -> stopTraineeEnvironmentByIds(idEnvironment, idTraineeVM);
-                case DELETED -> deleteTraineeEnvironmentByIds(idEnvironment, idTraineeVM);
-                default -> ResponseEntity.status(HttpStatus.BAD_REQUEST).body("Unsupported state: " + target);
-            };
-        } catch (IllegalArgumentException e) {
-            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body("Invalid target state: " + target);
-        }
-    }
-
-    public ResponseEntity<?> startTraineeEnvironmentByIds(Long idEnvironment, String idTraineeVM) {
-
-        return environmentService.startTraineeVMById(idEnvironment, idTraineeVM)
-                .map(ResponseEntity::ok)
-                .orElseGet(() -> ResponseEntity.badRequest().build());
-    }
-
-    public ResponseEntity<?> stopTraineeEnvironmentByIds(Long idEnvironment, String idTraineeVM) {
-
-        return environmentService.stopTraineeVMById(idEnvironment, idTraineeVM)
-                .map(ResponseEntity::ok)
-                .orElseGet(() -> ResponseEntity.badRequest().build());
-    }
-
-    public ResponseEntity<?> deleteTraineeEnvironmentByIds(Long idEnvironment, String idTraineeVM) {
-
-        return environmentService.deleteTraineeVMById(idEnvironment, idTraineeVM)
-                .map(ResponseEntity::ok)
-                .orElseGet(() -> ResponseEntity.badRequest().build());
     }
 
 }

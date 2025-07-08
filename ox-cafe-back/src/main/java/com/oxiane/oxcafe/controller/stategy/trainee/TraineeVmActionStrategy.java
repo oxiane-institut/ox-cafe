@@ -14,14 +14,14 @@
  * limitations under the License.
  */
 
-package com.oxiane.oxcafe.service.platforms.impl.coder.stategy;
+package com.oxiane.oxcafe.controller.stategy.trainee;
 
 import com.oxiane.oxcafe.dto.ActionResponseDTO;
 import com.oxiane.oxcafe.model.Environment;
 import org.springframework.http.ResponseEntity;
 
-public interface EnvironmentActionStrategy {
-    ResponseEntity<ActionResponseDTO> apply(Long environmentId);
-
+public interface TraineeVmActionStrategy {
     Environment.Status getTargetStatus();
+
+    ResponseEntity<ActionResponseDTO> apply(Long idEnvironment, String idTraineeVM);
 }
