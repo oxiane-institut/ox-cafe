@@ -1,12 +1,12 @@
 # Ox-cafe-back
 
-Le rôle du projet ox-cafe-back est de permettre de tranformer des actions utilisateur en ordres techniques envoyés aux
+Le rôle du projet ox-cafe-back est de permettre de transformer des actions utilisateur en ordres techniques envoyés aux
 codeurs.
 
 Il permet :
 
-- de récupérer les actions effectuées par l'utilisateur depuis le front, pour les tranformer en ordre d'actions
-  demandées aux codeurs (exemple création d'une nouvelle session de formartion).
+- de récupérer les actions effectuées par l'utilisateur depuis le front, pour les transformer en ordre d'actions
+  demandées aux codeurs (exemple création d'une nouvelle session de formation).
 - de récupérer des données stockées dans la base de données et les envoyer au front (par exemple la liste des formations
   actives ou passées)
 
