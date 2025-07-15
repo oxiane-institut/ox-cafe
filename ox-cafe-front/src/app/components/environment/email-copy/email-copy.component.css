@@ -1,0 +1,13 @@
+.password-mask {
+  cursor: pointer;
+  user-select: none;
+  color: #333; /* Couleur par défaut */
+  font-weight: bold;
+  letter-spacing: 0.3em;
+  transition: color 0.2s ease;
+}
+
+.password-mask:hover {
+  color: white; /* Devient blanc au survol */
+  text-decoration: none; /* Optionnel : pas de soulignement */
+}

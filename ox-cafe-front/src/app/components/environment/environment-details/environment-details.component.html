@@ -34,7 +34,7 @@
             <div class="section-detail">
               <i class="bi bi-envelope me-1"></i>
               <strong>Email :</strong>
-              {{ env.trainerEmail }}
+              <oxi-email-copy [email]="env.trainerEmail"></oxi-email-copy>
             </div>
             <div class="section-detail">
               <i class="bi bi-shield-lock me-1"></i>
@@ -53,8 +53,8 @@
             </div>
             <div class="section-detail">
               <i class="bi bi-envelope me-1"></i>
-              <strong>Email : </strong>
-              {{ env.requesterEmail }}
+              <strong>Email :</strong>
+              <oxi-email-copy [email]="env.requesterEmail"></oxi-email-copy>
             </div>
             <div class="section-detail">
               <i class="bi bi-shield-lock me-1"></i>
@@ -159,7 +159,7 @@
               <tr class="align-middle">
                 <td style="width: 21%">
                   <i class="bi bi-envelope me-1 ms-1"></i>
-                  {{ trainee.email }}
+                  <oxi-email-copy [email]="trainee.email"></oxi-email-copy>
                 </td>
                 <td style="width: 21%">
                   <i class="bi bi-shield-lock me-1"></i>

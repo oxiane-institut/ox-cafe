@@ -26,9 +26,9 @@ import {
   FormGroup,
   Validators,
 } from '@angular/forms';
-import { EnvironmentService } from '../../../services/environment.service';
 import { stricterEmailValidator } from '../../../validators/stricter-email.validator';
 import { ToastService } from '../../../services/toast.service';
+import { EmailCopyComponent } from '../email-copy/email-copy.component';
 
 @Component({
   selector: 'oxi-environment-details',
@@ -42,6 +42,7 @@ import { ToastService } from '../../../services/toast.service';
     PasswordCopyComponent,
     EnvironmentActionsComponent,
     ReactiveFormsModule,
+    EmailCopyComponent,
   ],
   templateUrl: './environment-details.component.html',
   styleUrl: './environment-details.component.css',
