@@ -38,13 +38,15 @@ public class EnvironmentService {
     private final EnvironmentMapper environmentMapper;
     private final EnvironmentRepository environmentRepository;
     private final Platform platform;
+    private final PdfService pdfService;
 
     private final ActionMapper actionMapper;
 
-    public EnvironmentService(EnvironmentMapper environmentMapper, EnvironmentRepository environmentRepository, Platform platform, ActionMapper actionMapper) {
+    public EnvironmentService(EnvironmentMapper environmentMapper, EnvironmentRepository environmentRepository, Platform platform, PdfService pdfService, ActionMapper actionMapper) {
         this.environmentMapper = environmentMapper;
         this.environmentRepository = environmentRepository;
         this.platform = platform;
+        this.pdfService = pdfService;
         this.actionMapper = actionMapper;
     }
 
@@ -153,5 +155,10 @@ public class EnvironmentService {
     public Optional<ActionResponse> deleteTraineeVMById(Long idEnvironment, String idTraineeVM) {
         return environmentRepository.findById(idEnvironment)
                 .map(env -> platform.deleteTraineeVMById(env, idTraineeVM));
+    }
+
+    public Optional<byte[]> getEnvironmentPDFById(Long idEnvironment) {
+        return environmentRepository.findById(idEnvironment)
+                .map(pdfService::generatePdfFromEnvironment);
     }
 }

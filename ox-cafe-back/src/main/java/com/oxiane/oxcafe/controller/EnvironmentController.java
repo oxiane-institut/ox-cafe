@@ -23,13 +23,16 @@ import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Optional;
 
 @RestController
 @RequestMapping("/api/environments")
@@ -85,6 +88,23 @@ public class EnvironmentController {
     public ResponseEntity<EnvironmentDTO> getEnvironmentById(@PathVariable Long id) {
         return environmentService.getEnvironmentDTOById(id)
                 .map(ResponseEntity::ok)
+                .orElseGet(() -> ResponseEntity.noContent().build());
+    }
+
+    @GetMapping(value = "/{id}", produces = MediaType.APPLICATION_PDF_VALUE)
+    @Operation(summary = "Télécharger l’environnement au format PDF")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "PDF généré avec succès."),
+            @ApiResponse(responseCode = "204", description = "Aucun environnement trouvé."),
+    })
+    public ResponseEntity<byte[]> getEnvironmentAsPdf(@PathVariable Long id) {
+        Optional<byte[]> optionalPdf = environmentService.getEnvironmentPDFById(id);
+
+        return optionalPdf
+                .map(pdf -> ResponseEntity.ok()
+                        .contentType(MediaType.APPLICATION_PDF)
+                        .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=environment-" + id + ".pdf")
+                        .body(pdf))
                 .orElseGet(() -> ResponseEntity.noContent().build());
     }
 
