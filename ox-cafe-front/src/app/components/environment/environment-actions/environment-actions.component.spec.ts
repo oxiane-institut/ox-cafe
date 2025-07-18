@@ -2,15 +2,14 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { EnvironmentActionsComponent } from './environment-actions.component';
 
-describe('EnvironmentActionsComponent', () => {
+describe('EnvironmentStateActionsComponent', () => {
   let component: EnvironmentActionsComponent;
   let fixture: ComponentFixture<EnvironmentActionsComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [EnvironmentActionsComponent]
-    })
-    .compileComponents();
+      imports: [EnvironmentActionsComponent],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(EnvironmentActionsComponent);
     component = fixture.componentInstance;
