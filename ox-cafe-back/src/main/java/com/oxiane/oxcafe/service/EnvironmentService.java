@@ -22,6 +22,8 @@ import com.oxiane.oxcafe.model.ActionResponse;
 import com.oxiane.oxcafe.model.Environment;
 import com.oxiane.oxcafe.repository.EnvironmentRepository;
 import com.oxiane.oxcafe.service.platforms.Platform;
+import com.oxiane.oxcafe.service.rendering.HtmlService;
+import com.oxiane.oxcafe.service.rendering.PdfService;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
