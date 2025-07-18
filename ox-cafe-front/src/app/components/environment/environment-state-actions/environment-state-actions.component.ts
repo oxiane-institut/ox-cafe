@@ -33,6 +33,7 @@ export class EnvironmentStateActionsComponent {
       stop: 'bi-stop-fill',
       delete: 'bi-trash-fill',
       'application/pdf': 'bi-file-pdf',
+      'text/html': 'bi-filetype-html',
     };
     return icons[type] || 'bi-question-circle';
   }

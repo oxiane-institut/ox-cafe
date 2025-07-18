@@ -323,7 +323,8 @@ public class Environment {
         STOP("stop"),
         DELETE("delete"),
         ADDTRAINEE("add-trainee"),
-        PDF("application/pdf");
+        PDF("application/pdf"),
+        HTML("text/html");
 
         private final String rel;
 
@@ -346,8 +347,9 @@ public class Environment {
         START(REL.START, false, Method.PUT, CATEGORY.LIFECYCLE, "/state?target=running"),
         STOP(REL.STOP, false, Method.PUT, CATEGORY.LIFECYCLE, "/state?target=stopped"),
         DELETE(REL.DELETE, true, Method.PUT, CATEGORY.LIFECYCLE, "/state?target=deleted"),
-        RENDERING(REL.PDF, false, Method.GET, CATEGORY.RENDERING, ""),
-        ADDTRAINEE(REL.ADDTRAINEE, false, Method.POST, CATEGORY.MANAGMENT, "/trainees/add");
+        PDF_RENDERING(REL.PDF, false, Method.GET, CATEGORY.RENDERING, ""),
+        HTML_RENDERING(REL.HTML, false, Method.GET, CATEGORY.RENDERING, ""),
+        ADD_TRAINEE(REL.ADDTRAINEE, false, Method.POST, CATEGORY.MANAGMENT, "/trainees/add");
 
         private final REL rel;
         private final boolean shouldBeConfirmed;

@@ -103,7 +103,24 @@ public class EnvironmentController {
         return optionalPdf
                 .map(pdf -> ResponseEntity.ok()
                         .contentType(MediaType.APPLICATION_PDF)
-                        .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=environment.pdf")
+                        .header(HttpHeaders.CONTENT_DISPOSITION, "inline; filename=environment-" + id + ".pdf")
+                        .body(pdf))
+                .orElseGet(() -> ResponseEntity.notFound().build());
+    }
+
+    @GetMapping(value = "/{id}", produces = MediaType.TEXT_HTML_VALUE)
+    @Operation(summary = "Télécharger l’environnement au format HTML")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "HTML généré avec succès."),
+            @ApiResponse(responseCode = "404", description = "Aucun environnement trouvé."),
+    })
+    public ResponseEntity<byte[]> getEnvironmentAsHtml(@PathVariable Long id) {
+        Optional<byte[]> optionalPdf = environmentService.getEnvironmentHtmlById(id);
+
+        return optionalPdf
+                .map(pdf -> ResponseEntity.ok()
+                        .contentType(MediaType.TEXT_HTML)
+                        .header(HttpHeaders.CONTENT_DISPOSITION, "inline; filename=environment-" + id + ".html")
                         .body(pdf))
                 .orElseGet(() -> ResponseEntity.notFound().build());
     }

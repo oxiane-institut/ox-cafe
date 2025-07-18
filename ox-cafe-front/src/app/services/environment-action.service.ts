@@ -38,10 +38,10 @@ export class EnvironmentActionService {
   }
 
   handleGet(action: Action) {
-    // 17/07/2à25 : pour l'instant, on n'a qu'un get de l'environnement pour avoir sa verion en PDF
+    // 17/07/2à25 : pour l'instant, on n'a qu'un get de l'environnement pour avoir sa verion en PDF et HTML
     console.log('GET', action.href);
 
-    const headers = new HttpHeaders({ Accept: 'application/pdf' });
+    const headers = new HttpHeaders({ Accept: action.rel });
 
     this.http
       .get(action.href, {
