@@ -17,12 +17,13 @@ package com.oxiane.oxcafe.service;
 
 import com.oxiane.oxcafe.dto.EnvironmentDTO;
 import com.oxiane.oxcafe.dto.EnvironmentPayload;
-import com.oxiane.oxcafe.mapper.ActionMapper;
 import com.oxiane.oxcafe.mapper.EnvironmentMapper;
 import com.oxiane.oxcafe.model.ActionResponse;
 import com.oxiane.oxcafe.model.Environment;
 import com.oxiane.oxcafe.repository.EnvironmentRepository;
 import com.oxiane.oxcafe.service.platforms.Platform;
+import com.oxiane.oxcafe.service.rendering.HtmlService;
+import com.oxiane.oxcafe.service.rendering.PdfService;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
@@ -38,14 +39,15 @@ public class EnvironmentService {
     private final EnvironmentMapper environmentMapper;
     private final EnvironmentRepository environmentRepository;
     private final Platform platform;
+    private final PdfService pdfService;
+    private final HtmlService htmlService;
 
-    private final ActionMapper actionMapper;
-
-    public EnvironmentService(EnvironmentMapper environmentMapper, EnvironmentRepository environmentRepository, Platform platform, ActionMapper actionMapper) {
+    public EnvironmentService(EnvironmentMapper environmentMapper, EnvironmentRepository environmentRepository, Platform platform, PdfService pdfService, HtmlService htmlService) {
         this.environmentMapper = environmentMapper;
         this.environmentRepository = environmentRepository;
         this.platform = platform;
-        this.actionMapper = actionMapper;
+        this.pdfService = pdfService;
+        this.htmlService = htmlService;
     }
 
     private Environment updateStatus(Environment env, Map<Long, Environment.Status> environmentStatusMap) {
@@ -153,5 +155,15 @@ public class EnvironmentService {
     public Optional<ActionResponse> deleteTraineeVMById(Long idEnvironment, String idTraineeVM) {
         return environmentRepository.findById(idEnvironment)
                 .map(env -> platform.deleteTraineeVMById(env, idTraineeVM));
+    }
+
+    public Optional<byte[]> getEnvironmentPDFById(Long idEnvironment) {
+        return getEnvironmentDTOById(idEnvironment)
+                .map(pdfService::generatePdfFromEnvironment);
+    }
+
+    public Optional<byte[]> getEnvironmentHtmlById(Long idEnvironment) {
+        return getEnvironmentDTOById(idEnvironment)
+                .map(htmlService::generateHtmlFromEnvironment);
     }
 }

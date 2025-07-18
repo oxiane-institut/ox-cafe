@@ -16,10 +16,6 @@ export class EnvironmentActionsComponent {
 
   private environmentAction!: EnvironmentAction;
 
-  hasAction(type: string): boolean {
-    return this.actions.some((a) => a.rel === type);
-  }
-
   trigger(type: string) {
     const action = this.actions.find((a) => a.rel === type);
     if (action) {
@@ -36,6 +32,8 @@ export class EnvironmentActionsComponent {
       start: 'bi-play-fill',
       stop: 'bi-stop-fill',
       delete: 'bi-trash-fill',
+      'application/pdf': 'bi-file-pdf',
+      'text/html': 'bi-filetype-html',
     };
     return icons[type] || 'bi-question-circle';
   }
@@ -45,6 +43,8 @@ export class EnvironmentActionsComponent {
       start: 'Démarrer',
       stop: 'Arrêter',
       delete: 'Supprimer',
+      'application/pdf': 'PDF',
+      'text/html': 'HTML',
     };
     return labels[type] || 'Action';
   }

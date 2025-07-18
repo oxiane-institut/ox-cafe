@@ -165,4 +165,12 @@ export class EnvironmentDetailsComponent implements OnInit, OnDestroy {
       ) ?? []
     );
   }
+
+  get renderingActions(): Action[] {
+    return (
+      this.environment()?.actions?.filter(
+        (action) => action.category === 'rendering',
+      ) ?? []
+    );
+  }
 }

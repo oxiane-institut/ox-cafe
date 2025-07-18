@@ -9,11 +9,6 @@ spring:
     import: optional:classpath:application-secrets.yml
   profiles:
     active: coder # coder fake
-  datasource:
-    url: ${DB_URL}
-    driver-class-name: org.postgresql.Driver
-    username: ${DB_ADMIN}
-    password: ${DB_ADMIN_PASS}
   jpa:
     hibernate:
       ddl-auto: update
@@ -32,10 +27,6 @@ spring:
     max-lifetime: 1800000
 frontend:
   origin: http://x.x.x.x
-admincoder:
-  coderapibaseurl: ${CODER_API_BASE_URL}
-  coderbaseurl: ${CODER_BASE_URL}
-  baseorganisation: ${CODER_BASE_ORGANISATION}
-  templateid: ${CODER_TEMPLATE_ID}
+
 
 

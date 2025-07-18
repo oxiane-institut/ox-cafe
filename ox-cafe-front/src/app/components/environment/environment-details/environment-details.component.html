@@ -115,6 +115,13 @@
               </div>
             }
           </oxi-details-section>
+          <!-- Bloc droit : actions -->
+          <oxi-environment-actions
+            [actions]="renderingActions"
+            [message]="env.name"
+            (actionTriggered)="executeAction($event)"
+          >
+          </oxi-environment-actions>
         </div>
       </div>
     </div>

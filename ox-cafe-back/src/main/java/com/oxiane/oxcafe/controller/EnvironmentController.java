@@ -23,13 +23,16 @@ import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Optional;
 
 @RestController
 @RequestMapping("/api/environments")
@@ -80,12 +83,46 @@ public class EnvironmentController {
             description = "Fetches a environment from the system.")
     @ApiResponses(value = {
             @ApiResponse(responseCode = "200", description = "Successfully retrieved the environment."),
-            @ApiResponse(responseCode = "204", description = "No environment found."),
+            @ApiResponse(responseCode = "404", description = "No environment found."),
     })
     public ResponseEntity<EnvironmentDTO> getEnvironmentById(@PathVariable Long id) {
         return environmentService.getEnvironmentDTOById(id)
                 .map(ResponseEntity::ok)
-                .orElseGet(() -> ResponseEntity.noContent().build());
+                .orElseGet(() -> ResponseEntity.notFound().build());
+    }
+
+    @GetMapping(value = "/{id}", produces = MediaType.APPLICATION_PDF_VALUE)
+    @Operation(summary = "Télécharger l’environnement au format PDF")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "PDF généré avec succès."),
+            @ApiResponse(responseCode = "404", description = "Aucun environnement trouvé."),
+    })
+    public ResponseEntity<byte[]> getEnvironmentAsPdf(@PathVariable Long id) {
+        Optional<byte[]> optionalPdf = environmentService.getEnvironmentPDFById(id);
+
+        return optionalPdf
+                .map(pdf -> ResponseEntity.ok()
+                        .contentType(MediaType.APPLICATION_PDF)
+                        .header(HttpHeaders.CONTENT_DISPOSITION, "inline; filename=environment-" + id + ".pdf")
+                        .body(pdf))
+                .orElseGet(() -> ResponseEntity.notFound().build());
+    }
+
+    @GetMapping(value = "/{id}", produces = MediaType.TEXT_HTML_VALUE)
+    @Operation(summary = "Télécharger l’environnement au format HTML")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "HTML généré avec succès."),
+            @ApiResponse(responseCode = "404", description = "Aucun environnement trouvé."),
+    })
+    public ResponseEntity<byte[]> getEnvironmentAsHtml(@PathVariable Long id) {
+        Optional<byte[]> optionalPdf = environmentService.getEnvironmentHtmlById(id);
+
+        return optionalPdf
+                .map(pdf -> ResponseEntity.ok()
+                        .contentType(MediaType.TEXT_HTML)
+                        .header(HttpHeaders.CONTENT_DISPOSITION, "inline; filename=environment-" + id + ".html")
+                        .body(pdf))
+                .orElseGet(() -> ResponseEntity.notFound().build());
     }
 
 }

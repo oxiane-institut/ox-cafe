@@ -1,0 +1,124 @@
+<!--
+  ~ Copyright 2025 OXiane Institut
+  ~
+  ~ Licensed under the Apache License, Version 2.0 (the "License");
+  ~ you may not use this file except in compliance with the License.
+  ~ You may obtain a copy of the License at
+  ~
+  ~      http://www.apache.org/licenses/LICENSE-2.0
+  ~
+  ~ Unless required by applicable law or agreed to in writing, software
+  ~ distributed under the License is distributed on an "AS IS" BASIS,
+  ~ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  ~ See the License for the specific language governing permissions and
+  ~ limitations under the License.
+  -->
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8"/>
+    <style>
+        body {
+          font-family: Arial, sans-serif;
+          font-size: 12px;
+          margin: 30px;
+          color: #000;
+        }
+        h1, h2 {
+          color: #2155aa;
+          margin-bottom: 0.5rem;
+        }
+        .section {
+          margin-bottom: 20px;
+          padding: 15px;
+          background-color: #bec8e2;
+          border-radius: 6px;
+        }
+        .section-title {
+          font-weight: bold;
+          font-size: 16px;
+          margin-bottom: 10px;
+        }
+        .section-detail {
+          margin-top: 6px;
+        }
+        .field-label {
+          font-weight: bold;
+        }
+        a {
+          color: #2155aa;
+          text-decoration: none;
+        }
+        a:hover {
+          text-decoration: underline;
+        }
+        table {
+          width: 100%;
+          border-collapse: collapse;
+          margin-top: 10px;
+        }
+        th, td {
+          border: 1px solid #ccc;
+          padding: 6px 10px;
+          text-align: left;
+          vertical-align: middle;
+        }
+        th {
+          background-color: #e4eaf5;
+          color: #2155aa;
+        }
+        tr:nth-child(even) {
+          background-color: rgb(190, 200, 226);
+        }
+        tr:nth-child(odd) {
+          background-color: rgb(223, 228, 241);
+        }
+    </style>
+</head>
+<body>
+
+<h1>Environnement "__ENV_NAME__"</h1>
+
+<div class="section">
+    <div class="section-title">Formateur 🎓</div>
+    <div><span class="field-label">Nom :</span> __TRAINER_NAME__</div>
+    <div class="section-detail"><span class="field-label">Email :</span> __TRAINER_EMAIL__</div>
+    <div class="section-detail"><span class="field-label">Mot de passe :</span> __TRAINER_PASSWORD__</div>
+</div>
+
+<div class="section">
+    <div class="section-title">Initiateur 👤</div>
+    <div><span class="field-label">Nom :</span> __REQUESTER_NAME__</div>
+    <div class="section-detail"><span class="field-label">Email :</span> __REQUESTER_EMAIL__</div>
+    <div class="section-detail"><span class="field-label">Mot de passe :</span> __REQUESTER_PASSWORD__</div>
+</div>
+
+<div class="section">
+    <div class="section-title">Détails techniques 🛠️</div>
+    <div><span class="field-label">Début :</span> __START_DATETIME__</div>
+    <div class="section-detail"><span class="field-label">Durée :</span> __DURATION__ __DURATION_UNIT__</div>
+    <div class="section-detail"><span class="field-label">Type :</span> __TYPE__</div>
+    <div class="section-detail">
+        <span class="field-label">Plateforme :</span>
+        <a href="__URL__" target="_blank">__URL__</a>
+    </div>
+</div>
+
+<h2>Environnements Stagiaires</h2>
+
+<table>
+    <thead>
+    <tr>
+        <th>Email</th>
+        <th>Mot de passe</th>
+        <th>URL VM</th>
+    </tr>
+    </thead>
+    <tbody>
+    __TRAINEES_ROWS__
+    </tbody>
+</table>
+
+</body>
+</html>

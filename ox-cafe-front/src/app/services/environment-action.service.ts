@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { BehaviorSubject, catchError, map, Observable, of } from 'rxjs';
 import { ActionStatus } from '../models/enums/action-state.enum';
 import { ActionState } from '../models/types/action-state.model';
@@ -37,15 +37,29 @@ export class EnvironmentActionService {
     handler(action);
   }
 
-  // Exemple des handlers (à adapter à ton cas)
   handleGet(action: Action) {
-    // code pour GET
+    // 17/07/2à25 : pour l'instant, on n'a qu'un get de l'environnement pour avoir sa verion en PDF et HTML
     console.log('GET', action.href);
-    // Appelle ici ta requête HTTP GET, etc.
+
+    const headers = new HttpHeaders({ Accept: action.rel });
+
+    this.http
+      .get(action.href, {
+        headers,
+        responseType: 'blob',
+      })
+      .subscribe({
+        next: (blob) => {
+          const fileURL = URL.createObjectURL(blob);
+          window.open(fileURL, '_blank'); // 👈 Ouvre le PDF dans un nouvel onglet
+        },
+        error: (err) => {
+          console.error('Erreur lors du téléchargement du PDF', err);
+        },
+      });
   }
 
   handlePost(action: Action) {
-    // code pour POST
     console.log('POST', action.href);
 
     this.http
@@ -93,7 +107,6 @@ export class EnvironmentActionService {
 
   handleDelete(action: Action) {
     console.log('DELETE', action.href);
-    // Appelle ta requête HTTP DELETE
   }
 
   handleDefault(action: Action) {
