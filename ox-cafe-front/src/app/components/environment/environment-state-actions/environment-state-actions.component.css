@@ -1,0 +1,33 @@
+.btn-circle {
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: none;
+  background-color: #2155aa;
+  color: white;
+  border-radius: 50%; /* ✅ Rendu rond */
+  transition: background-color 0.2s ease;
+  font-weight: bold;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.btn-little-circle {
+  width: 40px;
+  height: 40px;
+}
+
+.btn-circle:hover {
+  background-color: #1a448a;
+}
+
+button:disabled {
+  border: none !important;
+  pointer-events: none;
+}
+
+.button-container {
+  display: flex;
+  gap: 0.5rem;
+}

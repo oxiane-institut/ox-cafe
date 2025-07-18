@@ -18,7 +18,7 @@ import { ConfirmActionDialogComponent } from '../../confirm-action-dialog/confir
 import { DetailsSectionComponent } from '../details-section/details-section.component';
 import { StateDisplayComponent } from '../state-display/state-display.component';
 import { PasswordCopyComponent } from '../password-copy/password-copy.component';
-import { EnvironmentActionsComponent } from '../environment-actions/environment-actions.component';
+import { EnvironmentStateActionsComponent } from '../environment-state-actions/environment-state-actions.component';
 import { EnvironmentAction } from '../../../models/types/environment-action.model';
 import {
   ReactiveFormsModule,
@@ -40,7 +40,7 @@ import { EmailCopyComponent } from '../email-copy/email-copy.component';
     ConfirmActionDialogComponent,
     DetailsSectionComponent,
     PasswordCopyComponent,
-    EnvironmentActionsComponent,
+    EnvironmentStateActionsComponent,
     ReactiveFormsModule,
     EmailCopyComponent,
   ],
@@ -162,6 +162,14 @@ export class EnvironmentDetailsComponent implements OnInit, OnDestroy {
     return (
       this.environment()?.actions?.filter(
         (action) => action.category === 'lifecycle',
+      ) ?? []
+    );
+  }
+
+  get renderingActions(): Action[] {
+    return (
+      this.environment()?.actions?.filter(
+        (action) => action.category === 'rendering',
       ) ?? []
     );
   }

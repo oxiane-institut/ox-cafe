@@ -300,7 +300,7 @@ public class Environment {
     public enum CATEGORY {
         LIFECYCLE("lifecycle"),
         MANAGMENT("management"),
-        EXPORT("export");
+        RENDERING("rendering");
 
         private final String category;
 
@@ -323,7 +323,7 @@ public class Environment {
         STOP("stop"),
         DELETE("delete"),
         ADDTRAINEE("add-trainee"),
-        EXPORT("export");
+        PDF("application/pdf");
 
         private final String rel;
 
@@ -342,12 +342,12 @@ public class Environment {
     }
 
     public enum ActionTypes {
-        
-        START(REL.START, false, Method.PUT, CATEGORY.LIFECYCLE, "state?target=running"),
-        STOP(REL.STOP, false, Method.PUT, CATEGORY.LIFECYCLE, "state?target=stopped"),
-        DELETE(REL.DELETE, true, Method.PUT, CATEGORY.LIFECYCLE, "state?target=deleted"),
-        EXPORT(REL.EXPORT, false, Method.GET, CATEGORY.EXPORT, "export"),
-        ADDTRAINEE(REL.ADDTRAINEE, false, Method.POST, CATEGORY.MANAGMENT, "trainees/add");
+
+        START(REL.START, false, Method.PUT, CATEGORY.LIFECYCLE, "/state?target=running"),
+        STOP(REL.STOP, false, Method.PUT, CATEGORY.LIFECYCLE, "/state?target=stopped"),
+        DELETE(REL.DELETE, true, Method.PUT, CATEGORY.LIFECYCLE, "/state?target=deleted"),
+        RENDERING(REL.PDF, false, Method.GET, CATEGORY.RENDERING, ""),
+        ADDTRAINEE(REL.ADDTRAINEE, false, Method.POST, CATEGORY.MANAGMENT, "/trainees/add");
 
         private final REL rel;
         private final boolean shouldBeConfirmed;
@@ -381,10 +381,6 @@ public class Environment {
 
         public String getMethod() {
             return method.getMethod();
-        }
-
-        public boolean shouldBeConfirmed() {
-            return shouldBeConfirmed;
         }
 
     }

@@ -16,7 +16,7 @@
 
 package com.oxiane.oxcafe.service;
 
-import com.oxiane.oxcafe.model.Environment;
+import com.oxiane.oxcafe.dto.EnvironmentDTO;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.stereotype.Service;
 import org.xhtmlrenderer.pdf.ITextRenderer;
@@ -26,10 +26,10 @@ import java.nio.charset.StandardCharsets;
 
 @Service
 public class PdfService {
-    public byte[] generatePdfFromEnvironment(Environment env) {
+    public byte[] generatePdfFromEnvironment(EnvironmentDTO environmentDTO) {
         try {
             String template = loadTemplate("templates/environment-template.html");
-            String filledHtml = fillTemplate(template, env);
+            String filledHtml = fillTemplate(template, environmentDTO);
 
             ByteArrayOutputStream baos = new ByteArrayOutputStream();
             ITextRenderer renderer = new ITextRenderer();
@@ -56,39 +56,35 @@ public class PdfService {
         }
     }
 
-    private String fillTemplate(String template, Environment env) {
+    private String fillTemplate(String template, EnvironmentDTO environmentDTO) {
         // Exemple simple de remplacement, adapte selon ton objet
         return template
-                .replace("__ENV_NAME__", env.getName())
-                .replace("__TRAINER_NAME__", env.getTrainerName())
-                .replace("__TRAINER_EMAIL__", env.getTrainerEmail())
-                .replace("__TRAINER_PASSWORD__", env.getTrainerPassword())
-                .replace("__REQUESTER_NAME__", env.getRequesterName())
-                .replace("__REQUESTER_EMAIL__", env.getRequesterEmail())
-                .replace("__REQUESTER_PASSWORD__", env.getRequesterPassword())
-                .replace("__START_DATETIME__", env.getStartTime().toString())
-                .replace("__DURATION__", String.valueOf(env.getDuration()))
-                .replace("__DURATION_UNIT__", env.getDurationUnit())
-                .replace("__TYPE__", env.getType())
-                .replace("__STATUS__", env.getStatus().toString())
-                //.replace("__URL__", env.getUrl())
-                .replace("__RELEASE__", env.getRelease())
-                // Pour les stagiaires, il faut générer un tableau HTML, voici un exemple minimal :
-                .replace("__TRAINEES_ROWS__", buildTraineesRows(env));
+                .replace("__ENV_NAME__", environmentDTO.getName())
+                .replace("__TRAINER_NAME__", environmentDTO.getTrainerName())
+                .replace("__TRAINER_EMAIL__", environmentDTO.getTrainerEmail())
+                .replace("__TRAINER_PASSWORD__", environmentDTO.getTrainerPassword())
+                .replace("__REQUESTER_NAME__", environmentDTO.getRequesterName())
+                .replace("__REQUESTER_EMAIL__", environmentDTO.getRequesterEmail())
+                .replace("__REQUESTER_PASSWORD__", environmentDTO.getRequesterPassword())
+                .replace("__START_DATETIME__", environmentDTO.getStartdate() + " à " + environmentDTO.getStarttime())
+                .replace("__DURATION__", String.valueOf(environmentDTO.getDuration()))
+                .replace("__DURATION_UNIT__", environmentDTO.getDurationUnit())
+                .replace("__TYPE__", environmentDTO.getType())
+                .replace("__URL__", environmentDTO.getUrl().toString())
+                .replace("__TRAINEES_ROWS__", buildTraineesRows(environmentDTO));
     }
 
-    private String buildTraineesRows(Environment env) {
+    private String buildTraineesRows(EnvironmentDTO environmentDTO) {
         StringBuilder sb = new StringBuilder();
-        env.getTrainees().forEach(t -> {
+        environmentDTO.getTrainees().forEach(t -> {
             sb.append("<tr>")
                     .append("<td>").append(t.getEmail()).append("</td>")
                     .append("<td>").append(t.getPassword()).append("</td>");
 
             if (t.getTraineeEnvironment() != null) {
-                sb.append("<td><a href='").append(t.getTraineeEnvironment().getUrl()).append("'>Accès</a></td>")
-                        .append("<td>").append(t.getTraineeEnvironment().getStatus()).append("</td>");
+                sb.append("<td><a href='").append(t.getTraineeEnvironment().url()).append("'>Accès</a></td>");
             } else {
-                sb.append("<td>-</td><td>-</td>");
+                sb.append("<td>-</td>");
             }
             sb.append("</tr>");
         });

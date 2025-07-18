@@ -83,19 +83,19 @@ public class EnvironmentController {
             description = "Fetches a environment from the system.")
     @ApiResponses(value = {
             @ApiResponse(responseCode = "200", description = "Successfully retrieved the environment."),
-            @ApiResponse(responseCode = "204", description = "No environment found."),
+            @ApiResponse(responseCode = "404", description = "No environment found."),
     })
     public ResponseEntity<EnvironmentDTO> getEnvironmentById(@PathVariable Long id) {
         return environmentService.getEnvironmentDTOById(id)
                 .map(ResponseEntity::ok)
-                .orElseGet(() -> ResponseEntity.noContent().build());
+                .orElseGet(() -> ResponseEntity.notFound().build());
     }
 
     @GetMapping(value = "/{id}", produces = MediaType.APPLICATION_PDF_VALUE)
     @Operation(summary = "Télécharger l’environnement au format PDF")
     @ApiResponses(value = {
             @ApiResponse(responseCode = "200", description = "PDF généré avec succès."),
-            @ApiResponse(responseCode = "204", description = "Aucun environnement trouvé."),
+            @ApiResponse(responseCode = "404", description = "Aucun environnement trouvé."),
     })
     public ResponseEntity<byte[]> getEnvironmentAsPdf(@PathVariable Long id) {
         Optional<byte[]> optionalPdf = environmentService.getEnvironmentPDFById(id);
@@ -103,9 +103,9 @@ public class EnvironmentController {
         return optionalPdf
                 .map(pdf -> ResponseEntity.ok()
                         .contentType(MediaType.APPLICATION_PDF)
-                        .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=environment-" + id + ".pdf")
+                        .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=environment.pdf")
                         .body(pdf))
-                .orElseGet(() -> ResponseEntity.noContent().build());
+                .orElseGet(() -> ResponseEntity.notFound().build());
     }
 
 }

@@ -158,7 +158,7 @@ public class EnvironmentService {
     }
 
     public Optional<byte[]> getEnvironmentPDFById(Long idEnvironment) {
-        return environmentRepository.findById(idEnvironment)
+        return getEnvironmentDTOById(idEnvironment)
                 .map(pdfService::generatePdfFromEnvironment);
     }
 }

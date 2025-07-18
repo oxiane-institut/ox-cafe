@@ -97,12 +97,12 @@
               </div>
 
               <!-- Bloc droit : actions -->
-              <oxi-environment-actions
+              <oxi-environment-state-actions
                 [actions]="lifecycleActions"
                 [message]="env.name"
                 (actionTriggered)="executeAction($event)"
               >
-              </oxi-environment-actions>
+              </oxi-environment-state-actions>
             </div>
             @if (!isUnfoundEnvironment()) {
               <div>
@@ -115,6 +115,13 @@
               </div>
             }
           </oxi-details-section>
+          <!-- Bloc droit : actions -->
+          <oxi-environment-state-actions
+            [actions]="renderingActions"
+            [message]="env.name"
+            (actionTriggered)="executeAction($event)"
+          >
+          </oxi-environment-state-actions>
         </div>
       </div>
     </div>
@@ -187,12 +194,12 @@
                 <td>
                   @if (trainee.traineeEnvironment) {
                     <!-- Bloc droit : actions -->
-                    <oxi-environment-actions
+                    <oxi-environment-state-actions
                       [actions]="trainee.traineeEnvironment.actions"
                       [message]="'stagiaire'"
                       (actionTriggered)="executeAction($event)"
                     >
-                    </oxi-environment-actions>
+                    </oxi-environment-state-actions>
                   }
                 </td>
               </tr>

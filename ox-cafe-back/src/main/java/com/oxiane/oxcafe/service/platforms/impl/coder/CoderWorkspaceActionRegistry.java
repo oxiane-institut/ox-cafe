@@ -28,9 +28,13 @@ public final class CoderWorkspaceActionRegistry {
     static {
         ACTIONS_BY_STATUS.put(Environment.Status.PENDING, EnumSet.noneOf(Environment.ActionTypes.class));
         ACTIONS_BY_STATUS.put(Environment.Status.STARTING, EnumSet.noneOf(Environment.ActionTypes.class));
-        ACTIONS_BY_STATUS.put(Environment.Status.RUNNING, EnumSet.of(Environment.ActionTypes.STOP, Environment.ActionTypes.DELETE));
+        ACTIONS_BY_STATUS.put(Environment.Status.RUNNING, EnumSet.of(Environment.ActionTypes.STOP
+                , Environment.ActionTypes.DELETE
+                , Environment.ActionTypes.RENDERING));
         ACTIONS_BY_STATUS.put(Environment.Status.STOPPING, EnumSet.noneOf(Environment.ActionTypes.class));
-        ACTIONS_BY_STATUS.put(Environment.Status.STOPPED, EnumSet.of(Environment.ActionTypes.START, Environment.ActionTypes.DELETE));
+        ACTIONS_BY_STATUS.put(Environment.Status.STOPPED, EnumSet.of(Environment.ActionTypes.START
+                , Environment.ActionTypes.DELETE
+                , Environment.ActionTypes.RENDERING));
         ACTIONS_BY_STATUS.put(Environment.Status.FAILED, EnumSet.of(Environment.ActionTypes.DELETE));
         ACTIONS_BY_STATUS.put(Environment.Status.CANCELING, EnumSet.noneOf(Environment.ActionTypes.class));
         ACTIONS_BY_STATUS.put(Environment.Status.CANCELED, EnumSet.of(Environment.ActionTypes.DELETE));

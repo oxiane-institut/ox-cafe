@@ -1,0 +1,15 @@
+<div class="button-container justify-content-end">
+  @for (action of actions; track action) {
+    <button
+      class="btn btn-sm"
+      (click)="trigger(action.rel)"
+      [title]="getActionLabel(action.rel)"
+      [disabled]="!action.enabled"
+    >
+      <i
+        class="bi btn-circle btn-little-circle"
+        [ngClass]="getActionIcon(action.rel)"
+      ></i>
+    </button>
+  }
+</div>
