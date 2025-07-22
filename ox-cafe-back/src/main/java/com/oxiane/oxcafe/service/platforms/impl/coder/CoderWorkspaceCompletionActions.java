@@ -65,6 +65,19 @@ class CoderWorkspaceCompletionActions {
         return environment;
     }
 
+    private List<TemplateDTO> getTemplates(String environmentName, String token) {
+        try {
+            URI uri = new URI(UrlBuilder.resolveBaseUrl(coderApiBaseUrl, environmentName))
+                    .resolve("organizations/")
+                    .resolve(baseOrganisation + "/")
+                    .resolve("templates");
+
+            return coderApiClient.getTemplates(uri, token);
+        } catch (URISyntaxException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
     private List<WorkspaceDTO> createTraineeWorkspaces(List<Trainee> trainees, String workspaceName, String token, TemplateDTO template) {
 
         logger.info("Creating workspaces for trainees in workspace: {}", workspaceName);
@@ -95,17 +108,5 @@ class CoderWorkspaceCompletionActions {
         return coderApiClient.createWorkspace(createWorkspaceRequestDTO, workspaceName, user.getUsername(), token);
     }
 
-    private List<TemplateDTO> getTemplates(String environmentName, String token) {
-        try {
-            URI uri = new URI(UrlBuilder.resolveBaseUrl(coderApiBaseUrl, environmentName))
-                    .resolve("organizations/")
-                    .resolve(baseOrganisation + "/")
-                    .resolve("templates");
-
-            return coderApiClient.getTemplates(uri, token);
-        } catch (URISyntaxException e) {
-            throw new RuntimeException(e);
-        }
-    }
 
 }

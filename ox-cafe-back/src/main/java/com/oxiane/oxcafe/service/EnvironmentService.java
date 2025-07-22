@@ -69,12 +69,10 @@ public class EnvironmentService {
         List<Environment> allEnvironments = environmentRepository.findAll();
         Map<Long, Environment.Status> statusMap = platform.getStatus(allEnvironments);
 
-        // Mise à jour des statuts pour tous les environnements
         List<Environment> updatedEnvironments = allEnvironments.stream()
                 .map(env -> updateStatus(env, statusMap))
                 .toList();
 
-        // Séparer les groupes
         List<Environment> presentEnvironments = updatedEnvironments.stream()
                 .filter(env -> env.getStatus() != Environment.Status.UNFOUND)
                 .sorted(byStartDateAscending())
@@ -86,8 +84,7 @@ public class EnvironmentService {
                 .sorted(byStartDateDescending())
                 .toList()
                 : List.of();
-
-        // Fusionner les deux groupes
+        
         return Stream.concat(presentEnvironments.stream(), absentEnvironments.stream())
                 .map(environmentMapper::toDto)
                 .toList();

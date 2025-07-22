@@ -18,6 +18,7 @@ package com.oxiane.oxcafe.controller;
 import com.oxiane.oxcafe.controller.stategy.env.EnvironmentActionStrategyFactory;
 import com.oxiane.oxcafe.controller.stategy.trainee.TraineeVmActionStrategyFactory;
 import com.oxiane.oxcafe.dto.ActionResponseDTO;
+import com.oxiane.oxcafe.dto.AddTraineeDTO;
 import com.oxiane.oxcafe.model.Environment;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.http.HttpStatus;
@@ -75,6 +76,13 @@ public class EnvironmentActionController {
         ActionResponseDTO dto = new ActionResponseDTO();
         dto.setMessage("Unsupported state: " + target);
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(dto);
+    }
+
+    @PostMapping("/{idEnvironment}/trainees/add")
+    public ResponseEntity<ActionResponseDTO> requestTraineeAdding(@PathVariable Long idEnvironment, @RequestBody AddTraineeDTO addTraineeDTO) {
+        ActionResponseDTO dto = new ActionResponseDTO();
+        dto.setMessage(addTraineeDTO.getEmail());
+        return ResponseEntity.status(HttpStatus.ACCEPTED).body(dto);
     }
 
 }

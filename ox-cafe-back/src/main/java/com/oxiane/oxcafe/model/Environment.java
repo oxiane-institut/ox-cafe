@@ -299,7 +299,7 @@ public class Environment {
 
     public enum CATEGORY {
         LIFECYCLE("lifecycle"),
-        MANAGMENT("management"),
+        MANAGEMENT("management"),
         RENDERING("rendering");
 
         private final String category;
@@ -322,7 +322,7 @@ public class Environment {
         START("start"),
         STOP("stop"),
         DELETE("delete"),
-        ADDTRAINEE("add-trainee"),
+        ADD_TRAINEE("add-trainee"),
         PDF("application/pdf"),
         HTML("text/html");
 
@@ -349,7 +349,7 @@ public class Environment {
         DELETE(REL.DELETE, true, Method.PUT, CATEGORY.LIFECYCLE, "/state?target=deleted"),
         PDF_RENDERING(REL.PDF, false, Method.GET, CATEGORY.RENDERING, ""),
         HTML_RENDERING(REL.HTML, false, Method.GET, CATEGORY.RENDERING, ""),
-        ADD_TRAINEE(REL.ADDTRAINEE, false, Method.POST, CATEGORY.MANAGMENT, "/trainees/add");
+        ADD_TRAINEE(REL.ADD_TRAINEE, false, Method.POST, CATEGORY.MANAGEMENT, "/trainees/add");
 
         private final REL rel;
         private final boolean shouldBeConfirmed;

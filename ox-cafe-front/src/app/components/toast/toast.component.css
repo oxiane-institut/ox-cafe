@@ -10,7 +10,7 @@
   font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
   font-size: 16px;
   max-width: 360px; /* largeur max */
-  min-width: 200px; /* largeur min */
+  min-width: 20px; /* largeur min */
   width: max-content; /* largeur dynamique selon contenu */
   word-wrap: break-word;
   overflow: hidden;

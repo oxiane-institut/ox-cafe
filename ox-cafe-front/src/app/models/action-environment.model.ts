@@ -5,4 +5,5 @@ export interface Action {
   enabled: boolean;
   category: string;
   shouldBeConfirmed: boolean;
+  content?: any;
 }

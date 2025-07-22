@@ -29,6 +29,7 @@ import {
 import { stricterEmailValidator } from '../../../validators/stricter-email.validator';
 import { ToastService } from '../../../services/toast.service';
 import { EmailCopyComponent } from '../email-copy/email-copy.component';
+import { TraineeAddingComponent } from "../trainee-adding/trainee-adding.component";
 
 @Component({
   selector: 'oxi-environment-details',
@@ -43,7 +44,8 @@ import { EmailCopyComponent } from '../email-copy/email-copy.component';
     EnvironmentActionsComponent,
     ReactiveFormsModule,
     EmailCopyComponent,
-  ],
+    TraineeAddingComponent
+],
   templateUrl: './environment-details.component.html',
   styleUrl: './environment-details.component.css',
 })
@@ -170,6 +172,14 @@ export class EnvironmentDetailsComponent implements OnInit, OnDestroy {
     return (
       this.environment()?.actions?.filter(
         (action) => action.category === 'rendering',
+      ) ?? []
+    );
+  }
+
+  get managementActions(): Action[] {
+    return (
+      this.environment()?.actions?.filter(
+        (action) => action.category === 'management',
       ) ?? []
     );
   }

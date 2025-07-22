@@ -51,7 +51,7 @@ export class EnvironmentActionService {
       .subscribe({
         next: (blob) => {
           const fileURL = URL.createObjectURL(blob);
-          window.open(fileURL, '_blank'); // 👈 Ouvre le PDF dans un nouvel onglet
+          window.open(fileURL, '_blank');
         },
         error: (err) => {
           console.error('Erreur lors du téléchargement du PDF', err);
@@ -60,10 +60,10 @@ export class EnvironmentActionService {
   }
 
   handlePost(action: Action) {
-    console.log('POST', action.href);
+    console.log('POST', action);
 
     this.http
-      .post<ActionResponseDTO>(action.href, {})
+      .post<ActionResponseDTO>(action.href, action.content)
       .pipe(
         map((response: ActionResponseDTO): ActionState => {
           this.toastService.show(response.message);
