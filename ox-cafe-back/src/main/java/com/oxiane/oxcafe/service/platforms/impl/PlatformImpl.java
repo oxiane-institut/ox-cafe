@@ -15,10 +15,7 @@
  */
 package com.oxiane.oxcafe.service.platforms.impl;
 
-import com.oxiane.oxcafe.model.ActionResponse;
-import com.oxiane.oxcafe.model.Environment;
-import com.oxiane.oxcafe.model.TraineeEnvironment;
-import com.oxiane.oxcafe.model.UserSettings;
+import com.oxiane.oxcafe.model.*;
 
 import java.util.EnumSet;
 import java.util.List;
@@ -54,4 +51,6 @@ public interface PlatformImpl {
     ActionResponse deleteTraineeVMById(Environment environment, String idTraineeVM);
 
     UserSettings getCurrentUserSettings();
+
+    Environment addTraineeToEnvironment(Environment environment, Trainee trainee);
 }

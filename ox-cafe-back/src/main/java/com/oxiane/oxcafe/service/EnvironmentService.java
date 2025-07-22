@@ -17,13 +17,17 @@ package com.oxiane.oxcafe.service;
 
 import com.oxiane.oxcafe.dto.EnvironmentDTO;
 import com.oxiane.oxcafe.dto.EnvironmentPayload;
+import com.oxiane.oxcafe.exception.ApiException;
 import com.oxiane.oxcafe.mapper.EnvironmentMapper;
 import com.oxiane.oxcafe.model.ActionResponse;
 import com.oxiane.oxcafe.model.Environment;
+import com.oxiane.oxcafe.model.Trainee;
 import com.oxiane.oxcafe.repository.EnvironmentRepository;
 import com.oxiane.oxcafe.service.platforms.Platform;
 import com.oxiane.oxcafe.service.rendering.HtmlService;
 import com.oxiane.oxcafe.service.rendering.PdfService;
+import com.oxiane.oxcafe.utils.PasswordGenerator;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
@@ -84,7 +88,7 @@ public class EnvironmentService {
                 .sorted(byStartDateDescending())
                 .toList()
                 : List.of();
-        
+
         return Stream.concat(presentEnvironments.stream(), absentEnvironments.stream())
                 .map(environmentMapper::toDto)
                 .toList();
@@ -162,5 +166,30 @@ public class EnvironmentService {
     public Optional<byte[]> getEnvironmentHtmlById(Long idEnvironment) {
         return getEnvironmentDTOById(idEnvironment)
                 .map(htmlService::generateHtmlFromEnvironment);
+    }
+
+    public Optional<ActionResponse> addTraineeToEnvironment(Long idEnvironment, String email) {
+        return environmentRepository.findById(idEnvironment)
+                .map(env -> {
+                            Trainee trainee = new Trainee(email, PasswordGenerator.generatePasswordFromEmail(email));
+
+                            if (env.getTrainees().stream().anyMatch(t -> t.getEmail().equals(trainee.getEmail()))) {
+                                throw new ApiException(HttpStatus.BAD_REQUEST.value(), "L'environnement stagiaire lié à l'email " + trainee.getEmail() + " existe déjà");
+                            }
+
+                            env.addTrainee(trainee);
+                            environmentRepository.save(env);
+                            platform.addTraineeToEnvironment(env, trainee);
+
+                            return new ActionResponse.Builder()
+                                    .platformId(env.getPlatformId())
+                                    .requestedAction("addTrainee")
+                                    .status("created")
+                                    .message("L'environnement stagiaire lié à l'email " + trainee.getEmail() + " a été créé avec succès")
+                                    .build();
+                        }
+                ).or(() -> {
+                    throw new ApiException(HttpStatus.NOT_FOUND.value(), "Environment non trouvé");
+                });
     }
 }

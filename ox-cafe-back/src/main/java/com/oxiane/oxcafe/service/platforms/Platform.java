@@ -93,4 +93,8 @@ public class Platform {
     public UserSettings getCurrentUserSettings() {
         return platformImpl.getCurrentUserSettings();
     }
+
+    public Environment addTraineeToEnvironment(Environment env, Trainee trainee) {
+        return platformImpl.addTraineeToEnvironment(env, trainee);
+    }
 }

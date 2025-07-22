@@ -24,12 +24,12 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Component;
 
 @Component
-public class StartTraineeVmStrategy implements TraineeVmActionStrategy {
+public class StartTraineeStrategy implements TraineeActionStrategy {
 
     private final EnvironmentService environmentService;
     private final ActionResponseMapper actionResponseMapper;
 
-    public StartTraineeVmStrategy(EnvironmentService environmentService, ActionResponseMapper actionResponseMapper) {
+    public StartTraineeStrategy(EnvironmentService environmentService, ActionResponseMapper actionResponseMapper) {
         this.environmentService = environmentService;
         this.actionResponseMapper = actionResponseMapper;
     }

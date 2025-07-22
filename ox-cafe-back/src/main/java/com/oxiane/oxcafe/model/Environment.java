@@ -140,6 +140,10 @@ public class Environment {
         );
     }
 
+    public void addTrainee(Trainee trainee) {
+        trainees.add(trainee);
+    }
+
     public String getRequesterEmail() {
         return requesterEmail;
     }
