@@ -14,10 +14,10 @@ import { EnvironmentAction } from '../../../models/types/environment-action.mode
 @Component({
   selector: 'oxi-trainee-adding',
   imports: [ReactiveFormsModule],
-  templateUrl: './trainee-adding.component.html',
-  styleUrl: './trainee-adding.component.css',
+  templateUrl: './add-trainee-form.component.html',
+  styleUrl: './add-trainee-form.component.css',
 })
-export class TraineeAddingComponent {
+export class AddTraineeFormComponent {
   environmentId = input<number>(0);
 
   @Input() actions: Action[] = [];

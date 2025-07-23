@@ -33,8 +33,6 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.Optional;
-
 @RestController
 @RequestMapping("/api/environments")
 @PreAuthorize("hasRole('OWNER')")
@@ -102,11 +100,10 @@ public class EnvironmentActionController {
                     .orElse("Invalid input"));
             return ResponseEntity.badRequest().body(dto);
         }
-        
+
         try {
-            Optional<ActionResponse> actionResponse = environmentService.addTraineeToEnvironment(idEnvironment, addTraineeDTO.getEmail());
-            if (actionResponse.isEmpty()) throw new ApiException(HttpStatus.BAD_REQUEST.value(), "erreur inconnue");
-            return ResponseEntity.ok(actionResponseMapper.toDto(actionResponse.get()));
+            ActionResponse actionResponse = environmentService.addTraineeToEnvironment(idEnvironment, addTraineeDTO.getEmail());
+            return ResponseEntity.ok(actionResponseMapper.toDto(actionResponse));
         } catch (ApiException exp) {
             dto.setMessage(exp.getMessage());
             return ResponseEntity.status(exp.getStatusCode()).body(dto);

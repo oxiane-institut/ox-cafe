@@ -29,7 +29,7 @@ import {
 import { stricterEmailValidator } from '../../../validators/stricter-email.validator';
 import { ToastService } from '../../../services/toast.service';
 import { EmailCopyComponent } from '../email-copy/email-copy.component';
-import { TraineeAddingComponent } from "../trainee-adding/trainee-adding.component";
+import { AddTraineeFormComponent } from '../add-trainee-form/add-trainee-form.component';
 
 @Component({
   selector: 'oxi-environment-details',
@@ -44,8 +44,8 @@ import { TraineeAddingComponent } from "../trainee-adding/trainee-adding.compone
     EnvironmentActionsComponent,
     ReactiveFormsModule,
     EmailCopyComponent,
-    TraineeAddingComponent
-],
+    AddTraineeFormComponent,
+  ],
   templateUrl: './environment-details.component.html',
   styleUrl: './environment-details.component.css',
 })
@@ -55,6 +55,7 @@ export class EnvironmentDetailsComponent implements OnInit, OnDestroy {
 
   traineeForm!: FormGroup;
   showConfirmDialog = false;
+  showAddTraineeForm = false;
 
   sendAction!: Action;
   state$: Observable<ActionState>;
@@ -117,6 +118,10 @@ export class EnvironmentDetailsComponent implements OnInit, OnDestroy {
 
   reloadEnvironmentDetails(): void {
     this.refreshRequested.emit();
+  }
+
+  changeAddTraineeFormView() {
+    this.showAddTraineeForm = !this.showAddTraineeForm;
   }
 
   showHideDto(): void {

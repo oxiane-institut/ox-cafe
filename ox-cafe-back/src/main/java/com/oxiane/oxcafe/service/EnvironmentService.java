@@ -167,29 +167,35 @@ public class EnvironmentService {
         return getEnvironmentDTOById(idEnvironment)
                 .map(htmlService::generateHtmlFromEnvironment);
     }
+    
+    public ActionResponse addTraineeToEnvironment(Long idEnvironment, String email) {
+        Environment environment = environmentRepository.findById(idEnvironment)
+                .orElseThrow(() -> new ApiException(HttpStatus.NOT_FOUND.value(), "Environment non trouvé"));
 
-    public Optional<ActionResponse> addTraineeToEnvironment(Long idEnvironment, String email) {
-        return environmentRepository.findById(idEnvironment)
-                .map(env -> {
-                            Trainee trainee = new Trainee(email, PasswordGenerator.generatePasswordFromEmail(email));
+        Trainee trainee = new Trainee(email, PasswordGenerator.generatePasswordFromEmail(email));
 
-                            if (env.getTrainees().stream().anyMatch(t -> t.getEmail().equals(trainee.getEmail()))) {
-                                throw new ApiException(HttpStatus.BAD_REQUEST.value(), "L'environnement stagiaire lié à l'email " + trainee.getEmail() + " existe déjà");
-                            }
+        ensureTraineeIsUnique(environment, trainee);
 
-                            env.addTrainee(trainee);
-                            environmentRepository.save(env);
-                            platform.addTraineeToEnvironment(env, trainee);
+        environment.addTrainee(trainee);
+        environmentRepository.save(environment);
 
-                            return new ActionResponse.Builder()
-                                    .platformId(env.getPlatformId())
-                                    .requestedAction("addTrainee")
-                                    .status("created")
-                                    .message("L'environnement stagiaire lié à l'email " + trainee.getEmail() + " a été créé avec succès")
-                                    .build();
-                        }
-                ).or(() -> {
-                    throw new ApiException(HttpStatus.NOT_FOUND.value(), "Environment non trouvé");
-                });
+        platform.addTraineeToEnvironment(environment, trainee);
+
+        return new ActionResponse.Builder()
+                .platformId(environment.getPlatformId())
+                .requestedAction("addTrainee")
+                .status("created")
+                .message("L'environnement stagiaire lié à l'email " + trainee.getEmail() + " a été créé avec succès")
+                .build();
+    }
+
+    private void ensureTraineeIsUnique(Environment env, Trainee trainee) {
+        boolean exists = env.getTrainees().stream()
+                .anyMatch(t -> t.getEmail().equalsIgnoreCase(trainee.getEmail()));
+
+        if (exists) {
+            throw new ApiException(HttpStatus.BAD_REQUEST.value(),
+                    "L'environnement stagiaire lié à l'email " + trainee.getEmail() + " existe déjà");
+        }
     }
 }
