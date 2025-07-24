@@ -65,6 +65,21 @@ class CoderWorkspaceCompletionActions {
         return environment;
     }
 
+    private List<TemplateDTO> getTemplates(String environmentName, String token) {
+        logger.info("Creating templates for environmentName: {}", environmentName);
+
+        try {
+            URI uri = new URI(UrlBuilder.resolveBaseUrl(coderApiBaseUrl, environmentName))
+                    .resolve("organizations/")
+                    .resolve(baseOrganisation + "/")
+                    .resolve("templates");
+
+            return coderApiClient.getTemplates(uri, token);
+        } catch (URISyntaxException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
     private List<WorkspaceDTO> createTraineeWorkspaces(List<Trainee> trainees, String workspaceName, String token, TemplateDTO template) {
 
         logger.info("Creating workspaces for trainees in workspace: {}", workspaceName);
@@ -95,17 +110,14 @@ class CoderWorkspaceCompletionActions {
         return coderApiClient.createWorkspace(createWorkspaceRequestDTO, workspaceName, user.getUsername(), token);
     }
 
-    private List<TemplateDTO> getTemplates(String environmentName, String token) {
-        try {
-            URI uri = new URI(UrlBuilder.resolveBaseUrl(coderApiBaseUrl, environmentName))
-                    .resolve("organizations/")
-                    .resolve(baseOrganisation + "/")
-                    .resolve("templates");
 
-            return coderApiClient.getTemplates(uri, token);
-        } catch (URISyntaxException e) {
-            throw new RuntimeException(e);
-        }
+    public WorkspaceDTO addWorkspaceToEnvironment(Environment environment, Trainee trainee) {
+        logger.info("Add workspace for environmentName: {} {}", environment.getName(), trainee.getEmail());
+
+        String token = coderUserService.getInitiatorCoderToken(environment);
+        String workspaceName = environment.getName();
+        List<TemplateDTO> templates = getTemplates(workspaceName, token);
+
+        return createTraineeWorkspace(trainee, workspaceName, token, templates.stream().findFirst().orElseThrow());
     }
-
 }

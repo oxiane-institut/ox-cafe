@@ -1,16 +1,14 @@
 <div class="container mt-5">
-  <div
-    class="d-flex justify-content-center align-items-center gap-2"
-    (click)="showHideDto()"
+  <h2
+    class="m-0 oxiane-blue d-flex align-items-center justify-content-center gap-2 mt-5"
   >
-    <h2 class="m-0 oxiane-blue">LISTE DES ENVIRONNEMENTS</h2>
-    <img
-      src="recharger.png"
-      alt="Recharger"
-      style="width: 24px; height: 24px; cursor: pointer"
-      (click)="reloadData(); $event.stopPropagation()"
-    />
-  </div>
+    <span (click)="showHideDto()">LISTE DES ENVIRONNEMENTS</span>
+    <i
+      class="bi text-secondary reload-icon bi-arrow-clockwise"
+      title="Recharger la liste des environnements"
+      (click)="reloadData()"
+    ></i>
+  </h2>
 
   <div class="checkbox-wrapper">
     <label class="checkbox-label">

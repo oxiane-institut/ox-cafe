@@ -26,3 +26,12 @@
 .env-card {
   display: flex;
 }
+
+.reload-icon {
+  cursor: pointer;
+  transition: transform 0.2s ease-in-out;
+}
+
+.reload-icon:hover {
+  transform: scale(1.1);
+}

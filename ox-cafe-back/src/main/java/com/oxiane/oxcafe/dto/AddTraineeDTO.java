@@ -13,14 +13,30 @@
  *  See the License for the specific language governing permissions and
  *  limitations under the License.
  */
-package com.oxiane.oxcafe.controller.stategy.trainee;
+package com.oxiane.oxcafe.dto;
 
-import com.oxiane.oxcafe.dto.ActionResponseDTO;
-import com.oxiane.oxcafe.model.Environment;
-import org.springframework.http.ResponseEntity;
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
 
-public interface TraineeVmActionStrategy {
-    Environment.Status getTargetStatus();
+public class AddTraineeDTO {
 
-    ResponseEntity<ActionResponseDTO> apply(Long idEnvironment, String idTraineeVM);
+    @Email(message = "Trainee email must be valid")
+    @NotBlank(message = "Trainee email is required")
+    private String email;
+
+    public AddTraineeDTO() {
+    }
+
+    public AddTraineeDTO(String email) {
+        this.email = email;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
 }

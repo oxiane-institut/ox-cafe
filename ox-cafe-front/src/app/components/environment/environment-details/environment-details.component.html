@@ -1,15 +1,15 @@
 @if (environment(); as env) {
-  <div class="d-flex justify-content-center align-items-center gap-2">
-    <h2 class="m-0 oxiane-blue" (click)="showHideDto()">
-      ENVIRONNEMENT "{{ env.name }}"
-    </h2>
-    <img
-      src="recharger.png"
-      alt="Recharger"
-      style="width: 24px; height: 24px; cursor: pointer"
+  <h2
+    class="m-0 oxiane-blue d-flex align-items-center justify-content-center gap-2"
+    (click)="showHideDto()"
+  >
+    ENVIRONNEMENT "{{ env.name }}"
+    <i
+      class="bi bi-arrow-clockwise text-secondary reload-icon"
+      title="Recharger l'environnement"
       (click)="reloadEnvironmentDetails(); $event.stopPropagation()"
-    />
-  </div>
+    ></i>
+  </h2>
   @if (isShowingDto()) {
     <pre>{{ env | json }}</pre>
   }
@@ -85,7 +85,6 @@
               {{ env.type }}
             </div>
             <div class="d-flex justify-content-between align-items-center">
-              <!-- Bloc gauche : état -->
               <div class="flex-grow-1">
                 <div class="state-line">
                   <strong></strong>
@@ -96,7 +95,6 @@
                 </div>
               </div>
 
-              <!-- Bloc droit : actions -->
               <oxi-environment-actions
                 [actions]="lifecycleActions"
                 [message]="env.name"
@@ -115,7 +113,7 @@
               </div>
             }
           </oxi-details-section>
-          <!-- Bloc droit : actions -->
+
           <oxi-environment-actions
             [actions]="renderingActions"
             [message]="env.name"
@@ -127,27 +125,24 @@
     </div>
   </div>
 
-  <h3 class="text-center oxiane-blue mt-5">ENVIRONNEMENTS STAGIAIRES</h3>
-
-  <form
-    [formGroup]="traineeForm"
-    (ngSubmit)="addTraineeVM()"
-    class="trainee-form-inline"
+  <h3
+    class="m-0 oxiane-blue d-flex align-items-center justify-content-center gap-2 mt-5"
   >
-    <h5 class="text-center oxiane-blue">
-      + Ajouter un environnement stagiaire
-    </h5>
-    <input
-      type="email"
-      formControlName="email"
-      placeholder="Email du stagiaire"
-      class="trainee-input"
-    />
-    <button type="submit" [disabled]="traineeForm.invalid" class="trainee-btn">
-      Ajouter
-    </button>
-  </form>
-
+    ENVIRONNEMENTS STAGIAIRES
+    <i
+      class="bi bi-plus text-secondary reload-icon"
+      title="Ajouter un environnement stagiaire"
+      (click)="changeAddTraineeFormView()"
+    ></i>
+  </h3>
+  @if (showAddTraineeForm) {
+    <oxi-trainee-adding
+      [environmentId]="env.id"
+      [actions]="managementActions"
+      (actionTriggered)="executeAction($event)"
+    >
+    </oxi-trainee-adding>
+  }
   <div class="card mt-4">
     <div class="card-body">
       <div class="table-responsive">

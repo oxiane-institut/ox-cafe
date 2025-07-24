@@ -23,10 +23,7 @@ import com.oxiane.oxcafe.dto.coder.responses.WorkspaceDTO;
 import com.oxiane.oxcafe.dto.coder.responses.WorkspacesDTO;
 import com.oxiane.oxcafe.exception.ApiException;
 import com.oxiane.oxcafe.mapper.ActionTypesMapper;
-import com.oxiane.oxcafe.model.ActionResponse;
-import com.oxiane.oxcafe.model.Environment;
-import com.oxiane.oxcafe.model.TraineeEnvironment;
-import com.oxiane.oxcafe.model.UserSettings;
+import com.oxiane.oxcafe.model.*;
 import com.oxiane.oxcafe.service.platforms.impl.PlatformImpl;
 import com.oxiane.oxcafe.utils.ActionMessageGenerator;
 import com.oxiane.oxcafe.utils.TrigramGenerator;
@@ -261,6 +258,12 @@ public class CoderPlatformImpl implements PlatformImpl {
         )).orElseGet(() -> new UserSettings("OXC", "no@email.fr"));
     }
 
+    @Override
+    public Environment addTraineeToEnvironment(Environment env, Trainee trainee) {
+        coderWorkspaceCompletionActions.addWorkspaceToEnvironment(env, trainee);
+        return env;
+    }
+
     private ActionResponse performAction(Environment environment, Environment.ActionTypes actionType) {
         boolean environmentActionPerformed = false;
 
@@ -345,31 +348,7 @@ public class CoderPlatformImpl implements PlatformImpl {
             return actionResponseBuilder
                     .message("Erreur lors de l'action sur la VM Stagiaire : " + e.getBody()).build();
         }
-
-//        coderApiClient.postActionToWorkspace(
-//                actionType.getRel()
-//                , environment.getName()
-//                , traineeEnvironmentId
-//                , initiatorCoderToken);
-//        return environment;
-
-
-//        if (CoderWorkspaceActionRegistry.isActionAllowed(currentStatus, actionType)) {
-//            try {
-//                coderApiClient.postActionToWorkspace(
-//                        actionType.getRel(),
-//                        PARENT_WORKSPACE_NAME,
-//                        environment.getPlatformId(),
-//                        UserContextService.getCurrentUserToken());
-//                return true;
-//            } catch (ApiException e) {
-//                logger.info("ERROR '{}' : Action '{}' on environment '{}' with status '{}' : '{}'", e.getStatusCode(), actionType, environment.getName(), currentStatus, e.getBody());
-//            }
-//        } else {
-//            logger.info("Action '{}' is not allowed for environment '{}' with status '{}'", actionType, environment.getName(), currentStatus);
-//        }
     }
-
 
     private Environment.Status getWorkspaceStatus(String workspaceName, String traineeEnvironmentId, String token) {
 

@@ -23,7 +23,7 @@
 }
 
 button:disabled {
-  border: none !important;
+  border-color: transparent;
   pointer-events: none;
 }
 

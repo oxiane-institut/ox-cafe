@@ -33,6 +33,7 @@ public final class CoderWorkspaceActionRegistry {
                         , Environment.ActionTypes.DELETE
                         , Environment.ActionTypes.PDF_RENDERING
                         , Environment.ActionTypes.HTML_RENDERING
+                        , Environment.ActionTypes.ADD_TRAINEE
                 )
         );
         ACTIONS_BY_STATUS.put(Environment.Status.STOPPING, EnumSet.noneOf(Environment.ActionTypes.class));

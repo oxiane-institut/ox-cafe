@@ -16,13 +16,21 @@
 package com.oxiane.oxcafe.controller;
 
 import com.oxiane.oxcafe.controller.stategy.env.EnvironmentActionStrategyFactory;
-import com.oxiane.oxcafe.controller.stategy.trainee.TraineeVmActionStrategyFactory;
+import com.oxiane.oxcafe.controller.stategy.trainee.TraineeActionStrategyFactory;
 import com.oxiane.oxcafe.dto.ActionResponseDTO;
+import com.oxiane.oxcafe.dto.AddTraineeDTO;
+import com.oxiane.oxcafe.exception.ApiException;
+import com.oxiane.oxcafe.mapper.ActionResponseMapper;
+import com.oxiane.oxcafe.model.ActionResponse;
 import com.oxiane.oxcafe.model.Environment;
+import com.oxiane.oxcafe.service.EnvironmentService;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
+import org.springframework.context.support.DefaultMessageSourceResolvable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -32,20 +40,24 @@ import org.springframework.web.bind.annotation.*;
 public class EnvironmentActionController {
 
     private final EnvironmentActionStrategyFactory strategyFactory;
-    private final TraineeVmActionStrategyFactory traineeVmActionStrategyFactory;
+    private final TraineeActionStrategyFactory traineeActionStrategyFactory;
+    private final EnvironmentService environmentService;
+    private final ActionResponseMapper actionResponseMapper;
 
-    public EnvironmentActionController(EnvironmentActionStrategyFactory strategyFactory, TraineeVmActionStrategyFactory traineeVmActionStrategyFactory) {
+    public EnvironmentActionController(EnvironmentActionStrategyFactory strategyFactory, TraineeActionStrategyFactory traineeActionStrategyFactory, EnvironmentService environmentService, ActionResponseMapper actionResponseMapper) {
         this.strategyFactory = strategyFactory;
-        this.traineeVmActionStrategyFactory = traineeVmActionStrategyFactory;
+        this.traineeActionStrategyFactory = traineeActionStrategyFactory;
+        this.environmentService = environmentService;
+        this.actionResponseMapper = actionResponseMapper;
     }
 
-    @PutMapping("/{id}/state")
-    public ResponseEntity<ActionResponseDTO> requestEnvironmentState(@PathVariable Long id, @RequestParam String target) {
+    @PutMapping("/{idEnvironment}/state")
+    public ResponseEntity<ActionResponseDTO> requestEnvironmentState(@PathVariable Long idEnvironment, @RequestParam String target) {
         try {
             Environment.Status status = Environment.Status.valueOf(target.toUpperCase());
 
             return strategyFactory.getStrategy(status)
-                    .map(strategy -> strategy.apply(id))
+                    .map(strategy -> strategy.apply(idEnvironment))
                     .orElseGet(() -> getErrorResponseForUnsupportedState(target)
                     );
 
@@ -54,7 +66,7 @@ public class EnvironmentActionController {
         }
     }
 
-    @PutMapping("/{idEnvironment}/vm/{idTraineeVM}/state")
+    @PutMapping("/{idEnvironment}/trainees/{idTraineeVM}/state")
     public ResponseEntity<ActionResponseDTO> requestTraineeEnvironmentState(
             @PathVariable Long idEnvironment,
             @PathVariable String idTraineeVM,
@@ -63,7 +75,7 @@ public class EnvironmentActionController {
         try {
             Environment.Status status = Environment.Status.valueOf(target.toUpperCase());
 
-            return traineeVmActionStrategyFactory.getStrategy(status)
+            return traineeActionStrategyFactory.getStrategy(status)
                     .map(strategy -> strategy.apply(idEnvironment, idTraineeVM))
                     .orElseGet(() -> getErrorResponseForUnsupportedState(target));
         } catch (IllegalArgumentException e) {
@@ -75,6 +87,28 @@ public class EnvironmentActionController {
         ActionResponseDTO dto = new ActionResponseDTO();
         dto.setMessage("Unsupported state: " + target);
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(dto);
+    }
+
+    @PostMapping("/{idEnvironment}/trainees/add")
+    public ResponseEntity<ActionResponseDTO> requestTraineeAdding(@PathVariable Long idEnvironment, @Valid @RequestBody AddTraineeDTO addTraineeDTO, BindingResult bindingResult) {
+        ActionResponseDTO dto = new ActionResponseDTO();
+
+        if (bindingResult.hasErrors()) {
+            dto.setMessage(bindingResult.getAllErrors().stream()
+                    .map(DefaultMessageSourceResolvable::getDefaultMessage)
+                    .reduce((msg1, msg2) -> msg1 + ", " + msg2)
+                    .orElse("Invalid input"));
+            return ResponseEntity.badRequest().body(dto);
+        }
+
+        try {
+            ActionResponse actionResponse = environmentService.addTraineeToEnvironment(idEnvironment, addTraineeDTO.getEmail());
+            return ResponseEntity.ok(actionResponseMapper.toDto(actionResponse));
+        } catch (ApiException exp) {
+            dto.setMessage(exp.getMessage());
+            return ResponseEntity.status(exp.getStatusCode()).body(dto);
+        }
+
     }
 
 }

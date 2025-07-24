@@ -17,13 +17,17 @@ package com.oxiane.oxcafe.service;
 
 import com.oxiane.oxcafe.dto.EnvironmentDTO;
 import com.oxiane.oxcafe.dto.EnvironmentPayload;
+import com.oxiane.oxcafe.exception.ApiException;
 import com.oxiane.oxcafe.mapper.EnvironmentMapper;
 import com.oxiane.oxcafe.model.ActionResponse;
 import com.oxiane.oxcafe.model.Environment;
+import com.oxiane.oxcafe.model.Trainee;
 import com.oxiane.oxcafe.repository.EnvironmentRepository;
 import com.oxiane.oxcafe.service.platforms.Platform;
 import com.oxiane.oxcafe.service.rendering.HtmlService;
 import com.oxiane.oxcafe.service.rendering.PdfService;
+import com.oxiane.oxcafe.utils.PasswordGenerator;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
@@ -69,12 +73,10 @@ public class EnvironmentService {
         List<Environment> allEnvironments = environmentRepository.findAll();
         Map<Long, Environment.Status> statusMap = platform.getStatus(allEnvironments);
 
-        // Mise à jour des statuts pour tous les environnements
         List<Environment> updatedEnvironments = allEnvironments.stream()
                 .map(env -> updateStatus(env, statusMap))
                 .toList();
 
-        // Séparer les groupes
         List<Environment> presentEnvironments = updatedEnvironments.stream()
                 .filter(env -> env.getStatus() != Environment.Status.UNFOUND)
                 .sorted(byStartDateAscending())
@@ -87,7 +89,6 @@ public class EnvironmentService {
                 .toList()
                 : List.of();
 
-        // Fusionner les deux groupes
         return Stream.concat(presentEnvironments.stream(), absentEnvironments.stream())
                 .map(environmentMapper::toDto)
                 .toList();
@@ -165,5 +166,36 @@ public class EnvironmentService {
     public Optional<byte[]> getEnvironmentHtmlById(Long idEnvironment) {
         return getEnvironmentDTOById(idEnvironment)
                 .map(htmlService::generateHtmlFromEnvironment);
+    }
+    
+    public ActionResponse addTraineeToEnvironment(Long idEnvironment, String email) {
+        Environment environment = environmentRepository.findById(idEnvironment)
+                .orElseThrow(() -> new ApiException(HttpStatus.NOT_FOUND.value(), "Environment non trouvé"));
+
+        Trainee trainee = new Trainee(email, PasswordGenerator.generatePasswordFromEmail(email));
+
+        ensureTraineeIsUnique(environment, trainee);
+
+        environment.addTrainee(trainee);
+        environmentRepository.save(environment);
+
+        platform.addTraineeToEnvironment(environment, trainee);
+
+        return new ActionResponse.Builder()
+                .platformId(environment.getPlatformId())
+                .requestedAction("addTrainee")
+                .status("created")
+                .message("L'environnement stagiaire lié à l'email " + trainee.getEmail() + " a été créé avec succès")
+                .build();
+    }
+
+    private void ensureTraineeIsUnique(Environment env, Trainee trainee) {
+        boolean exists = env.getTrainees().stream()
+                .anyMatch(t -> t.getEmail().equalsIgnoreCase(trainee.getEmail()));
+
+        if (exists) {
+            throw new ApiException(HttpStatus.BAD_REQUEST.value(),
+                    "L'environnement stagiaire lié à l'email " + trainee.getEmail() + " existe déjà");
+        }
     }
 }

@@ -49,7 +49,7 @@ public class ActionTypesMapper {
                 .filter(type -> type.getCategory().equals(Environment.CATEGORY.LIFECYCLE.getCategory()))
                 .map(type -> new Action.Builder()
                         .rel(type.getRel())
-                        .href(URI.create(BASE_PATH + "/" + environmentId + "/vm/" + traineeId + type.getUrlEnd()).toASCIIString())
+                        .href(URI.create(BASE_PATH + "/" + environmentId + "/trainees/" + traineeId + type.getUrlEnd()).toASCIIString())
                         .method(type.getMethod())
                         .enabled(enabledActionTypes.contains(type))
                         .category(type.getCategory())

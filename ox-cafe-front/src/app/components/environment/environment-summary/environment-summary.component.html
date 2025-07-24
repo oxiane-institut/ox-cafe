@@ -4,7 +4,7 @@
     [ngClass]="{ 'not-found-bg': equalsIgnoreCase(env.status, 'unfound') }"
     (click)="onEnvironmentDetails(env.id)"
   >
-    <h3 class="title oxiane-blue">
+    <h3 title="{{ env.name }}" class="title oxiane-blue">
       <span>{{ env.name }}</span>
     </h3>
     <hr />

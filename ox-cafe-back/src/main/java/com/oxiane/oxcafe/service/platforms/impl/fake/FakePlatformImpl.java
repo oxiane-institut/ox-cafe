@@ -15,10 +15,7 @@
  */
 package com.oxiane.oxcafe.service.platforms.impl.fake;
 
-import com.oxiane.oxcafe.model.ActionResponse;
-import com.oxiane.oxcafe.model.Environment;
-import com.oxiane.oxcafe.model.TraineeEnvironment;
-import com.oxiane.oxcafe.model.UserSettings;
+import com.oxiane.oxcafe.model.*;
 import com.oxiane.oxcafe.service.platforms.impl.PlatformImpl;
 import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Component;
@@ -126,5 +123,10 @@ public class FakePlatformImpl implements PlatformImpl {
     @Override
     public UserSettings getCurrentUserSettings() {
         return new UserSettings("name", "email");
+    }
+
+    @Override
+    public Environment addTraineeToEnvironment(Environment env, Trainee trainee) {
+        return env;
     }
 }

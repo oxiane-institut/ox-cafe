@@ -25,16 +25,16 @@ import java.util.function.Function;
 import java.util.stream.Collectors;
 
 @Component
-public class TraineeVmActionStrategyFactory {
+public class TraineeActionStrategyFactory {
 
-    private final Map<Environment.Status, TraineeVmActionStrategy> strategyMap;
+    private final Map<Environment.Status, TraineeActionStrategy> strategyMap;
 
-    public TraineeVmActionStrategyFactory(List<TraineeVmActionStrategy> strategies) {
+    public TraineeActionStrategyFactory(List<TraineeActionStrategy> strategies) {
         this.strategyMap = strategies.stream()
-                .collect(Collectors.toMap(TraineeVmActionStrategy::getTargetStatus, Function.identity()));
+                .collect(Collectors.toMap(TraineeActionStrategy::getTargetStatus, Function.identity()));
     }
 
-    public Optional<TraineeVmActionStrategy> getStrategy(Environment.Status status) {
+    public Optional<TraineeActionStrategy> getStrategy(Environment.Status status) {
         return Optional.ofNullable(strategyMap.get(status));
     }
 }

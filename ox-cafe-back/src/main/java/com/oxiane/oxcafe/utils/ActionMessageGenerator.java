@@ -22,15 +22,15 @@ public class ActionMessageGenerator {
     public static String generateMessage(boolean environmentActionPerformed, boolean allPerformedTraineeVMs) {
         if (environmentActionPerformed) {
             if (allPerformedTraineeVMs) {
-                return "Les états de l'environnement et de toutes les VM stagiaires vont évoluer.";
+                return "Les états de l'environnement et de toutes les VM stagiaires vont évoluer";
             } else {
-                return "L’état de l'environnement évolue, sans impact sur certaines VM stagiaires.";
+                return "L’état de l'environnement évolue, sans impact sur certaines VM stagiaires";
             }
         } else {
             if (allPerformedTraineeVMs) {
-                return "L’état de l'environnement reste inchangé, et toutes les VM stagiaires vont évoluer.";
+                return "L’état de l'environnement reste inchangé, et toutes les VM stagiaires vont évoluer";
             } else {
-                return "L’état de l'environnement et de certaines VM stagiaires restent inchangés.";
+                return "L’état de l'environnement et de certaines VM stagiaires restent inchangés";
             }
         }
     }
